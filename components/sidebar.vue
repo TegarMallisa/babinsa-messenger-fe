@@ -42,8 +42,8 @@
       title: "Pelaporan Personel",
       icon: "heroicons:square-3-stack-3d",
       items: [
-        { title: "Manajemen Laporan", link:"/manajemen-laporan" },
-        { title: "Manajemen Babinsa", link:"/manajemen-babinsa"},
+        { title: "Manajemen Laporan", link:"/pelaporan-personel/manajemen-laporan" },
+        { title: "Manajemen Babinsa", link:"/pelaporan-personel/manajemen-babinsa"},
       ],
     },
     {
@@ -62,7 +62,7 @@
       icon: "heroicons:square-3-stack-3d",
       items: [
         { title: "Analytic Pimpinan", link:"/pimpinan/analytic-pimpinan" },
-        { title: "Rekap Tanaman", link:"/rekap-tanaman" },
+        { title: "Rekap Tanaman", link:"/pimpinan/rekap-tanaman" },
       ],
     },
     {
@@ -70,7 +70,7 @@
       icon: "heroicons:square-3-stack-3d",
       items: [
         { title: "Analytic CSR", link:"/csr/analytic-csr" },
-        { title: "Rekap Tanaman", link:"/rekap-tenaman" },
+        { title: "Rekap Tanaman", link:"/csr/rekap-tanaman" },
       ],
     },
     {
@@ -78,8 +78,8 @@
       icon: "heroicons:square-3-stack-3d",
       items: [
         { title: "Pohon Komando", link:"/konfigurasi/pohon-komando" }, 
-        { title: "Pohon Akses", link:"/pohon-akses" }, 
-        { title: "Konfigurasi Sistem", link:"/konfigurasi-sistem" }],
+        { title: "Pohon Akses", link:"/konfigurasi/pohon-akses" }, 
+        { title: "Konfigurasi Sistem", link:"/konfigurasi/konfigurasi-sistem" }],
     },
   ];
 </script>

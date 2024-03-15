@@ -40,6 +40,9 @@
 </template>
 
 <script>
+definePageMeta({
+  layout: "custom",
+});
 export default {
   data() {
     return {

@@ -1,9 +1,10 @@
 <template>
-  <div class="flex justify-center items-center h-screen bg-gray-200">
+  <NuxtLayout :name="layout">
+    <div class="flex justify-center items-center h-screen bg-gray-200">
     <div class="bg-white p-8 rounded-lg" style="width: 442px; height: 445px;">
       <span class="mb-4 text-3xl font-bold block text-center">Selamat Datang Kembali</span>
       <span class="block mb-4 text-center">Masukkan kredensial untuk mengakses akun Anda</span>
-      <form class="block">
+      <form class="block" @submit.prevent="handleLogin">
         <div class="mb-4 relative">
           <label for="email" class="mb-2 block">Email</label>
           <div class="flex items-center border rounded-lg">
@@ -56,9 +57,14 @@
       </form>
     </div>
   </div>
+  </NuxtLayout>
+
 </template>
 
 <script>
+definePageMeta({
+  layout: "custom",
+});
 export default {
   data() {
     return {
@@ -73,6 +79,9 @@ export default {
   methods: {
     togglePasswordVisibility() {
       this.passwordVisible = !this.passwordVisible;
+    },
+    handleLogin(){
+      this.$router.push('/welcome-page');
     }
   }
 };

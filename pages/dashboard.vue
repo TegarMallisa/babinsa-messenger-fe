@@ -1,3 +1,3 @@
 <template>
-    <span>INI Dashboard</span>
+  <span>Dashboard</span>
 </template>
