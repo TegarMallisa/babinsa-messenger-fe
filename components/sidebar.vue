@@ -1,0 +1,85 @@
+<template>
+  <aside>
+    <div
+      class="flex h-full w-full flex-col gap-5 overflow-y-auto bg-card pb-5 pl-3 scrollbar-thin scrollbar-thumb-input scrollbar-thumb-rounded-md"
+    >
+
+
+      <SidebarItem :links="menu" />
+
+      <hr class="mt-auto" />
+      <div class="flex items-center">
+        <img src="/public/dummy-avatar.svg" alt="" class="mr-3">
+        <div>
+          <p class="mb-0 text-sm">Admin</p>
+          <p class="text-xs">Admin BMS</p>
+        </div>
+        <NuxtLink to="/" class="ml-20 hover:bg-gray-200">
+          <Icon name="heroicons:arrow-right-on-rectangle" class="h-5 w-5 m-1 text-muted-foreground" />
+        </NuxtLink>
+      </div>
+    
+    </div>
+
+  </aside>
+  
+</template>
+
+<script setup lang="ts">
+  const bottomMenu = [
+    {
+      title: "Logout",
+      icon: "heroicons:arrow-right-on-rectangle",
+    },
+  ];
+  const menu = [
+    {
+      title: "Dashboard",
+      icon: "heroicons:home",
+      index: 0
+    },
+    {
+      title: "Pelaporan Personel",
+      icon: "heroicons:square-3-stack-3d",
+      items: [
+        { title: "Manajemen Laporan", link:"/manajemen-laporan" },
+        { title: "Manajemen Babinsa", link:"/manajemen-babinsa"},
+      ],
+    },
+    {
+      title: "Manajemen Wilayah",
+      icon: "heroicons:square-3-stack-3d",
+      items: [
+        { title: "Daftar Anggota", link:"/manajemen-wilayah/daftar-anggota" },
+        { title: "Struktur Anggota", link:"/manajemen-wilayah/struktur-anggota" },
+        { title: "Statistik Anggota", link:"/manajemen-wilayah/statistik-anggota" },
+        { title: "Data Penanaman", link:"/manajemen-wilayah/data-penanaman" },
+        { title: "Broadcast Pesan", link:"/manajemen-wilayah/broadcast-pesan" },
+      ],
+    },
+    {
+      title: "Pimpinan",
+      icon: "heroicons:square-3-stack-3d",
+      items: [
+        { title: "Analytic Pimpinan", link:"/pimpinan/analytic-pimpinan" },
+        { title: "Rekap Tanaman", link:"/rekap-tanaman" },
+      ],
+    },
+    {
+      title: "CSR",
+      icon: "heroicons:square-3-stack-3d",
+      items: [
+        { title: "Analytic CSR", link:"/csr/analytic-csr" },
+        { title: "Rekap Tanaman", link:"/rekap-tenaman" },
+      ],
+    },
+    {
+      title: "Konfigurasi",
+      icon: "heroicons:square-3-stack-3d",
+      items: [
+        { title: "Pohon Komando", link:"/konfigurasi/pohon-komando" }, 
+        { title: "Pohon Akses", link:"/pohon-akses" }, 
+        { title: "Konfigurasi Sistem", link:"/konfigurasi-sistem" }],
+    },
+  ];
+</script>
