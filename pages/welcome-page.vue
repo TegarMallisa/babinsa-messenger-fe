@@ -1,7 +1,7 @@
 <template>
     <div class="m-5 flex items-center justify-center">
       <div class="container">
-        <div class="rounded-lg border bg-card p-20">
+        <div class="rounded-lg border bg-white p-20">
           <div class="flex items-center justify-center">
             <img src="/public/welcome.svg" alt="">
           </div>
