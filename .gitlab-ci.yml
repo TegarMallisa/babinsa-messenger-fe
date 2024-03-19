@@ -5,7 +5,7 @@ stages:
 #build depedency
 build:
   stage: build
-  image: node:18.18.2
+  image: totorajo/pm2:node18.18.2-ecosystem
   script:
     - npm install
 
