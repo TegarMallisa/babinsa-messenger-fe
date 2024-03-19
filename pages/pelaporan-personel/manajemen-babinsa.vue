@@ -11,7 +11,7 @@
         <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
         <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-xs">
-            Manajemen Laporan
+            Manajemen Babinsa
         </NuxtLink>
 
         <div class="mt-4 flex justify-between items-center">
@@ -30,7 +30,7 @@
 
         
 
-        <div class="rounded-lg border bg-card mt-5 p-5">
+        <div class="rounded-lg border bg-white mt-5 p-5">
             <div class="flex items-center justify-center">
                 <div class="flex flex-wrap items-center justify-between w-full">
                     <!-- Input 1: Periode Laporan -->
@@ -73,7 +73,7 @@
             </div>
         </div>
 
-        <div class="rounded-lg border bg-card mt-5">
+        <div class="rounded-lg border bg-white mt-5">
         <div class="flex items-center p-5">
         <span class="font-semibold pr-3">Daftar Anggota</span>
         <span class="bg-green-100 p-1 text-green-900 rounded-xl text-xs">100 Akun</span>
@@ -85,7 +85,7 @@
         </div>
         </div>
         <div class="pt-1">
-        <table class="min-w-full divide-y bg-card">
+        <table class="min-w-full divide-y bg-white">
             <thead class="bg-gray-50">
             <tr>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">No</th>
@@ -124,7 +124,7 @@
             </tbody>
         </table>
         <div class="flex justify-between p-4">
-            <button @click="prevPage" :disabled="currentPage === 1" class="bg-card border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
+            <button @click="prevPage" :disabled="currentPage === 1" class="bg-white border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
                 <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
                 Previous
             </button>
@@ -132,7 +132,7 @@
             <span v-for="page in totalPages" :key="page" class="mr-2" :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{ page }}</span>
             </div>
             <div>
-            <button @click="nextPage" :disabled="currentPage * pageSize >= data.length" class="bg-card border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
+            <button @click="nextPage" :disabled="currentPage * pageSize >= data.length" class="bg-white border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
                 Next
                 <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
             </button>

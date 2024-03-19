@@ -6,12 +6,14 @@ stages:
 build:
   stage: build
   image: totorajo/pm2:node18.18.2-ecosystem
-  script:
+  before_script:
     - npm install
+  script:
+    - npm run build
 
   artifacts:
     paths:
-      - node_modules/
+      - .output/
 
   only:
     - staging

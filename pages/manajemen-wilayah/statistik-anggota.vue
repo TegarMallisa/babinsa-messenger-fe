@@ -1,5 +1,5 @@
 <template>
-    <div class="container">
+    <div class="container pt-5">
         <NuxtLink to="/dashboard">
             <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
         </NuxtLink>
@@ -24,7 +24,7 @@
             </div>
         </div>
 
-        <div class="rounded-lg border bg-card mt-5 p-5">
+        <div class="rounded-lg border bg-white mt-5 p-5">
             <div class="flex items-center justify-center">
                 <div class="flex flex-wrap items-center justify-between w-full">
 
@@ -97,7 +97,7 @@
             </div>
         </div>
 
-        <div class="rounded-lg border bg-card mt-5 p-5">
+        <div class="rounded-lg border bg-white mt-5 p-5">
             <span class="pb-5">Menampilkan Data</span>
             <div class="flex flex-wrap items-center justify-between w-full">
                 <div class="w-full md:w-1/2 flex justify-center">
