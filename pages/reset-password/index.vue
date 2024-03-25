@@ -10,13 +10,11 @@
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <Icon name="heroicons:lock-closed" class="text-gray-600" />
             </div>
-            <input :type="newPasswordFieldType" v-model="newPassword" id="password" class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6" placeholder="Masukan Password Baru">
+            <input :type="newPasswordFieldType" v-model="newPassword" id="password"
+              class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
+              placeholder="Masukan Password Baru">
             <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-              <button
-                type="button"
-                class="focus:outline-none"
-                @click="toggleNewPasswordVisibility"
-              >
+              <button type="button" class="focus:outline-none" @click="toggleNewPasswordVisibility">
                 <Icon name="heroicons:eye" v-if="!newPasswordVisible" class="h-6 w-6 text-gray-600" />
                 <Icon name="heroicons:eye-slash" v-else class="h-6 w-6 text-gray-600" />
               </button>
@@ -30,13 +28,12 @@
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <Icon name="heroicons:lock-closed" class="text-gray-600" />
             </div>
-            <input :type="confirmPasswordFieldType" v-model="confirmPassword" @input="checkPasswordMatch" id="confirm-password" class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6" placeholder="Masukan Confirm Password">
+            <input :type="confirmPasswordFieldType" v-model="confirmPassword" @input="checkPasswordMatch"
+              id="confirm-password"
+              class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
+              placeholder="Masukan Confirm Password">
             <div class="absolute inset-y-0 right-0 flex items-center pr-3">
-              <button
-                type="button"
-                class="focus:outline-none"
-                @click="toggleConfirmPasswordVisibility"
-              >
+              <button type="button" class="focus:outline-none" @click="toggleConfirmPasswordVisibility">
                 <Icon name="heroicons:eye" v-if="!confirmPasswordVisible" class="h-6 w-6 text-gray-600" />
                 <Icon name="heroicons:eye-slash" v-else class="h-6 w-6 text-gray-600" />
               </button>
@@ -45,18 +42,16 @@
           <span v-if="passwordMismatch" class="text-red-500 text-sm">Password tidak sama!</span>
         </div>
 
-        <button
-          type="submit"
+        <button type="submit"
           class="bg-[#095C37] hover:bg-[#099250] transition-all duration-200 w-full text-blue-50 rounded-lg p-2"
-          :disabled="passwordMismatch || !newPassword || !confirmPassword"
-        >
+          :disabled="passwordMismatch || !newPassword || !confirmPassword">
           Reset Password
         </button>
       </form>
       <NuxtLink to="/" class="text-[#DC6803] hover:underline text-center font-bold mt-10 block">
-            <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
-            <span>Kembali Halaman Utama</span>
-        </NuxtLink>
+        <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
+        <span>Kembali Halaman Utama</span>
+      </NuxtLink>
 
       <!-- Pop-up component -->
       <SuccessResetPassword v-if="showSuccessPopup" @close="closeSuccessPopup" />

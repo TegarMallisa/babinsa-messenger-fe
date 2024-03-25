@@ -1,12 +1,12 @@
 <template>
-    <div class="container pt-5">
+    <div>
         <NuxtLink to="/dashboard">
             <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
         </NuxtLink>
 
         <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
-           <span class="mr-2 text-gray-500 text-xs">Manajemen Wilayah</span> 
+        <span class="mr-2 text-gray-500 text-xs">Manajemen Wilayah</span>
 
         <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
@@ -34,7 +34,7 @@
         </button>
 
     </div>
-  </template>
+</template>
 
 <script>
 

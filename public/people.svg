@@ -1,0 +1,11 @@
+<svg width="61" height="60" viewBox="0 0 61 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" width="60" height="60" rx="30" fill="#BB6BD9" fill-opacity="0.1"/>
+<mask id="mask0_449_122333" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="19" y="16" width="25" height="28">
+<path d="M24.4987 23.3333C25.9715 23.3333 27.1654 22.1394 27.1654 20.6667C27.1654 19.1939 25.9715 18 24.4987 18C23.0259 18 21.832 19.1939 21.832 20.6667C21.832 22.1394 23.0259 23.3333 24.4987 23.3333Z" fill="white" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.4987 23.3333C37.9715 23.3333 39.1654 22.1394 39.1654 20.6667C39.1654 19.1939 37.9715 18 36.4987 18C35.0259 18 33.832 19.1939 33.832 20.6667C33.832 22.1394 35.0259 23.3333 36.4987 23.3333Z" fill="white" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.166 27.333H27.8327L26.4993 41.9997H22.4993L21.166 27.333ZM33.166 27.333H39.8327L41.166 34.6663H39.166L38.4993 41.9997H34.4993L33.8327 34.6663H31.8327L33.166 27.333Z" fill="white" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</mask>
+<g mask="url(#mask0_449_122333)">
+<path d="M14.5 14H46.5V46H14.5V14Z" fill="#BB6BD9"/>
+</g>
+</svg>

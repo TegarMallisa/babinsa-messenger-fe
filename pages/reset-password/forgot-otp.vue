@@ -2,39 +2,28 @@
   <div class="flex justify-center items-center h-screen bg-gray-200">
     <div class="bg-white p-8 rounded-lg" style="width: 445px; height: 430px;">
       <span class="mb-4 text-3xl font-bold block text-center">Masukkan OTP</span>
-      <span class="block mb-6 text-center">Masukan kode OPT yang dikirimkan melalui email yang anda masukan. Ubah Email</span>
+      <span class="block mb-6 text-center">Masukan kode OPT yang dikirimkan melalui email yang anda masukan. Ubah
+        Email</span>
       <form @submit.prevent="handleOtp">
         <div class="mb-6 relative flex justify-between">
-          <input
-            v-for="(code, index) in otpCode"
-            :key="index"
-            v-model="otpCode[index]"
-            ref="otpInputs"
-            :id="'otp-' + (index + 1)"
-            class="w-1/5 p-2 rounded border mr-9 text-center"
-            type="text"
-            maxlength="1"
-            placeholder="0"
-            @input="handleInput(index)"
-            required
-          />
+          <input v-for="(code, index) in otpCode" :key="index" v-model="otpCode[index]" ref="otpInputs"
+            :id="'otp-' + (index + 1)" class="w-1/5 p-2 rounded border mr-9 text-center" type="text" maxlength="1"
+            placeholder="0" @input="handleInput(index)" required />
         </div>
 
         <span class="block text-center mb-6">
           Tidak mendapatkan Kode? Kirim Ulang
         </span>
 
-        <button
-            type="submit"
-            class="bg-[#095C37] hover:bg-[#099250] transition-all duration-200 w-full text-blue-50 rounded-lg p-2"
-          >
+        <button type="submit"
+          class="bg-[#095C37] hover:bg-[#099250] transition-all duration-200 w-full text-blue-50 rounded-lg p-2">
           Submit OTP
         </button>
       </form>
       <NuxtLink to="/" class="text-[#DC6803] hover:underline text-center font-bold mt-9 block">
-            <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
-            <span>Kembali Halaman Utama</span>
-        </NuxtLink>
+        <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
+        <span>Kembali Halaman Utama</span>
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -67,4 +56,3 @@ export default {
   }
 };
 </script>
-
