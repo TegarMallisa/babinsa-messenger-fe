@@ -12,7 +12,7 @@
             </div>
             <input type="email" name="email" id="email"
               class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
-              placeholder="Masukan Alamat email">
+              placeholder="Masukan Alamat email" required>
 
           </div>
 
