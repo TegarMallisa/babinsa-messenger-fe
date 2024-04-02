@@ -10,7 +10,7 @@
 
     <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
-    <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-xs">
+    <NuxtLink to="/pelaporan-personel/manajemen-babinsa" class="text-gray-500 text-xs">
       Manajemen Babinsa
     </NuxtLink>
 
@@ -21,51 +21,60 @@
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
-        <button class="bg-green-800  text-white font-semibold p-2 rounded-md border shadow">
+        <button @click="showModalForm(item, submitFormAdd, 'Tambah Anggota')"
+          class="bg-green-800  text-white font-semibold p-2 pr-4 pl-4 rounded-md border shadow">
           <Icon name="heroicons:plus" class="h-5 w-5 text-white text-muted-foreground" />
           Akun
         </button>
       </div>
     </div>
 
-
-
     <div class="rounded-lg border bg-white mt-5 p-5">
       <div class="flex items-center justify-center">
         <div class="flex flex-wrap items-center justify-between w-full">
           <!-- Input 1: Periode Laporan -->
-          <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow">
+          <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="periode-laporan" class="block mb-1">Periode Laporan</label>
             <div class="relative">
+              <div class="absolute top-0 right-2 flex items-center h-full text-gray-400">
+                <Icon name="heroicons:calendar" class="h-5 w-5 mr-2 text-muted-foreground" />
+              </div>
               <input type="text" id="periode-laporan" placeholder="Pilih Periode"
-                class="w-full pl-10 pr-4 py-2 border rounded-md">
-              <HeroIconCalendar class="absolute top-3 left-3 h-6 w-6 text-gray-400" />
+                class="w-full rounded border p-1 py-2 pr-4 pl-4">
             </div>
           </div>
 
           <!-- Input 2: Daerah Militer -->
-          <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow">
+          <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="daerah-militer" class="block mb-1">Daerah Militer</label>
             <div class="relative">
-              <select id="daerah-militer" class="w-full pr-4 py-2 border rounded-md">
+              <select id="daerah-militer" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
           <!-- Input 3: Jabatan -->
-          <div class="w-full md:w-1/5 pr-4 flex-grow">
-            <label for="jabatan" class="block mb-1">Jabatan</label>
+          <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="Jabatan" class="block mb-1">Jenis Jabatan</label>
             <div class="relative">
-              <select id="jabatan" class="w-full pr-4 py-2 border rounded-md ">
+              <select id="Jabatan" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
+
+
 
           <div class="mb-4 mt-7 md:mb-0 ">
             <button id="buttonTampilkan" class="bg-green-800 text-white py-2 px-4 rounded-md ml-auto">Tampilkan</button>
@@ -110,24 +119,24 @@
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{ item.jabatan }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-              item.daerahMiliter }}</td>
+          item.daerahMiliter }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-              item.jenisLaporan }}</td>
+          item.jenisLaporan }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-              item.tanggalLaporan }}</td>
+          item.tanggalLaporan }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
                 <span class="p-1 pl-3 pr-3 bg-green-100 text-green-900 rounded-xl text-xs">{{ item.status }}</span>
               </td>
               <td class="px-5 py-4 whitespace-nowrap">
-                <button @click="deleteItem(item)" class="">
+                <button @click="showModalDelete(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
                 </button>
-                <button @click="deleteItem(item)" class="ml-5">
+                <button @click="showModalForm(item, submitFormEdit, 'Edit Anggota')" class="ml-5">
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
-                <button @click="viewItem(item)" class=" ml-5">
-                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-500 hover:text-blue-900" />
+                <button @click="showModalDetail(item)" class=" ml-5">
+                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
             </tr>
@@ -142,7 +151,7 @@
           <div>
             <span v-for="page in totalPages" :key="page" class="mr-2"
               :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
-              page }}</span>
+          page }}</span>
           </div>
           <div>
             <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
@@ -155,9 +164,198 @@
       </div>
     </div>
 
+    <!-- Modal Delete -->
+    <div v-if="showDeleteModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
+      <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModal"
+        aria-hidden="true">
+      </div>
 
 
+      <div class="flex item-center z-50"> <!-- Pastikan z-index lebih tinggi dari lapisan abu-abu -->
+        <div class="bg-white rounded-lg p-8 max-w-md w-full text-center">
+          <div class="flex justify-center mb-4">
+            <img src="/public/alert.svg" alt="delete-icon">
+          </div>
+          <h2 class="text-xl font-semibold mb-4">Hapus Anggota</h2>
+          <p class="mb-4">Apakah Anda yakin ingin menghapus anggota ini? Tindakan ini tidak dapat dibatalkan.</p>
+          <div class="flex justify-center">
+            <button @click="deleteConfirmed"
+              class="w-full bg-red-600 text-white font-semibold px-4 py-2 rounded-md mr-2">Hapus</button>
+            <button @click="closeModal"
+              class="w-full bg-white border-2 text-gray-800 font-semibold px-4 py-2 rounded-md ml-2">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Modal Form Edit -->
+    <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
+      <!-- Latar belakang abu-abu -->
+      <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalForm"
+        aria-hidden="true"></div>
+
+      <!-- Konten modal -->
+      <div class="bg-white rounded-lg max-w-md w-full text-center z-50">
+        <div class="bg-gray-50 px-4 py-3 rounded-lg flex justify-between items-center">
+          <h2 class="text-lg font-semibold text-gray-900" id="modal-title">{{ formType }}</h2>
+          <button @click="closeModalForm" class="text-gray-500 hover:text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="px-4 py-3 sm:px-6" style="max-height: 610px; overflow-y: auto;">
+          <div class="">
+            <label class="block text-sm text-left font-medium text-gray-700">Upload Foto</label>
+            <div class="flex items-center space-x-4">
+              <!-- Preview Foto -->
+              <img v-if="imagePreview" :src="imagePreview" alt="Preview"
+                class="w-16 h-16 bg-gray-200 rounded-full flex-shrink-0">
+              <!-- Input file untuk memilih gambar -->
+              <input type="file" @change="previewImage" ref="fileInput" class="hidden">
+              <button @click="$refs.fileInput.click()"
+                class="text-sm font-medium text-blue-600 hover:text-blue-800">Pilih Foto</button>
+            </div>
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Wilayah Militer</label>
+            <select v-model="selectedMilitaryRegion"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+              <!-- Dropdown Wilayah Militer -->
+              <option value="wilayah1">Wilayah 1</option>
+              <option value="wilayah2">Wilayah 2</option>
+              <option value="wilayah3">Wilayah 3</option>
+            </select>
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Atasan</label>
+            <select v-model="selectedSuperior"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+              <!-- Dropdown Atasan -->
+              <option value="atasan1">Atasan 1</option>
+              <option value="atasan2">Atasan 2</option>
+              <option value="atasan3">Atasan 3</option>
+            </select>
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">No. ID Personel</label>
+            <input v-model="personnelId" type="text"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">NIK</label>
+            <input v-model="nik" type="text"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Nama Lengkap</label>
+            <input v-model="fullName" type="text"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Email</label>
+            <input v-model="email" type="email"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">No. Handphone</label>
+            <input v-model="phoneNumber" type="text"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+
+            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Wilayah Militer</label>
+            <select v-model="selectedMilitaryRegion"
+              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
+              <!-- Dropdown Wilayah Militer -->
+              <option value="wilayah1">Wilayah 1</option>
+              <option value="wilayah2">Wilayah 2</option>
+              <option value="wilayah3">Wilayah 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 flex justify-end rounded-lg">
+          <button @click="closeModalForm"
+            class=" w-full mr-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border  rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">
+            Cancel
+          </button>
+          <button @click="submitForm"
+            class="w-full px-4 py-2 text-sm font-medium text-white bg-[#095C37] hover:bg-[#099250] border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div v-if="showDetailUser" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
+      <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalDetail"
+        aria-hidden="true">
+      </div>
+
+
+      <div class="flex item-center z-50 md:w-[400px]">
+        <div class="bg-white rounded-lg p-4 max-w-md w-full text-center">
+          <div class="bg-gray-50 px-4 py-3 rounded-lg flex justify-between items-center">
+            <h2 class="text-lg font-semibold text-gray-900" id="modal-title">Detail Akun</h2>
+            <button @click="closeModalDetail" class="text-gray-500 hover:text-gray-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="m-4">
+            <div class="flex justify-center items-center">
+              <img v-if="imagePreview" :src="imagePreview" alt="Preview" class="w-16 h-16 bg-gray-200 rounded-full" />
+            </div>
+            <div class="relative mt-2">
+              <div class="m-2">
+                <span class="text-xl font-bold">Name</span>
+              </div>
+              <div class="mb-6">
+                <span class="text-l">IDPersonel</span>
+                &nbsp;
+                <span class="text-l">57654321</span>
+              </div>
+              <div class="flex m-2">
+                <span class="w-full md:w-1/2 text-l text-left">NIK</span>
+                <span class="w-full md:w-1/2 text-l text-left">5457005556001</span>
+              </div>
+              <hr>
+              <div class="flex m-2">
+                <span class="w-full md:w-1/2 text-l text-left">Atasan</span>
+                <span class="w-full md:w-1/2 text-l text-left">Tidak Memiliki Atasan</span>
+              </div>
+              <hr>
+              <div class="flex m-2">
+                <span class="w-full md:w-1/2 text-l text-left">Wilayah Kerja</span>
+                <span class="w-full md:w-1/2 text-l text-left">Sumatra Utara</span>
+              </div>
+              <hr>
+              <div class="flex m-2">
+                <span class="w-full md:w-1/2 text-l text-left">No.Handphone</span>
+                <span class="w-full md:w-1/2 text-l text-left">08214675641</span>
+              </div>
+              <hr>
+              <div class="flex m-2">
+                <span class="w-full md:w-1/2 text-l text-left">Email</span>
+                <span class="w-full md:w-1/2 text-l text-left">example@example.com</span>
+              </div>
+              <hr class="mb-6">
+            </div>
+          </div>
+
+
+          <div class="flex justify-center">
+            <button @click="showModalDelete(itemToShow)"
+              class="w-full bg-red-600 text-white font-semibold px-4 py-2 rounded-md mr-2">
+              <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-white" />
+              Hapus
+            </button>
+            <button @click="showModalForm"
+              class="w-full bg-orange-500 text-white font-semibold px-4 py-2 rounded-md ml-2">
+              <Icon name="heroicons:pencil" class="h-5 w-5 text-muted-foreground text-white" />
+              Edit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <SuccessModal v-if="showSuccessModal" :successMessage="successMessage" :successDescription="successDescription" />
   </div>
 </template>
 
@@ -165,6 +363,24 @@
 export default {
   data() {
     return {
+      imagePreview: '/_nuxt/public/account.svg',
+      showDeleteModal: false,
+      itemToDelete: null,
+      itemToShow: null,
+      showFormModal: false,
+      showDetailUser: false,
+      showSuccessModal: false,
+      submitForm: null,
+      formType: "",
+      successMessage: "",
+      successDescription: "",
+      selectedMilitaryRegion: '',
+      selectedSuperior: '',
+      personnelId: '',
+      nik: '',
+      fullName: '',
+      email: '',
+      phoneNumber: '',
       data: [
         {
           pelapor: "John Doe",
@@ -311,21 +527,112 @@ export default {
     }
   },
   methods: {
+    previewImage(event) {
+      const file = event.target.files[0];
+      if (file && file.type.includes('image')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          this.imagePreview = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    },
+    // Metode untuk menampilkan modal
+    showModalDelete(item) {
+      this.showDetailUser = false;
+      this.itemToDelete = item; // Simpan item yang akan dihapus
+      this.showDeleteModal = true; // Tampilkan modal
+
+    },
+    // Metode untuk menutup modal
+    closeModal() {
+      this.showDeleteModal = false; // Sembunyikan modal
+      this.itemToDelete = null; // Reset item yang akan dihapus
+    },
+    // Metode untuk mengkonfirmasi penghapusan
+    deleteConfirmed() {
+      if (this.itemToDelete) {
+        const index = this.data.indexOf(this.itemToDelete);
+        if (index !== -1) {
+          this.data.splice(index, 1); // Hapus item dari data
+          this.closeModal(); // Tutup modal setelah penghapusan
+          // Setelah penghapusan berhasil, tampilkan modal sukses
+          this.successMessage = "Berhasil Dihapus";
+          this.successDescription = "Anda berhasil menghapus anggota";
+          this.showSuccessModal = true;
+        }
+      }
+    },
+
     nextPage() {
       this.currentPage++;
     },
     prevPage() {
       this.currentPage--;
     },
-    editItem(item) {
-      // Handle edit action
+    showModalForm(item, submitForm, formType) {
+      this.submitForm = submitForm;
+      this.formType = formType;
+      this.itemToShow = item;
+      this.showDetailUser = false;
+      this.showFormModal = true;
     },
-    deleteItem(item) {
-      // Handle delete action
+    closeModalForm() {
+      this.showFormModal = false;
+    },
+    handleFileChange(event) {
+      this.foto = event.target.files[0];
+    },
+    submitFormEdit() {
+      // Lakukan sesuatu dengan data yang telah diisi dan foto yang diunggah
+      console.log('Nilai Wilayah Militer:', this.selectedMilitaryRegion);
+      console.log('Nilai Atasan:', this.selectedSuperior);
+      console.log('No. ID Personel:', this.personnelId);
+      console.log('NIK:', this.nik);
+      console.log('Nama Lengkap:', this.fullName);
+      console.log('Email:', this.email);
+      console.log('No. Handphone:', this.phoneNumber);
+      this.closeModalForm()
+      // Setelah ini, Anda dapat menambahkan logika untuk mengirimkan data ke server, dll.
+      // Kemudian, Anda dapat menutup modal dengan memanggil this.closeModal()
+      this.successMessage = "Berhasil Disimpan";
+      this.successDescription = "Anda berhasil memperbarui data";
+      this.showSuccessModal = true;
+      setTimeout(() => {
+        this.showSuccessModal = false;
+      }, 2000);
+    },
+    submitFormAdd() {
+      // Lakukan sesuatu dengan data yang telah diisi dan foto yang diunggah
+      console.log('Nilai Wilayah Militer:', this.selectedMilitaryRegion);
+      console.log('Nilai Atasan:', this.selectedSuperior);
+      console.log('No. ID Personel:', this.personnelId);
+      console.log('NIK:', this.nik);
+      console.log('Nama Lengkap:', this.fullName);
+      console.log('Email:', this.email);
+      console.log('No. Handphone:', this.phoneNumber);
+      this.closeModalForm()
+      // Setelah ini, Anda dapat menambahkan logika untuk mengirimkan data ke server, dll.
+      // Kemudian, Anda dapat menutup modal dengan memanggil this.closeModal()
+      this.successMessage = "Berhasil Disimpan";
+      this.successDescription = "Anda berhasil menyimpan data";
+      this.showSuccessModal = true;
+      setTimeout(() => {
+        this.showSuccessModal = false;
+      }, 2000);
     },
     changePage(page) {
       this.currentPage = page;
-    }
+    },
+    showModalDetail(item) {
+      this.itemToShow = item; // Simpan item yang akan dihapus
+      this.showDetailUser = true; // Tampilkan modal
+    },
+    // Metode untuk menutup modal
+    closeModalDetail() {
+      this.showDetailUser = false; // Sembunyikan modal
+      this.itemToShow = null; // Reset item yang akan ditampilkan
+    },
   }
 }
 </script>
