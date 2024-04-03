@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col">
     <NuxtLink to="/welcome-page" class="p-5">
-      <span>Big Military System</span>
+      <span class="text-[20px] font-bold ">Big Military System</span>
     </NuxtLink>
     
     <template v-for="(l, i) in links" :key="i">
@@ -10,7 +10,7 @@
         to="/dashboard"
         class="inline-flex items-center gap-4 p-2 px-4 text-left text-[15px] hover:bg-muted rounded mr-2"
       >
-        <Icon v-if="l.icon" :name="l.icon" class="h-5 w-5 text-muted-foreground" />
+        <Icon v-if="l.icon" :name="l.icon" class="h-5 w-5 text-muted-foreground transform rotate-90" />
         <p class="truncate">
           {{ l.title }}
         </p>
@@ -22,7 +22,7 @@
         >
           <div class="flex items-center gap-4">
             <Icon v-if="l.icon" :name="l.icon" class="h-5 w-5 text-muted-foreground" />
-            <p class="truncate">
+            <p class="truncate text-[16px]">
               {{ l.title }}
             </p>
           </div>
@@ -37,7 +37,7 @@
         <TransitionExpand>
           <HDisclosurePanel class="mx-6 flex flex-col border-l">
             <template v-for="(i, j) in l.items" :key="j">
-              <NuxtLink class="rounded-md px-3 py-1.5 text-sm hover:bg-muted" :to="i.link">
+              <NuxtLink class="rounded-md px-3 py-1.5 text-[16px] hover:bg-muted" :to="i.link">
                 {{ i.title }}
               </NuxtLink>
             </template>

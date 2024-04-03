@@ -2,9 +2,15 @@
   <div class="flex justify-center items-center h-screen bg-gray-200">
     <div class="bg-white p-8 rounded-lg" style="width: 445px; height: 430px;">
       <span class="mb-4 text-3xl font-bold block text-center">Masukkan OTP</span>
-      <span class="block mb-6 text-center">Masukan kode OPT yang dikirimkan melalui email yang anda masukan. <NuxtLink
+      <span class="block mb-6 text-center">Masukan kode OTP yang dikirimkan melalui email yang anda masukan. <NuxtLink
           to="/reset-password/forgot-password" class="text-[#2E90FA] hover:text-[#2e5efa]">Ubah Email</NuxtLink>
       </span>
+      <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg" v-if="errorMessage">
+        <span class="text-white text-[14px]">{{ errorMessage }}</span>
+      </div>
+      <div class="block mt-4 pl-4 bg-green-300 p-2 mb-4 rounded-lg" v-if="message">
+        <span class="text-white text-[14px]">{{ message }}</span>
+      </div>
 
       <form @submit.prevent="handleOtp">
         <div class="mb-6 relative flex justify-between">
@@ -14,11 +20,10 @@
         </div>
 
         <span class="block text-center mb-6">
-          Tidak mendapatkan Kode? 
-          <button
-          class="text-[#2E90FA] hover:text-[#2e5efa]">
-          Kirim Ulang
-        </button>
+          Tidak mendapatkan Kode?
+          <button @click="reSend" type="button" class="text-[#2E90FA] hover:text-[#2e5efa]">
+            Kirim Ulang
+          </button>
         </span>
 
         <button type="submit"
@@ -38,19 +43,74 @@
 definePageMeta({
   layout: "custom",
 });
+
 export default {
   data() {
     return {
-      otpCode: ['', '', '', '', '']
+      otpCode: ['', '', '', '', ''],
+      email: '',
+      errorMessage: '',
+      message: ''
     };
   },
+  mounted() {
+    const email = this.$route.query.email;
+    this.email = email
+  },
   methods: {
-    handleOtp() {
-      const otp = this.otpCode.join('');
-      console.log('OTP Code:', otp);
+    async handleOtp() {
+      try {
+        const otpString = this.otpCode.join('');
+        const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/input-otp", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: this.email,
+            otp: otpString
+          })
+        });
+        console.log(otpString);
 
-      // Lakukan apa pun yang perlu Anda lakukan dengan kode OTP di sini
-      this.$router.push({ path: '/reset-password/' });
+        const responseData = await response.json();
+
+        if (response.status === 200) {
+          console.log(responseData.message);
+          const email = this.email;
+          this.$router.push({ path: '/reset-password/', query: { email } });
+        } else {
+          this.errorMessage = responseData.message;
+          console.log(responseData.message);
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1500);
+        }
+      } catch (error) {
+        console.error("An error occurred during login:", error);
+      }
+
+    },
+    async reSend() {
+      const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/send-otp", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: this.email
+        })
+      });
+      const responseDataSend = await response.json();
+      if (response.status === 200) {
+        this.message = responseDataSend.message;
+        console.log(responseDataSend.message)
+        setTimeout(() => {
+          this.message = "";
+        }, 1500);
+      }
     },
     handleInput(index) {
       if (this.otpCode[index].length === 1 && index < this.otpCode.length - 1) {

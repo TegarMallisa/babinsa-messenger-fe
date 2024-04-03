@@ -1,47 +1,58 @@
 <template>
   <div>
-    <NuxtLink to="/dashboard">
-      <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-    </NuxtLink>
+    <!-- Path -->
+    <div class="overflow-x-auto whitespace-nowrap">
+      <NuxtLink to="/dashboard">
+        <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
+      </NuxtLink>
 
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
+      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
-    <span class="mr-2 text-gray-500 text-xs">Pelaporan Personel</span>
+      <span class="mr-2 text-gray-500 text-[14px]">Pelaporan Personel</span>
 
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
+      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
 
-    <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-xs">
-      Manajemen Laporan
-    </NuxtLink>
-
-    <div class="mt-4 flex justify-between items-center">
-      <span class="text-2xl font-semibold">Manajemen Laporan</span>
-      <button class="bg-card p-1 font-semibold pl-4 pr-2 rounded border shadow">
-        Download
-        <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
-      </button>
+      <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-[14px]">
+        Manajemen Laporan
+      </NuxtLink>
     </div>
 
-    <div class="rounded-lg border bg-card mt-5 p-5">
+    <!-- Judul Halaman -->
+    <div class="mt-4 sm:flex sm:justify-between items-center">
+      <!-- Bagian Judul -->
+      <div class="mb-5">
+        <span class="text-[30px] font-semibold">Manajemen Laporan</span>
+      </div>
+      <!-- Bagian Tombol -->
+      <div class="mb-5">
+        <button class="bg-card p-1 font-semibold pl-4 pr-2 h-[44px] text-[16px] rounded-lg border shadow">
+          Download
+          <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="rounded-lg border bg-card p-5">
       <div class="flex items-center justify-center">
         <div class="flex flex-wrap items-center justify-between w-full">
           <!-- Input 1: Periode Laporan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="periode-laporan" class="block mb-1">Periode Laporan</label>
+            <label for="periode-laporan" class="block text-[14px] mb-1">Periode Laporan</label>
             <div class="relative">
               <div class="absolute top-0 right-2 flex items-center h-full text-gray-400">
                 <Icon name="heroicons:calendar" class="h-5 w-5 mr-2 text-muted-foreground" />
               </div>
               <input type="text" id="periode-laporan" placeholder="Pilih Periode"
-                class="w-full rounded border p-1 pr-4 py-2 pl-4">
+                class="w-full h-[44px] text-[16px] rounded-lg border p-1 pr-4 py-2 pl-4">
             </div>
           </div>
 
           <!-- Input 2: Jenis Laporan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="jenis-laporan" class="block mb-1">Jenis Laporan</label>
+            <label for="jenis-laporan" class="block text-[14px] mb-1">Jenis Laporan</label>
             <div class="relative">
-              <select id="jenis-laporan" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+              <select id="jenis-laporan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jenis Laporan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -54,9 +65,9 @@
 
           <!-- Input 3: Daerah Militer -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="daerah-militer" class="block mb-1">Daerah Militer</label>
+            <label for="daerah-militer" class="block text-[14px] mb-1">Daerah Militer</label>
             <div class="relative">
-              <select id="daerah-militer" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+              <select id="daerah-militer" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -69,9 +80,9 @@
 
           <!-- Input 4: Jabatan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="jabatan" class="block mb-1">Jabatan</label>
+            <label for="jabatan" class="block text-[14px] mb-1">Jabatan</label>
             <div class="relative">
-              <select id="jabatan" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+              <select id="jabatan" class="w-full py-2 border h-[44px] rounded-lg text-[16px] pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -84,87 +95,94 @@
 
 
           <div class="mb-4 mt-7 md:mb-0 ">
-            <button id="buttonTampilkan" class="bg-green-800 text-white py-2 px-4 rounded-md ml-auto">Tampilkan</button>
+            <button id="buttonTampilkan" class="bg-gradient-to-r from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white text-[16px] py-2 px-4 h-[44px] rounded-lg ml-auto">Tampilkan</button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Konten -->
     <div class="rounded-lg border bg-card mt-5">
-      <div class="flex items-center p-5">
-        <span class="font-semibold pr-3">Daftar Laporan</span>
-        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-xs">100 Laporan</span>
-        <div class="relative ml-auto">
-          <input type="text" id="periode-laporan" placeholder="Search" class="border p-1 py-2 pl-8">
+      <!-- Judul Tabel -->
+      <div class="sm:flex sm:items-center p-5">
+        <div class="mb-4">
+          <span class="font-semibold text-[18px] pr-3">Daftar Laporan</span>
+        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Laporan</span>
+        </div>
+        <div class="relative ml-auto mb-4">
+          <input type="text" id="periode-laporan" placeholder="Search" class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
         </div>
       </div>
-      <div class="pt-1">
+      <!-- Tabel -->
+      <div class="pt-1 overflow-auto">
         <table class="min-w-full divide-y bg-card">
           <thead class="bg-muted">
             <tr>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">No
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Pelapor</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Jabatan</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Daerah Militer</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Jenis Laporan</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Tanggal Laporan</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Aksi</th>
             </tr>
           </thead>
           <tbody class="bg-card divide-y divide-gray-200">
             <tr v-for="(item, index) in paginatedData" :key="index">
-              <td class="px-6 py-4 whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.pelapor }}
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.pelapor }}
               </td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.jabatan }}
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.jabatan }}
               </td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
               item.daerahMiliter }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
               item.jenisLaporan }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
               item.tanggalLaporan }}</td>
               <td class="px-6 py-4 whitespace-nowrap">
                 <button @click="openDeleteModal(item)" class="">
-                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
+                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-[#D92D20] hover:text-red-900" />
                 </button>
                 <button @click="showModalDetail" class=" ml-5">
-                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
+                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-[#0086C9] hover:text-blue-900" />
                 </button>
               </td>
             </tr>
           </tbody>
         </table>
-        <div class="flex justify-between p-4">
+
+      </div>
+      <!-- Pagination -->
+      <div class="flex justify-between p-4">
           <button @click="prevPage" :disabled="currentPage === 1"
-            class="bg-card border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
+            class="bg-card border h-[36px] w-[114px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
             <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
             Previous
           </button>
           <div>
             <span v-for="page in totalPages" :key="page" class="mr-2"
-              :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
+              :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
               page }}</span>
           </div>
           <div>
             <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
-              class="bg-card border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
+              class="bg-card border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
               Next
               <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
             </button>
           </div>
         </div>
-      </div>
     </div>
 
     <!-- Modal Delete -->
@@ -200,9 +218,6 @@
         </div>
       </div>
     </div>
-
-
-
     <!-- Modal Detail -->
     <div v-if="showDetail" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalDetail"
@@ -327,6 +342,7 @@
       </div>
     </div>
 
+<!-- Modal Sukses -->
     <SuccessModal v-if="showSuccessModal" :successMessage="successMessage" :successDescription="successDescription" />
 
   </div>

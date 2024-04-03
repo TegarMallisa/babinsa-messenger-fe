@@ -3,6 +3,9 @@
     <div class="bg-white p-8 rounded-lg" style="width: 445px; height: 376px;">
       <span class="mb-4 text-3xl font-bold block text-center">Lupa Password</span>
       <span class="block mb-4 text-center">Masukkan email yang terdaftar di aplikasi</span>
+      <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg" v-if="errorMessage">
+        <span class="text-white text-[14px]">{{ errorMessage }}</span>
+      </div>
       <form class="block" @submit.prevent="handleForgot">
         <div class="mb-4 relative">
           <label for="email" class="mb-2 block">Email</label>
@@ -10,7 +13,7 @@
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
               <Icon name="heroicons:envelope" class="text-gray-600" />
             </div>
-            <input type="email" name="email" id="email"
+            <input type="email" name="email" v-model="email"
               class="block w-full rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
               placeholder="Masukan Alamat email" required>
 
@@ -39,13 +42,52 @@ export default {
   data() {
     return {
       email: '',
+      errorMessage: ''
     };
   },
   methods: {
-    handleForgot() {
+    async handleForgot() {
+      try {
 
-      console.log('Data Formulir:', this.email);
-      this.$router.push({ path: '/reset-password/forgot-otp' });
+        const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/send-otp", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: this.email
+          })
+        });
+
+        const responseData = await response.json();
+
+        if (response.status === 200) {
+          // Login berhasil
+          console.log(responseData.message);
+          const email = this.email;
+          this.$router.push({ path: '/reset-password/forgot-otp', query: { email }});
+        } else if (response.status === 400) {
+          this.errorMessage = responseData.message;
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1500);
+          console.log(responseData.message);
+        } else if (response.status === 500) {
+          // Password salah
+          this.errorMessage = responseData.message;
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1500);
+        } else {
+          this.errorMessage = responseData.message;
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1500);
+        }
+      } catch (error) {
+        console.error("An error occurred during login:", error);
+      }
     }
   }
 };
