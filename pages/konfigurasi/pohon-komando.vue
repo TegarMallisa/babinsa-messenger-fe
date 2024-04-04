@@ -1,21 +1,7 @@
 <template>
   <div>
-    <!-- Path -->
-    <div class="overflow-x-auto whitespace-nowrap">
-      <NuxtLink to="/dashboard">
-        <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-      </NuxtLink>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <span class="mr-2 text-gray-500 text-[14px]">Konfigurasi</span>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <NuxtLink to="/pelaporan-personel/manajemen-babinsa" class="text-gray-500 text-[14px]">
-        Pohon Komando
-      </NuxtLink>
-    </div>
+    <!-- address -->
+    <Address :menu="'Konfigurasi'" :pathSubMenu="'/konfigurasi/pohon-komando'" :subMenu="'Pohon Komando'" />
 
     <!-- Judul Halaman -->
     <div class="mt-4  sm:flex sm:justify-between items-center">
@@ -50,8 +36,12 @@
         Pohon Komando
       </button>
     </div>
+    <button v-if="isPohonKomandoActive" class="bg-white font-semibold h-[44px] w-[161px] rounded-md border mt-6 mb-6">
+      <Icon name="heroicons:lock-open" class="h-5 w-5 mr-2 text-muted-foreground" />
+      Kunci Pohon
+    </button>
 
-    <PohonKomandoPohon v-if="isPohonKomandoActive" :family="familyData" />
+    <Pohon v-if="isPohonKomandoActive" :family="familyData" />
     <PohonKomandoTabel v-if="isDataKomandoActive" />
 
 

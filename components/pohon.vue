@@ -1,44 +1,47 @@
 <template>
-    <div class="flex flex-col genealogy-scroll items-center ">
-        <div class="genealogy-tree overflow-auto">
-            <ul>
-                <li v-for="(member, index) in family" :key="index">
-                    <a href="javascript:void(0);" @click="toggleMember(member)">
-                        <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
-                            <div class="sm:flex sm:justify-center">
-                                <img :src="member.image" alt="Member" class=" h-[40px] w-[40px]">
-                            </div>
-                            <div class="flex flex-col items-start pl-2">
-                                <span class="text-[14] font-bold">{{ member.position }}</span>
-                                <span class="text-[14]">{{ member.name }}</span>
+    <div>
+        <div class="flex flex-col genealogy-scroll items-center ">
+            <div class="genealogy-tree overflow-auto">
+                <ul>
+                    <li v-for="(member, index) in family" :key="index">
+                        <a href="javascript:void(0);" @click="toggleMember(member)">
+                            <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
+                                <div class="sm:flex sm:justify-center">
+                                    <img :src="member.image" alt="Member" class=" h-[40px] w-[40px]">
+                                </div>
+                                <div class="flex flex-col items-start pl-2">
+                                    <span class="text-[14] font-bold">{{ member.position }}</span>
+                                    <span class="text-[14]">{{ member.name }}</span>
+                                </div>
+
                             </div>
 
-                        </div>
-
-                    </a>
-                    <ul class="flex flex-col items-center" v-if="member.open && member.children && member.children.length">
-                        <PohonKomandoPohon :family="member.children"></PohonKomandoPohon>
-                    </ul>
-                </li>
-            </ul>
+                        </a>
+                        <ul class="flex flex-col items-center"
+                            v-if="member.open && member.children && member.children.length">
+                            <Pohon :family="member.children"></Pohon>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
+
 </template>
 
 <script>
-
 export default {
-    props: {
-        family: {
-            type: Array,
-            required: true
-        }
-    },
-    methods: {
-        toggleMember(member) {
-            member.open = !member.open; 
-        }
+  props: {
+    family: {
+      type: Array,
+      required: true
     }
+  },
+  methods: {
+    toggleMember(member) {
+      member.open = !member.open; // Toggle the open status of the current member
+    }
+  }
 };
 </script>
 

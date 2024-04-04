@@ -1,18 +1,8 @@
 <template>
   <div>
-    <NuxtLink to="/dashboard">
-      <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-    </NuxtLink>
-
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-    <span class="mr-2 text-gray-500 text-xs">Manajemen Wilayah</span>
-
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-    <NuxtLink to="/pelaporan-personel/boardcast-pesan" class="text-gray-500 text-xs">
-      Boardcast Pesan
-    </NuxtLink>
+    <!-- Address -->
+    <Address :menu="'Manajemen Wilayah'" :pathSubMenu="'/manajemen-wilayah/broadcast-pesan'"
+      :subMenu="'Boardcast Pesan'" />
 
     <div class="mt-4 flex justify-between items-center">
       <span class="text-2xl font-semibold">Boardcast Pesan</span>
@@ -58,7 +48,7 @@
               <td class="px-6 py-4 whitespace-nowrap">
                 <span
                   :class="[item.status === 'Terkirim' ? 'bg-green-100 text-green-900' : 'bg-yellow-100 text-yellow-900', 'p-1 rounded-xl text-xs']">{{
-          item.status }}</span>
+      item.status }}</span>
               </td>
               <td class="px-5 py-4 whitespace-nowrap">
                 <button @click="deleteItem(item)" class="">
@@ -86,7 +76,7 @@
         <div>
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
-          page }}</span>
+      page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"

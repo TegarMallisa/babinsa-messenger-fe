@@ -1,22 +1,8 @@
 <template>
   <div>
-    <!-- Path -->
-    <div class="overflow-x-auto whitespace-nowrap">
-      <NuxtLink to="/dashboard">
-        <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-      </NuxtLink>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <span class="mr-2 text-gray-500 text-[14px]">Pelaporan Personel</span>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <NuxtLink to="/pelaporan-personel/manajemen-babinsa" class="text-gray-500 text-[14px]">
-        Manajemen Babinsa
-      </NuxtLink>
-    </div>
-
+    <!-- Address -->
+    <Address :menu="'Pelaporan Personel'" :pathSubMenu="'/pelaporan-personel/manajemen-babinsa'"
+      :subMenu="'Manajemen Babinsa'" />
 
     <!-- Judul Halaman -->
     <div class="mt-4  sm:flex sm:justify-between items-center">
@@ -100,7 +86,7 @@
     <!-- Konten -->
     <div class="rounded-lg border  bg-card mt-5">
       <!-- Judul Tabel -->
-      <div class="sm:flex sm:items-center p-5">
+      <div class="sm:flex sm:items-center p-5 pb-1">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Anggota</span>
           <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
@@ -113,6 +99,7 @@
           </div>
         </div>
       </div>
+      
       <!-- Tabel -->
       <div class="pt-1 overflow-auto">
         <table class="min-w-full divide-y bg-white">
@@ -147,14 +134,14 @@
 
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.jabatan }}
+      item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.daerahMiliter }}</td>
+      item.daerahMiliter }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.jenisLaporan }}</td>
+      item.jenisLaporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.tanggalLaporan }}</td>
+      item.tanggalLaporan }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
                 <span
                   :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Tidak Aktif' }"
@@ -179,6 +166,7 @@
         </table>
 
       </div>
+
       <!-- Pagination -->
       <div class="flex justify-between p-4">
         <button @click="prevPage" :disabled="currentPage === 1"
@@ -190,7 +178,7 @@
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-          page }}</span>
+      page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"

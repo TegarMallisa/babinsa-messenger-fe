@@ -1,17 +1,7 @@
 <template>
   <div>
-    <!-- Navigation -->
-    <div>
-      <NuxtLink to="/dashboard">
-        <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-      </NuxtLink>
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-      <span class="mr-2 text-gray-500 text-xs">Konfigurasi</span>
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-      <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-xs">
-        Konfigurasi Sistem
-      </NuxtLink>
-    </div>
+    <!-- address -->
+    <Address :menu="'Konfigurasi'" :pathSubMenu="'/konfigurasi/konfigurasi-sistem'" :subMenu="'Konfigurasi Sistem'" />
 
     <!-- Header -->
     <div class="mt-4 flex justify-between items-center">

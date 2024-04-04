@@ -1,21 +1,8 @@
 <template>
   <div>
-    <!-- Path -->
-    <div class="overflow-x-auto whitespace-nowrap">
-      <NuxtLink to="/dashboard">
-        <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-      </NuxtLink>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <span class="mr-2 text-gray-500 text-[14px]">Pelaporan Personel</span>
-
-      <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-      <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-[14px]">
-        Manajemen Laporan
-      </NuxtLink>
-    </div>
+    <!-- Address -->
+    <Address :menu="'Pelaporan Personel'" :pathSubMenu="'/pelaporan-personel/manajemen-laporan'"
+      :subMenu="'Manajemen Laporan'" />
 
     <!-- Judul Halaman -->
     <div class="mt-4 sm:flex sm:justify-between items-center">
@@ -152,14 +139,14 @@
 
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-              item.jabatan }}
+      item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-              item.daerahMiliter }}</td>
+      item.daerahMiliter }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-              item.jenisLaporan }}</td>
+      item.jenisLaporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-              item.tanggalLaporan }}</td>
+      item.tanggalLaporan }}</td>
               <td class="flex justify-end px-6 py-4 whitespace-nowrap ">
                 <button @click="openDeleteModal(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-400 hover:text-red-900" />
@@ -184,7 +171,7 @@
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-              page }}</span>
+      page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
