@@ -45,11 +45,18 @@ export default {
       errorMessage: ''
     };
   },
+  mounted() {
+    const msg = this.$route.query.msg;
+    this.errorMessage = msg
+    setTimeout(() => {
+            this.errorMessage = "";
+          }, 1500);
+  },
   methods: {
     async handleForgot() {
       try {
 
-        const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/send-otp", {
+        const response = await fetch(apiLink()+"/auth/v1/send-otp", {
           method: "POST",
           credentials: "include",
           headers: {
@@ -59,14 +66,13 @@ export default {
             email: this.email
           })
         });
-
+        
         const responseData = await response.json();
 
         if (response.status === 200) {
-          // Login berhasil
-          console.log(responseData.message);
+
           const email = this.email;
-          this.$router.push({ path: '/reset-password/forgot-otp', query: { email }});
+          this.$router.push({ path: '/reset-password/forgot-otp', query: { email } });
         } else if (response.status === 400) {
           this.errorMessage = responseData.message;
           setTimeout(() => {
@@ -74,7 +80,6 @@ export default {
           }, 1500);
           console.log(responseData.message);
         } else if (response.status === 500) {
-          // Password salah
           this.errorMessage = responseData.message;
           setTimeout(() => {
             this.errorMessage = "";

@@ -61,23 +61,22 @@ export default {
     async handleOtp() {
       try {
         const otpString = this.otpCode.join('');
-        const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/input-otp", {
+        const response = await fetch(apiLink() + "/auth/v1/input-otp", {
           method: "POST",
           credentials: "include",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
           body: JSON.stringify({
             email: this.email,
             otp: otpString
           })
         });
-        console.log(otpString);
+        console.log(response.headers)
 
         const responseData = await response.json();
 
         if (response.status === 200) {
-          console.log(responseData.message);
           const email = this.email;
           this.$router.push({ path: '/reset-password/', query: { email } });
         } else {
@@ -93,7 +92,7 @@ export default {
 
     },
     async reSend() {
-      const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/send-otp", {
+      const response = await fetch(apiLink() + "/auth/v1/send-otp", {
         method: "POST",
         credentials: "include",
         headers: {

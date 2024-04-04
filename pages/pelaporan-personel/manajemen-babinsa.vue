@@ -33,7 +33,7 @@
         </button>
 
         <button @click="showModalForm(item, submitFormAdd, 'Tambah Anggota')"
-          class="bg-gradient-to-r from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white font-semibold p-2 pr-4 pl-4 h-[44px] ext-[16px] rounded-lg border ">
+          class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white font-semibold p-2 pr-4 pl-4 h-[44px] ext-[16px] rounded-lg border ">
           <Icon name="heroicons:plus" class="h-5 w-5 text-white text-muted-foreground" />
           Akun
         </button>
@@ -91,7 +91,7 @@
 
           <div class="mb-4 mt-7 md:mb-0 ">
             <button id="buttonTampilkan"
-              class="bg-gradient-to-r from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
+              class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
           </div>
         </div>
       </div>
@@ -103,10 +103,11 @@
       <div class="sm:flex sm:items-center p-5">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Anggota</span>
-        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
         </div>
         <div class="relative ml-auto mb-4">
-          <input type="text" id="periode-laporan" placeholder="Search" class="border rounded-lg p-1 text-[16px] py-2 pl-8">
+          <input type="text" id="periode-laporan" placeholder="Search"
+            class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
@@ -131,14 +132,19 @@
                 Dibuat</th>
               <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Status
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Aksi</th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider"></th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
-              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.pelapor }}
+              <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
+                <img :src="item.foto" alt="Member" class="h-[40px] w-[40px]">
+                <div class="flex flex-col pl-2">
+                  <span class="text-[14px] font-bold ">{{ item.pelapor }}</span>
+                  <span class="text-[14px]">{{ item.id }}</span>
+                </div>
+
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
           item.jabatan }}
@@ -150,18 +156,22 @@
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
           item.tanggalLaporan }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
-                <span class="p-1 pl-3 pr-3 bg-green-100 text-green-900 rounded-xl text-[12px]">{{ item.status }}</span>
+                <span
+                  :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Tidak Aktif' }"
+                  class="p-1 pl-3 pr-3 rounded-xl text-[12px]">
+                  {{ item.status }}
+                </span>
               </td>
-              <td class="px-5 py-4 whitespace-nowrap">
+              <td class="flex justify-end px-5 py-4 whitespace-nowrap">
                 <button @click="showModalDelete(item)" class="">
-                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-[#D92D20] hover:text-red-900" />
+                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
                 </button>
                 <button @click="showModalForm(item, submitFormEdit, 'Edit Anggota')" class="ml-5">
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
                 <button @click="showModalDetail(item)" class=" ml-5">
-                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-[#0086C9] hover:text-blue-900" />
+                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
             </tr>
@@ -216,7 +226,7 @@
       </div>
     </div>
 
-    <!-- Modal Form Edit -->
+    <!-- Modal Form -->
     <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
       <!-- Latar belakang abu-abu -->
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalForm"
@@ -411,134 +421,215 @@ export default {
       phoneNumber: '',
       data: [
         {
-          pelapor: "John Doe",
+          id: "5210",
+          pelapor: "John Doe Kuy",
           jabatan: "Komandan",
           daerahMiliter: "Wilayah A",
           jenisLaporan: "Laporan Harian",
           tanggalLaporan: "2024-03-08",
-          status: "Aktif"
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Jane Smith",
-          jabatan: "Kepala Intelijen",
+          id: "5211",
+          pelapor: "Jane Doe",
+          jabatan: "Letnan",
           daerahMiliter: "Wilayah B",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-07",
-          status: "Aktif"
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-09",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Alice Johnson",
-          jabatan: "Analis",
+          id: "5212",
+          pelapor: "Alice Smith",
+          jabatan: "Sersan",
           daerahMiliter: "Wilayah C",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-06",
-          status: "Aktif"
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-10",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Bob Brown",
-          jabatan: "Staf Operasi",
+          id: "5213",
+          pelapor: "Bob Johnson",
+          jabatan: "Korporal",
           daerahMiliter: "Wilayah D",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-05",
-          status: "Aktif"
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-11",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Eva Wilson",
-          jabatan: "Kepala Logistik",
+          id: "5214",
+          pelapor: "Eva Martinez",
+          jabatan: "Kapten",
           daerahMiliter: "Wilayah E",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-04",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Michael Johnson",
-          jabatan: "Kepala Keuangan",
-          daerahMiliter: "Wilayah F",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-03",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Sarah White",
-          jabatan: "Kepala Personalia",
-          daerahMiliter: "Wilayah G",
           jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-02",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-12",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "David Martinez",
-          jabatan: "Staf Administrasi",
-          daerahMiliter: "Wilayah H",
+          id: "5215",
+          pelapor: "David Lee",
+          jabatan: "Mayor",
+          daerahMiliter: "Wilayah F",
           jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-01",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-13",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Emily Brown",
-          jabatan: "Analis Data",
-          daerahMiliter: "Wilayah I",
+          id: "5216",
+          pelapor: "Grace Wilson",
+          jabatan: "Letnan Jenderal",
+          daerahMiliter: "Wilayah G",
           jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-29",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-14",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "James Taylor",
-          jabatan: "Kepala Teknologi Informasi",
+          id: "5217",
+          pelapor: "Michael Brown",
+          jabatan: "Kolonel",
+          daerahMiliter: "Wilayah H",
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-15",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5218",
+          pelapor: "Sophia Anderson",
+          jabatan: "Mayor Jenderal",
+          daerahMiliter: "Wilayah I",
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-16",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5219",
+          pelapor: "William Miller",
+          jabatan: "Jenderal",
           daerahMiliter: "Wilayah J",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-28",
-          status: "Aktif"
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-17",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Olivia Anderson",
-          jabatan: "Kepala Operasi",
+          id: "5220",
+          pelapor: "Olivia Taylor",
+          jabatan: "Sersan Mayor",
           daerahMiliter: "Wilayah K",
           jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-27",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-18",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Daniel Miller",
-          jabatan: "Staf Produksi",
+          id: "5221",
+          pelapor: "James Brown",
+          jabatan: "Letnan Kolonel",
           daerahMiliter: "Wilayah L",
           jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-26",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-19",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Sophia Thomas",
-          jabatan: "Kepala Penjualan",
+          id: "5222",
+          pelapor: "Emily Garcia",
+          jabatan: "Sersan Satu",
           daerahMiliter: "Wilayah M",
           jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-25",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-20",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Matthew Jackson",
-          jabatan: "Staf Pemasaran",
+          id: "5223",
+          pelapor: "Daniel Martinez",
+          jabatan: "Kapten Satu",
           daerahMiliter: "Wilayah N",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-24",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Ava Harris",
-          jabatan: "Kepala Pengadaan",
-          daerahMiliter: "Wilayah O",
           jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-23",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-21",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "William Wilson",
-          jabatan: "Kepala Sumber Daya Manusia",
-          daerahMiliter: "Wilayah P",
+          id: "5224",
+          pelapor: "Chloe Johnson",
+          jabatan: "Korporal Satu",
+          daerahMiliter: "Wilayah O",
           jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-22",
-          status: "Aktif"
+          tanggalLaporan: "2024-03-22",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
         },
-        // Add more dummy data as needed
+        {
+          id: "5225",
+          pelapor: "Alexander Wilson",
+          jabatan: "Mayor Satu",
+          daerahMiliter: "Wilayah P",
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-23",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5226",
+          pelapor: "Samantha Brown",
+          jabatan: "Kolonel Satu",
+          daerahMiliter: "Wilayah Q",
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-24",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5227",
+          pelapor: "Benjamin Miller",
+          jabatan: "Jenderal Satu",
+          daerahMiliter: "Wilayah R",
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-25",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5228",
+          pelapor: "Madison Taylor",
+          jabatan: "Letnan Satu",
+          daerahMiliter: "Wilayah S",
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-26",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5229",
+          pelapor: "William Garcia",
+          jabatan: "Sersan Dua",
+          daerahMiliter: "Wilayah T",
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-27",
+          status: "Tidak Aktif",
+          foto: "/_nuxt/public/account.svg"
+        },
+        {
+          id: "5230",
+          pelapor: "Olivia Martinez",
+          jabatan: "Kapten Dua",
+          daerahMiliter: "Wilayah U",
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-28",
+          status: "Aktif",
+          foto: "/_nuxt/public/account.svg"
+        }
       ],
       currentPage: 1,
       pageSize: 5

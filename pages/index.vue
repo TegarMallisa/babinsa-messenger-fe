@@ -1,5 +1,6 @@
 <template>
   <NuxtLayout :name="layout">
+
     <div class="flex justify-center items-center h-screen bg-gray-200">
       <div class="bg-white p-8 rounded-lg w-[442px] h-flex">
         <span class="mb-4 text-[30px] font-bold block text-center">Selamat Datang Kembali</span>
@@ -30,7 +31,7 @@
               </div>
               <input :type="passwordFieldType" name="password" v-model="form.password"
                 class="block w-full text-[16px] rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
-                placeholder="Masukan Alamat email">
+                placeholder="Masukan Password">
               <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                 <button type="button" class="focus:outline-none " @click="togglePasswordVisibility">
                   <Icon name="heroicons:eye" v-if="!passwordVisible" class="h-6 w-6 text-gray-600" />
@@ -88,7 +89,7 @@ export default {
 
     async handleLogin() {
       try {
-        const response = await fetch("https://c7b2-2001-448a-4047-2f84-20c1-8c16-8476-82b1.ngrok-free.app/auth/v1/login", {
+        const response = await fetch(apiLink()+"/auth/v1/login", {
           method: "POST",
           credentials: "include",
           headers: {

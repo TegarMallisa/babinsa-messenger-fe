@@ -52,7 +52,8 @@
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="jenis-laporan" class="block text-[14px] mb-1">Jenis Laporan</label>
             <div class="relative">
-              <select id="jenis-laporan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+              <select id="jenis-laporan"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jenis Laporan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -67,7 +68,8 @@
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="daerah-militer" class="block text-[14px] mb-1">Daerah Militer</label>
             <div class="relative">
-              <select id="daerah-militer" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -95,7 +97,8 @@
 
 
           <div class="mb-4 mt-7 md:mb-0 ">
-            <button id="buttonTampilkan" class="bg-gradient-to-r from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white text-[16px] py-2 px-4 h-[44px] rounded-lg ml-auto">Tampilkan</button>
+            <button id="buttonTampilkan"
+              class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white text-[16px] py-2 px-4 h-[44px] rounded-lg ml-auto">Tampilkan</button>
           </div>
         </div>
       </div>
@@ -107,10 +110,11 @@
       <div class="sm:flex sm:items-center p-5">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Laporan</span>
-        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Laporan</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Laporan</span>
         </div>
         <div class="relative ml-auto mb-4">
-          <input type="text" id="periode-laporan" placeholder="Search" class="border rounded-lg p-1 text-[16px] py-2 pl-8">
+          <input type="text" id="periode-laporan" placeholder="Search"
+            class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
@@ -133,16 +137,22 @@
                 Jenis Laporan</th>
               <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
                 Tanggal Laporan</th>
-              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">
-                Aksi</th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider"></th>
             </tr>
           </thead>
           <tbody class="bg-card divide-y divide-gray-200">
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
-              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.pelapor }}
+              <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
+                <img :src="item.foto" alt="Member" class="h-[40px] w-[40px]">
+                <div class="flex flex-col pl-2">
+                  <span class="text-[14px] font-bold ">{{ item.pelapor }}</span>
+                  <span class="text-[14px]">{{ item.id }}</span>
+                </div>
+
               </td>
-              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{ item.jabatan }}
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
+              item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
               item.daerahMiliter }}</td>
@@ -150,12 +160,12 @@
               item.jenisLaporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
               item.tanggalLaporan }}</td>
-              <td class="px-6 py-4 whitespace-nowrap">
+              <td class="flex justify-end px-6 py-4 whitespace-nowrap ">
                 <button @click="openDeleteModal(item)" class="">
-                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-[#D92D20] hover:text-red-900" />
+                  <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-400 hover:text-red-900" />
                 </button>
                 <button @click="showModalDetail" class=" ml-5">
-                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-[#0086C9] hover:text-blue-900" />
+                  <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
             </tr>
@@ -165,24 +175,25 @@
       </div>
       <!-- Pagination -->
       <div class="flex justify-between p-4">
-          <button @click="prevPage" :disabled="currentPage === 1"
-            class="bg-card border h-[36px] w-[114px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
-            <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
-            Previous
-          </button>
-          <div>
-            <span v-for="page in totalPages" :key="page" class="mr-2"
-              :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
+        <button @click="prevPage" :disabled="currentPage === 1"
+          class="bg-card border h-[36px] w-[114px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
+          <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
+          Previous
+        </button>
+        <div>
+          <span v-for="page in totalPages" :key="page" class="mr-2"
+            :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
+            @click="changePage(page)">{{
               page }}</span>
-          </div>
-          <div>
-            <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
-              class="bg-card border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
-              Next
-              <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
-            </button>
-          </div>
         </div>
+        <div>
+          <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
+            class="bg-card border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
+            Next
+            <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Modal Delete -->
@@ -342,7 +353,7 @@
       </div>
     </div>
 
-<!-- Modal Sukses -->
+    <!-- Modal Sukses -->
     <SuccessModal v-if="showSuccessModal" :successMessage="successMessage" :successDescription="successDescription" />
 
   </div>
@@ -360,119 +371,95 @@ export default {
       selectedItem: null,
       data: [
         {
+          id: "12345",
           pelapor: "John Doe",
           jabatan: "Komandan",
           daerahMiliter: "Wilayah A",
           jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-08"
+          tanggalLaporan: "2024-03-08",
+          foto: "/_nuxt/public/account.svg"
         },
         {
+          id: "23456",
           pelapor: "Jane Smith",
-          jabatan: "Kepala Intelijen",
+          jabatan: "Letnan",
           daerahMiliter: "Wilayah B",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-07"
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-09",
+          foto: "/_nuxt/public/account.svg"
         },
         {
+          id: "34567",
           pelapor: "Alice Johnson",
-          jabatan: "Analis",
+          jabatan: "Sersan",
           daerahMiliter: "Wilayah C",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-06"
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-10",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Bob Brown",
-          jabatan: "Staf Operasi",
+          id: "45678",
+          pelapor: "Bob Williams",
+          jabatan: "Korporal",
           daerahMiliter: "Wilayah D",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-05"
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-11",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Eva Wilson",
-          jabatan: "Kepala Logistik",
+          id: "56789",
+          pelapor: "Eva Martinez",
+          jabatan: "Kapten",
           daerahMiliter: "Wilayah E",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-04"
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-12",
+          foto: "/_nuxt/public/account.svg"
         },
-        // Add more dummy data here
         {
-          pelapor: "Michael Johnson",
-          jabatan: "Kepala Keuangan",
+          id: "67890",
+          pelapor: "David Lee",
+          jabatan: "Mayor",
           daerahMiliter: "Wilayah F",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-03"
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-13",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Sarah White",
-          jabatan: "Kepala Personalia",
+          id: "78901",
+          pelapor: "Grace Wilson",
+          jabatan: "Letnan Jenderal",
           daerahMiliter: "Wilayah G",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-02"
+          jenisLaporan: "Laporan Harian",
+          tanggalLaporan: "2024-03-14",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "David Martinez",
-          jabatan: "Staf Administrasi",
+          id: "89012",
+          pelapor: "Michael Brown",
+          jabatan: "Kolonel",
           daerahMiliter: "Wilayah H",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-01"
+          jenisLaporan: "Laporan Bulanan",
+          tanggalLaporan: "2024-03-15",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "Emily Brown",
-          jabatan: "Analis Data",
+          id: "90123",
+          pelapor: "Sophia Anderson",
+          jabatan: "Mayor Jenderal",
           daerahMiliter: "Wilayah I",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-29"
+          jenisLaporan: "Laporan Tahunan",
+          tanggalLaporan: "2024-03-16",
+          foto: "/_nuxt/public/account.svg"
         },
         {
-          pelapor: "James Taylor",
-          jabatan: "Kepala Teknologi Informasi",
+          id: "01234",
+          pelapor: "William Miller",
+          jabatan: "Jenderal",
           daerahMiliter: "Wilayah J",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-28"
-        },
-        {
-          pelapor: "Olivia Anderson",
-          jabatan: "Kepala Operasi",
-          daerahMiliter: "Wilayah K",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-27"
-        },
-        {
-          pelapor: "Daniel Miller",
-          jabatan: "Staf Produksi",
-          daerahMiliter: "Wilayah L",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-26"
-        },
-        {
-          pelapor: "Sophia Thomas",
-          jabatan: "Kepala Penjualan",
-          daerahMiliter: "Wilayah M",
           jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-25"
-        },
-        {
-          pelapor: "Matthew Jackson",
-          jabatan: "Staf Pemasaran",
-          daerahMiliter: "Wilayah N",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-24"
-        },
-        {
-          pelapor: "Ava Harris",
-          jabatan: "Kepala Pengadaan",
-          daerahMiliter: "Wilayah O",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-23"
-        },
-        {
-          pelapor: "William Wilson",
-          jabatan: "Kepala Sumber Daya Manusia",
-          daerahMiliter: "Wilayah P",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-22"
-        },
-        // Add more dummy data as needed
+          tanggalLaporan: "2024-03-17",
+          foto: "/_nuxt/public/account.svg"
+        }
       ],
       currentPage: 1,
       pageSize: 5
