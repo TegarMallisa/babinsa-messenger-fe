@@ -58,10 +58,8 @@ export default {
 
         const response = await fetch(apiLink()+"/auth/v1/send-otp", {
           method: "POST",
+          headers: {"Content-Type": "application/json",},
           credentials: "include",
-          headers: {
-            "Content-Type": "application/json"
-          },
           body: JSON.stringify({
             email: this.email
           })
@@ -72,7 +70,7 @@ export default {
         if (response.status === 200) {
 
           const email = this.email;
-          this.$router.push({ path: '/reset-password/forgot-otp', query: { email } });
+          this.$router.push({ path: '/reset-password/input-otp', query: { email } });
         } else if (response.status === 400) {
           this.errorMessage = responseData.message;
           setTimeout(() => {

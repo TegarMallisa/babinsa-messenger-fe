@@ -63,16 +63,15 @@ export default {
         const otpString = this.otpCode.join('');
         const response = await fetch(apiLink() + "/auth/v1/input-otp", {
           method: "POST",
+          headers: {"Content-Type": "application/json",},
           credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
           body: JSON.stringify({
             email: this.email,
             otp: otpString
           })
         });
-        console.log(response.headers)
+        const cookieTes = useCookie('jwt')
+        console.log("Ini COokie:", cookieTes.value)
 
         const responseData = await response.json();
 

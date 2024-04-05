@@ -46,7 +46,7 @@
               <input type="checkbox" id="remember-me" class="mr-2">
               <label for="remember-me" class="text-gray-600 text-[14px]">Ingat Saya</label>
             </div>
-            <NuxtLink to="/reset-password/forgot-password" class="text-blue-500 text-[14px] hover:underline">Lupa Password?
+            <NuxtLink to="/reset-password/input-email" class="text-blue-500 text-[14px] hover:underline">Lupa Password?
             </NuxtLink>
           </div>
 

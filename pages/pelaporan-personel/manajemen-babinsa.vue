@@ -623,6 +623,24 @@ export default {
       pageSize: 5
     }
   },
+  // async mounted() {
+  //   try {
+  //     const response = await fetch(apiLink()+"/members/v1/list", {
+  //         method: "GET",
+  //         credentials: "include",
+  //         headers: {
+  //           "Content-Type": "application/json"
+  //         },
+  //       });
+  //     if (!response.ok) {
+  //       console.log('Gagal mengambil data');
+  //     }
+  //     const data = await response.json();
+  //     this.data = data.data;
+  //   } catch (error) {
+  //     console.error('Terjadi kesalahan saat mengambil data:', error);
+  //   }
+  // },
   computed: {
     paginatedData() {
       const startIndex = (this.currentPage - 1) * this.pageSize;

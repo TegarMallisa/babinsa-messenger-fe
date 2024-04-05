@@ -120,14 +120,10 @@ export default {
     },
     async submitForm() {
       try {
-        
         const response = await fetch(apiLink()+"/auth/v1/new-password", {
           method: "PATCH",
+          headers: {"Content-Type": "application/json",},
           credentials: "include",
-          headers: {
-            'Content-Type': 'application/json',
-            'getSetCookie': ''
-          },
           body: JSON.stringify({
             email: this.email,
             newPassword: this.newPassword,
@@ -147,7 +143,7 @@ export default {
             this.$router.push('/');
           }, 2000);
         } else if (response.status === 500) {
-          this.$router.push({path:'/reset-password/forgot-password', query: { msg: responseData.message}});
+          this.$router.push({path:'/reset-password/input-email', query: { msg: responseData.message}});
         } else {
           this.errorMessage = responseData.message;
           console.log(responseData.message);
