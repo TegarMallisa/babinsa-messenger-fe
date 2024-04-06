@@ -1,6 +1,6 @@
 <template>
   <div class="flex justify-center items-center h-screen bg-gray-200">
-    <div class="bg-white p-8 rounded-lg" style="width: 445px; height: 430px;">
+    <div class="bg-white p-8 rounded-lg w-[445px] h-flex">
       <span class="mb-4 text-3xl font-bold block text-center">Masukkan OTP</span>
       <span class="block mb-6 text-center">Masukan kode OTP yang dikirimkan melalui email yang anda masukan. <NuxtLink
           to="/reset-password/forgot-password" class="text-[#2E90FA] hover:text-[#2e5efa]">Ubah Email</NuxtLink>
@@ -13,9 +13,9 @@
       </div>
 
       <form @submit.prevent="handleOtp">
-        <div class="mb-6 relative flex justify-between">
+        <div class="mb-6 pl-6 relative flex justify-between">
           <input v-for="(code, index) in otpCode" :key="index" v-model="otpCode[index]" ref="otpInputs"
-            :id="'otp-' + (index + 1)" class="w-1/5 p-2 rounded border mr-9 text-center" type="text" maxlength="1"
+            :id="'otp-' + (index + 1)" class="w-1/5 p-2 rounded border mr-6 text-center" type="text" maxlength="1"
             placeholder="0" @input="handleInput(index)" required />
         </div>
 

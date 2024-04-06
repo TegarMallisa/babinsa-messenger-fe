@@ -100,7 +100,7 @@
           <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Laporan</span>
         </div>
         <div class="relative ml-auto mb-4">
-          <input type="text" id="periode-laporan" placeholder="Search"
+          <input type="text" v-model="searchTerm" placeholder="Search"
             class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
@@ -131,10 +131,10 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img :src="item.foto" alt="Member" class="h-[40px] w-[40px]">
+                <img :src="item.foto" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
-                  <span class="text-[14px] font-bold ">{{ item.pelapor }}</span>
-                  <span class="text-[14px]">{{ item.id }}</span>
+                  <span class="text-[14px] font-bold ">{{ item.personel }}</span>
+                  <span class="text-[14px]">{{ item.id_registrasi }}</span>
                 </div>
 
               </td>
@@ -144,9 +144,9 @@
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
       item.daerahMiliter }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.jenisLaporan }}</td>
+      item.jenis_laporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.tanggalLaporan }}</td>
+      item.Tanggal_laporan }}</td>
               <td class="flex justify-end px-6 py-4 whitespace-nowrap ">
                 <button @click="openDeleteModal(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-400 hover:text-red-900" />
@@ -159,6 +159,10 @@
           </tbody>
         </table>
 
+      </div>
+      <!-- Data Kosong -->
+      <div class="flex justify-center w-full text-gray-600">
+        <span v-if="!paginatedData.length" class="text-[14px] text-center">Data tidak ditemukan</span>
       </div>
       <!-- Pagination -->
       <div class="flex justify-between p-4">
@@ -356,113 +360,50 @@ export default {
       successDescription: "",
       showDetail: false,
       selectedItem: null,
-      data: [
-        {
-          id: "12345",
-          pelapor: "John Doe",
-          jabatan: "Komandan",
-          daerahMiliter: "Wilayah A",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-08",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "23456",
-          pelapor: "Jane Smith",
-          jabatan: "Letnan",
-          daerahMiliter: "Wilayah B",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-09",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "34567",
-          pelapor: "Alice Johnson",
-          jabatan: "Sersan",
-          daerahMiliter: "Wilayah C",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-10",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "45678",
-          pelapor: "Bob Williams",
-          jabatan: "Korporal",
-          daerahMiliter: "Wilayah D",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-11",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "56789",
-          pelapor: "Eva Martinez",
-          jabatan: "Kapten",
-          daerahMiliter: "Wilayah E",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-12",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "67890",
-          pelapor: "David Lee",
-          jabatan: "Mayor",
-          daerahMiliter: "Wilayah F",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-13",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "78901",
-          pelapor: "Grace Wilson",
-          jabatan: "Letnan Jenderal",
-          daerahMiliter: "Wilayah G",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-14",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "89012",
-          pelapor: "Michael Brown",
-          jabatan: "Kolonel",
-          daerahMiliter: "Wilayah H",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-15",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "90123",
-          pelapor: "Sophia Anderson",
-          jabatan: "Mayor Jenderal",
-          daerahMiliter: "Wilayah I",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-16",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "01234",
-          pelapor: "William Miller",
-          jabatan: "Jenderal",
-          daerahMiliter: "Wilayah J",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-17",
-          foto: "/_nuxt/public/account.svg"
-        }
-      ],
+      data: [],
       currentPage: 1,
-      pageSize: 5
+      pageSize: 5,
+      searchTerm: ''
+    }
+  },
+  async mounted() {
+    try {
+      const response = await fetch(apiLink() + "/report/v1/list", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+      });
+      if (!response.ok) {
+        console.log('Gagal mengambil data');
+      }
+      const data = await response.json();
+      this.data = data.data;
+
+    } catch (error) {
+      console.error('Terjadi kesalahan saat mengambil data:', error);
     }
   },
   computed: {
+    filteredData() {
+      return this.data.filter(item => {
+        return item.personel.toLowerCase().includes(this.searchTerm.toLowerCase());
+      });
+    },
     paginatedData() {
       const startIndex = (this.currentPage - 1) * this.pageSize;
       const endIndex = startIndex + this.pageSize;
-      return this.data.slice(startIndex, endIndex);
+      return this.filteredData.slice(startIndex, endIndex);
     },
     totalPages() {
-      return Math.ceil(this.data.length / this.pageSize);
+      return Math.ceil(this.filteredData.length / this.pageSize);
     }
   },
   methods: {
+    resetPage() {
+      this.currentPage = 1;
+    },
     nextPage() {
       this.currentPage++;
     },

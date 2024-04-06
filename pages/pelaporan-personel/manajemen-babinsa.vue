@@ -92,14 +92,14 @@
           <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
         </div>
         <div class="relative ml-auto mb-4">
-          <input type="text" id="periode-laporan" placeholder="Search"
+          <input type="text" v-model="searchTerm" placeholder="Search"
             class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
         </div>
       </div>
-      
+
       <!-- Tabel -->
       <div class="pt-1 overflow-auto">
         <table class="min-w-full divide-y bg-white">
@@ -126,22 +126,22 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img :src="item.foto" alt="Member" class="h-[40px] w-[40px]">
+                <img :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
-                  <span class="text-[14px] font-bold ">{{ item.pelapor }}</span>
-                  <span class="text-[14px]">{{ item.id }}</span>
+                  <span class="text-[14px] font-bold ">{{ item.nama }}</span>
+                  <span class="text-[14px]">{{ item.noregis_personil }}</span>
                 </div>
 
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-      item.jabatan }}
+                item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-      item.daerahMiliter }}</td>
+                item.wilayah }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-      item.jenisLaporan }}</td>
+                item.atasan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-      item.tanggalLaporan }}</td>
+                item.tgl_dibuat }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
                 <span
                   :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Tidak Aktif' }"
@@ -153,11 +153,11 @@
                 <button @click="showModalDelete(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
                 </button>
-                <button @click="showModalForm(item, submitFormEdit, 'Edit Anggota')" class="ml-5">
+                <button @click="showModalForm(item.id_personil, submitFormEdit, 'Edit Anggota')" class="ml-5">
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
-                <button @click="showModalDetail(item)" class=" ml-5">
+                <button @click="showModalDetail(item.id_personil)" class=" ml-5">
                   <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
@@ -165,6 +165,11 @@
           </tbody>
         </table>
 
+      </div>
+
+      <!-- Data Kosong -->
+      <div class="flex justify-center w-full text-gray-600">
+        <span v-if="!paginatedData.length" class="text-[14px] text-center">Data tidak ditemukan</span>
       </div>
 
       <!-- Pagination -->
@@ -178,7 +183,7 @@
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-      page }}</span>
+              page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
@@ -407,251 +412,50 @@ export default {
       fullName: '',
       email: '',
       phoneNumber: '',
-      data: [
-        {
-          id: "5210",
-          pelapor: "John Doe Kuy",
-          jabatan: "Komandan",
-          daerahMiliter: "Wilayah A",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-08",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5211",
-          pelapor: "Jane Doe",
-          jabatan: "Letnan",
-          daerahMiliter: "Wilayah B",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-09",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5212",
-          pelapor: "Alice Smith",
-          jabatan: "Sersan",
-          daerahMiliter: "Wilayah C",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-10",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5213",
-          pelapor: "Bob Johnson",
-          jabatan: "Korporal",
-          daerahMiliter: "Wilayah D",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-11",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5214",
-          pelapor: "Eva Martinez",
-          jabatan: "Kapten",
-          daerahMiliter: "Wilayah E",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-12",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5215",
-          pelapor: "David Lee",
-          jabatan: "Mayor",
-          daerahMiliter: "Wilayah F",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-13",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5216",
-          pelapor: "Grace Wilson",
-          jabatan: "Letnan Jenderal",
-          daerahMiliter: "Wilayah G",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-14",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5217",
-          pelapor: "Michael Brown",
-          jabatan: "Kolonel",
-          daerahMiliter: "Wilayah H",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-15",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5218",
-          pelapor: "Sophia Anderson",
-          jabatan: "Mayor Jenderal",
-          daerahMiliter: "Wilayah I",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-16",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5219",
-          pelapor: "William Miller",
-          jabatan: "Jenderal",
-          daerahMiliter: "Wilayah J",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-17",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5220",
-          pelapor: "Olivia Taylor",
-          jabatan: "Sersan Mayor",
-          daerahMiliter: "Wilayah K",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-18",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5221",
-          pelapor: "James Brown",
-          jabatan: "Letnan Kolonel",
-          daerahMiliter: "Wilayah L",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-19",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5222",
-          pelapor: "Emily Garcia",
-          jabatan: "Sersan Satu",
-          daerahMiliter: "Wilayah M",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-20",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5223",
-          pelapor: "Daniel Martinez",
-          jabatan: "Kapten Satu",
-          daerahMiliter: "Wilayah N",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-21",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5224",
-          pelapor: "Chloe Johnson",
-          jabatan: "Korporal Satu",
-          daerahMiliter: "Wilayah O",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-22",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5225",
-          pelapor: "Alexander Wilson",
-          jabatan: "Mayor Satu",
-          daerahMiliter: "Wilayah P",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-23",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5226",
-          pelapor: "Samantha Brown",
-          jabatan: "Kolonel Satu",
-          daerahMiliter: "Wilayah Q",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-24",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5227",
-          pelapor: "Benjamin Miller",
-          jabatan: "Jenderal Satu",
-          daerahMiliter: "Wilayah R",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-25",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5228",
-          pelapor: "Madison Taylor",
-          jabatan: "Letnan Satu",
-          daerahMiliter: "Wilayah S",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-26",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5229",
-          pelapor: "William Garcia",
-          jabatan: "Sersan Dua",
-          daerahMiliter: "Wilayah T",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-27",
-          status: "Tidak Aktif",
-          foto: "/_nuxt/public/account.svg"
-        },
-        {
-          id: "5230",
-          pelapor: "Olivia Martinez",
-          jabatan: "Kapten Dua",
-          daerahMiliter: "Wilayah U",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-28",
-          status: "Aktif",
-          foto: "/_nuxt/public/account.svg"
-        }
-      ],
+      data: [],
       currentPage: 1,
-      pageSize: 5
+      pageSize: 5,
+      searchTerm: ''
     }
   },
-  // async mounted() {
-  //   try {
-  //     const response = await fetch(apiLink()+"/members/v1/list", {
-  //         method: "GET",
-  //         credentials: "include",
-  //         headers: {
-  //           "Content-Type": "application/json"
-  //         },
-  //       });
-  //     if (!response.ok) {
-  //       console.log('Gagal mengambil data');
-  //     }
-  //     const data = await response.json();
-  //     this.data = data.data;
-  //   } catch (error) {
-  //     console.error('Terjadi kesalahan saat mengambil data:', error);
-  //   }
-  // },
+  async mounted() {
+    try {
+      const response = await fetch(apiLink() + "/members/v1/list", {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        },
+      });
+      if (!response.ok) {
+        console.log('Gagal mengambil data');
+      }
+      const data = await response.json();
+      this.data = data.data;
+    } catch (error) {
+      console.error('Terjadi kesalahan saat mengambil data:', error);
+    }
+  },
   computed: {
+    filteredData() {
+      return this.data.filter(item => {
+        return item.nama.toLowerCase().includes(this.searchTerm.toLowerCase());
+      });
+    },
     paginatedData() {
       const startIndex = (this.currentPage - 1) * this.pageSize;
       const endIndex = startIndex + this.pageSize;
-      return this.data.slice(startIndex, endIndex);
+      return this.filteredData.slice(startIndex, endIndex);
     },
     totalPages() {
-      return Math.ceil(this.data.length / this.pageSize);
+      return Math.ceil(this.filteredData.length / this.pageSize);
     }
   },
+
   methods: {
+    resetPage() {
+      this.currentPage = 1;
+    },
     previewImage(event) {
       const file = event.target.files[0];
       if (file && file.type.includes('image')) {
