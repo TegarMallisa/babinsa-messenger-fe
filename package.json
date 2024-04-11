@@ -23,8 +23,5 @@
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.11.4"
-  },
-  "overrides": {
-    "vue": "latest"
   }
 }
