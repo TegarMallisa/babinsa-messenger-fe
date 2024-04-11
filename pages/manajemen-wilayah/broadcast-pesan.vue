@@ -1,27 +1,25 @@
 <template>
   <div>
-    <NuxtLink to="/dashboard">
-      <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-    </NuxtLink>
+    <!-- Address -->
+    <Address :menu="'Manajemen Wilayah'" :pathSubMenu="'/manajemen-wilayah/broadcast-pesan'"
+      :subMenu="'Broadcast Pesan'" />
 
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
+    <!-- Judul Halaman -->
+    <div class="mt-4  sm:flex sm:justify-between items-center">
+      <!-- Bagian Judul -->
+      <div class="mb-5">
+        <span class="text-[30px] font-semibold">Broadcast Pesan</span>
+      </div>
 
-    <span class="mr-2 text-gray-500 text-xs">Manajemen Wilayah</span>
-
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-    <NuxtLink to="/pelaporan-personel/boardcast-pesan" class="text-gray-500 text-xs">
-      Boardcast Pesan
-    </NuxtLink>
-
-    <div class="mt-4 flex justify-between items-center">
-      <span class="text-2xl font-semibold">Boardcast Pesan</span>
-      <div class="">
-        <button class="bg-white font-semibold p-2 pl-5 rounded-md border shadow mr-3">
+      <!-- Bagian Tombol -->
+      <div class="mb-5">
+        <button class="bg-white font-semibold p-2 pl-5 h-[44px] ext-[16px] rounded-lg border shadow mr-3">
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
-        <button class="bg-green-800  text-white font-semibold p-2 rounded-md border shadow">
+
+        <button @click="showModalForm(item, submitFormAdd, 'Tambah Anggota')"
+          class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white font-semibold p-2 pr-4 pl-4 h-[44px] ext-[16px] rounded-lg border ">
           <Icon name="heroicons:plus" class="h-5 w-5 text-white text-muted-foreground" />
           Buat Pesan
         </button>
@@ -29,11 +27,21 @@
     </div>
 
     <div class="rounded-lg border bg-white mt-5">
-      <div class="flex items-center p-5">
-        <span class="font-semibold pr-3">Message List</span>
-        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-xs">{{ data.length }} Messages</span>
+      <!-- Judul Tabel -->
+      <div class="sm:flex sm:items-center p-5 pb-1">
+        <div class="mb-4">
+          <span class="font-semibold text-[18px] pr-3">Broadcast Pesan</span>
+        </div>
+        <div class="relative ml-auto mb-4">
+          <input type="text" id="periode-laporan" placeholder="Search"
+            class="border rounded-lg p-1 text-[16px] py-2 pl-8">
+          <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
+            <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
+          </div>
+        </div>
       </div>
-      <div class="pt-1">
+      <!-- Table -->
+      <div class="pt-1 overflow-auto">
         <table class="min-w-full divide-y bg-white">
           <thead class="bg-gray-50">
             <tr>
@@ -58,9 +66,9 @@
               <td class="px-6 py-4 whitespace-nowrap">
                 <span
                   :class="[item.status === 'Terkirim' ? 'bg-green-100 text-green-900' : 'bg-yellow-100 text-yellow-900', 'p-1 rounded-xl text-xs']">{{
-          item.status }}</span>
+      item.status }}</span>
               </td>
-              <td class="px-5 py-4 whitespace-nowrap">
+              <td class="flex justify-end px-6 py-4 whitespace-nowrap">
                 <button @click="deleteItem(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
                 </button>
@@ -86,7 +94,7 @@
         <div>
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
-          page }}</span>
+      page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
@@ -103,6 +111,9 @@
 
 
 <script>
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {

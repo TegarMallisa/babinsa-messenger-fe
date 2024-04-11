@@ -1,107 +1,120 @@
 <template>
   <div>
-    <NuxtLink to="/dashboard">
-      <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-    </NuxtLink>
 
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
+    <!-- address -->
+    <Address :menu="'Pimpinan'" :pathSubMenu="'/pimpinan/analytic-pimpinan'"
+      :subMenu="'Analytic Pimpinan'" />
 
-    <span class="mr-2 text-gray-500 text-xs">Manajemen Wilayah</span>
-
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-    <NuxtLink to="/pelaporan-personel/manajemen-laporan" class="text-gray-500 text-xs">
-      Daftar Anggota
-    </NuxtLink>
-
-    <div class="mt-4 flex justify-between items-center">
-      <span class="text-2xl font-semibold">Daftar Anggota</span>
+    <!-- Judul Halaman -->
+    <div class="mt-4  sm:flex sm:justify-between items-center">
+      <!-- Bagian Judul -->
+      <div class="">
+        <span class="text-[30px] font-semibold">Manajemen Anggota</span>
+      </div>
     </div>
 
-
-
+    <!-- filter -->
     <div class="rounded-lg border bg-white mt-5 p-5">
       <div class="flex items-center justify-center">
         <div class="flex flex-wrap items-center justify-between w-full">
-
-          <!-- Input 1: Daerah Militer -->
-          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow">
-            <label for="daerah-militer" class="block mb-1">Kodam</label>
+          <!-- Input 1: Kodam -->
+          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="daerah-militer" class="block text-[14px] mb-1">Pilih Kodam</label>
             <div class="relative">
-              <select id="daerah-militer" class="w-full pr-4 py-2 border rounded-md">
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Kodam</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
-          <!-- Input 2: Jabatan -->
-          <div class="w-full md:w-1/6 pr-4 flex-grow">
-            <label for="jabatan" class="block mb-1">Korem</label>
+          <!-- Input 2: Korem -->
+          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="daerah-militer" class="block text-[14px] mb-1">Pilih Korem</label>
             <div class="relative">
-              <select id="jabatan" class="w-full pr-4 py-2 border rounded-md ">
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Korem</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
-          <!-- Input 2: Jabatan -->
-          <div class="w-full md:w-1/6 pr-4 flex-grow">
-            <label for="jabatan" class="block mb-1">Kodim</label>
+          <!-- Input 3: Kodim -->
+          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="daerah-militer" class="block text-[14px] mb-1">Pilih Kodim</label>
             <div class="relative">
-              <select id="jabatan" class="w-full pr-4 py-2 border rounded-md ">
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Kodim</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
-          <!-- Input 2: Jabatan -->
-          <div class="w-full md:w-1/6 pr-4 flex-grow">
-            <label for="jabatan" class="block mb-1">Koramil</label>
+          <!-- Input 4: Koramil -->
+          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="daerah-militer" class="block text-[14px] mb-1">Pilih Koramil</label>
             <div class="relative">
-              <select id="jabatan" class="w-full pr-4 py-2 border rounded-md ">
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Koramil</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
-          <!-- Input 2: Jabatan -->
-          <div class="w-full md:w-1/6 pr-4 flex-grow">
-            <label for="jabatan" class="block mb-1">Binaan</label>
+          <!-- Input 5: Binaan -->
+          <div class="w-full md:w-1/6 mb-4 md:mb-0 pr-4 flex-grow relative">
+            <label for="daerah-militer" class="block text-[14px] mb-1">Pilih Binaan</label>
             <div class="relative">
-              <select id="jabatan" class="w-full pr-4 py-2 border rounded-md ">
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+                style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Binaan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
-              <HeroIconChevronDown class="absolute top-3 right-3 h-6 w-6 text-gray-400 pointer-events-none" />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
+              </div>
             </div>
           </div>
 
-
-
+          <!-- Button -->
           <div class="mb-4 mt-7 md:mb-0 ">
-            <button id="buttonTampilkan" class="bg-green-800 text-white py-2 px-4 rounded-md ml-auto">Tampilkan</button>
+            <button id="buttonTampilkan"
+              class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="flex pt-4">
-      <div class="flex p-4 bg-white rounded-md w-full md:w-1/2 border mr-5">
+    <div class="sm:flex sm:justify-between">
+      <div class="flex p-4 mt-4 h-[104px] bg-white rounded-md w-full md:w-1/2 border">
         <img src="/public/area-tanam.svg" alt="Area tanam">
         <div class="ml-5 inline-grid">
           <span class="text-3xl font-bold">22</span>
           <span>Area Tanam</span>
         </div>
       </div>
-      <div class="flex p-3 bg-white rounded-md w-full md:w-1/2 border">
+      <div class="flex p-3 mt-4 h-[104px] bg-white rounded-md w-full md:w-1/2 border">
         <img src="/public/jenis-pohon.svg" alt="Area tanam">
         <div class="ml-5 inline-grid">
           <span class="text-3xl font-bold">22</span>
@@ -110,8 +123,8 @@
       </div>
     </div>
 
-    <div class="flex pt-4">
-      <div class=" bg-white  rounded-md w-full md:w-3/5 border mr-5">
+    <div class="sm:flex sm:justify-between">
+      <div class=" mt-4 bg-white  rounded-md w-full md:w-1/2 border mr-5">
         <div class="p-5 pb-10">
           <span>Progress Penanaman</span>
         </div>
@@ -130,25 +143,25 @@
           <span class="text-2xl ">800.000 / 1.000.000</span>
         </div>
       </div>
-      <div class="flex-row p-3 bg-white rounded-md w-full md:w-2/5 border">
-      <span class="flex-none">Jenis Pohon</span>
-      <div class="flex-grow">
-        <PieChart :chartData="chartData"/>
+      <div class="flex-row mt-4 p-3 bg-white rounded-md w-full md:w-1/2 border">
+        <span class="flex-none">Jenis Pohon</span>
+        <div class="flex-grow">
+          <PieChart :chartData="chartData" />
+        </div>
       </div>
     </div>
-    </div>
-    
-    <div class="flex pt-4">
-      <div class="bg-white rounded-md w-full border mr-5">
+
+    <div class="sm:flex pt-4">
+      <div class="bg-white rounded-md w-full border">
         <span class="flex-none">Jumlah Pohon</span>
         <div class="flex-grow p-10">
           <BarChart :chartData="barChartData" />
         </div>
       </div>
     </div>
-    
-    <div class="flex pt-4">
-      <div class=" bg-white rounded-md w-full border mr-5">
+
+    <div class="sm:flex pt-4">
+      <div class=" bg-white rounded-md w-full border">
         <div class="p-5">
           <span>Peta Sebaran Daerah Tanah</span>
         </div>
@@ -159,28 +172,28 @@
     </div>
 
 
-    <div class="flex pt-4">
+    <div class="sm:flex pt-4">
       <div class="bg-white rounded-md w-full border">
         <div class="p-5">
           <span>Target Wilayah</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="min-w-full">
+        <div class="flex overflow-auto">
+          <table class="min-w-full divide-y">
             <thead>
               <tr>
-                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No
+                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 tracking-wider">No
                 </th>
-                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 tracking-wider">
                   Daerah Militer</th>
-                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 tracking-wider">
                   Jumlah Pohon Tertanam</th>
-                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 tracking-wider">
                   Target Pohon</th>
-                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 tracking-wider">
                   Progress</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody class="bg-white divide-y divide-gray-200">
               <!-- Table rows with dynamic data -->
               <tr v-for="(item, index) in targetWilayahData" :key="index">
                 <td class="px-6 py-4 whitespace-nowrap">{{ index + 1 }}</td>
@@ -204,6 +217,9 @@
 </template>
 
 <script>
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {

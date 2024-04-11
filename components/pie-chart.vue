@@ -1,5 +1,5 @@
 <template>
-  <div id="chartdiv" class="w-full h-96"></div>
+  <div id="chartdiv" class="w-[280px] h-[280px]"></div>
 </template>
 
 <script>

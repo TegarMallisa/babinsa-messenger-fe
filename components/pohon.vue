@@ -1,0 +1,149 @@
+<template>
+    <div>
+        <div class="flex flex-col genealogy-scroll items-center ">
+            <div class="genealogy-tree overflow-auto">
+                <ul>
+                    <li v-for="(member, index) in family" :key="index">
+                        <a href="javascript:void(0);" @click="toggleMember(member)">
+                            <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
+                                <div class="sm:flex sm:justify-center">
+                                    <img src="/public/account.svg" alt="Member" class=" h-[40px] w-[40px]">
+                                </div>
+                                <div class="flex flex-col items-start pl-2">
+                                    <span class="text-[14] font-bold">{{ member.wilayah }}</span>
+                                    <span class="text-[14]">{{ member.nama }}</span>
+                                </div>
+
+                            </div>
+
+                        </a>
+                        <ul class="flex flex-col items-center"
+                            v-if="member.open && member.children && member.children.length">
+                            <Pohon :family="member.children"></Pohon>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</template>
+
+<script>
+export default {
+  props: {
+    family: {
+      type: Array,
+      required: true
+    }
+  },
+  methods: {
+    toggleMember(member) {
+      member.open = !member.open; // Toggle the open status of the current member
+    }
+  }
+};
+</script>
+
+<style>
+.genealogy-tree ul {
+    padding-top: 20px;
+    position: relative;
+    padding-left: 0px;
+    display: flex;
+}
+
+.genealogy-tree li {
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 5px 0 5px;
+}
+
+.genealogy-tree li::before,
+.genealogy-tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 2px solid #ccc;
+    width: 50%;
+    height: 18px;
+}
+
+.genealogy-tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 2px solid #ccc;
+}
+
+.genealogy-tree li:only-child::after,
+.genealogy-tree li:only-child::before {
+    display: none;
+}
+
+.genealogy-tree li:only-child {
+    padding-top: 0;
+}
+
+.genealogy-tree li:first-child::before,
+.genealogy-tree li:last-child::after {
+    border: 0 none;
+}
+
+.genealogy-tree li:last-child::before {
+    border-right: 2px solid #ccc;
+    border-radius: 0 5px 0 0;
+}
+
+.genealogy-tree li:first-child::after {
+    border-radius: 5px 0 0 0;
+}
+
+.genealogy-tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px solid #ccc;
+    width: 0;
+    height: 20px;
+}
+
+.genealogy-tree li a {
+    text-decoration: none;
+    color: #666;
+    font-family: arial, verdana, tahoma;
+    font-size: 11px;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+.genealogy-tree li a:hover+ul li::after,
+.genealogy-tree li a:hover+ul li::before,
+.genealogy-tree li a:hover+ul::before,
+.genealogy-tree li a:hover+ul ul::before {
+    border-color: #fbba00;
+}
+
+/* Member Card Design */
+.member-view-box {
+    padding: 0px 20px;
+    text-align: center;
+    border-radius: 4px;
+    position: relative;
+}
+
+.member-image {
+    width: 60px;
+    position: relative;
+}
+
+.member-image img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    background-color: #000;
+    z-index: 1;
+}
+</style>

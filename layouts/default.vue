@@ -1,10 +1,14 @@
 <template>
-
-    <div class="lg:grid lg:grid-cols-12 ">
+  <!-- Header for Sidebar Toggle -->
+  <header class="lg:hidden bg-card p-3 z-10">
+    <HeaderMenu />
+  </header>
+    <div class="lg:grid font-sans-inter lg:grid-cols-[280px,1fr] ">
       <!-- Sidebar -->
-      <Sidebar class="sticky top-[0px] hidden h-[calc(100vh-0px)] lg:col-span-2 lg:block" />
+      <Sidebar class="sticky top-[0px] hidden h-[calc(100vh-0px)]  lg:block min-w-[270px]" />
+      
       <!-- Main Section -->
-      <main class="lg:col-span-10 bg-background m-5">
+      <main class=" bg-background m-5">
         <slot />
       </main>
       

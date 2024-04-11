@@ -1,54 +1,53 @@
 <template>
   <div>
-    <NuxtLink to="/dashboard">
-      <Icon name="heroicons:home" class="h-5 w-5 mr-1 text-muted-foreground" />
-    </NuxtLink>
+    <!-- Address -->
+    <Address :menu="'Pelaporan Personel'" :pathSubMenu="'/pelaporan-personel/manajemen-babinsa'"
+      :subMenu="'Manajemen Babinsa'" />
 
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
+    <!-- Judul Halaman -->
+    <div class="mt-4  sm:flex sm:justify-between items-center">
+      <!-- Bagian Judul -->
+      <div class="mb-5">
+        <span class="text-[30px] font-semibold">Manajemen Babinsa</span>
+      </div>
 
-    <span class="mr-2 text-gray-500 text-xs">Pelaporan Personel</span>
-
-    <Icon name="heroicons:chevron-right" class="h-4 w-4 mr-1 text-muted-foreground" />
-
-    <NuxtLink to="/pelaporan-personel/manajemen-babinsa" class="text-gray-500 text-xs">
-      Manajemen Babinsa
-    </NuxtLink>
-
-    <div class="mt-4 flex justify-between items-center">
-      <span class="text-2xl font-semibold">Manajemen Laporan</span>
-      <div class="">
-        <button class="bg-white font-semibold p-2 pl-5 rounded-md border shadow mr-3">
+      <!-- Bagian Tombol -->
+      <div class="mb-5">
+        <button class="bg-white font-semibold p-2 pl-5 h-[44px] ext-[16px] rounded-lg border shadow mr-3">
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
+
         <button @click="showModalForm(item, submitFormAdd, 'Tambah Anggota')"
-          class="bg-green-800  text-white font-semibold p-2 pr-4 pl-4 rounded-md border shadow">
+          class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white font-semibold p-2 pr-4 pl-4 h-[44px] ext-[16px] rounded-lg border ">
           <Icon name="heroicons:plus" class="h-5 w-5 text-white text-muted-foreground" />
           Akun
         </button>
       </div>
     </div>
 
-    <div class="rounded-lg border bg-white mt-5 p-5">
+    <!-- Filter -->
+    <div class="rounded-lg border bg-card p-5">
       <div class="flex items-center justify-center">
         <div class="flex flex-wrap items-center justify-between w-full">
           <!-- Input 1: Periode Laporan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="periode-laporan" class="block mb-1">Periode Laporan</label>
+            <label for="periode-laporan" class="block text-[14px] mb-1">Periode Laporan</label>
             <div class="relative">
               <div class="absolute top-0 right-2 flex items-center h-full text-gray-400">
                 <Icon name="heroicons:calendar" class="h-5 w-5 mr-2 text-muted-foreground" />
               </div>
               <input type="text" id="periode-laporan" placeholder="Pilih Periode"
-                class="w-full rounded border p-1 py-2 pr-4 pl-4">
+                class="w-full h-[44px] text-[16px] rounded-lg border p-1 py-2 pr-4 pl-4">
             </div>
           </div>
 
           <!-- Input 2: Daerah Militer -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="daerah-militer" class="block mb-1">Daerah Militer</label>
+            <label for="daerah-militer" class="block text-[14px] mb-1">Daerah Militer</label>
             <div class="relative">
-              <select id="daerah-militer" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+              <select id="daerah-militer"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -61,9 +60,9 @@
 
           <!-- Input 3: Jabatan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
-            <label for="Jabatan" class="block mb-1">Jenis Jabatan</label>
+            <label for="Jabatan" class="block text-[14px] mb-1">Jenis Jabatan</label>
             <div class="relative">
-              <select id="Jabatan" class="w-full py-2 border rounded-md pl-4 pr-10 appearance-none"
+              <select id="Jabatan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
@@ -77,89 +76,122 @@
 
 
           <div class="mb-4 mt-7 md:mb-0 ">
-            <button id="buttonTampilkan" class="bg-green-800 text-white py-2 px-4 rounded-md ml-auto">Tampilkan</button>
+            <button id="buttonTampilkan"
+              class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="rounded-lg border bg-white mt-5">
-      <div class="flex items-center p-5">
-        <span class="font-semibold pr-3">Daftar Anggota</span>
-        <span class="bg-green-100 p-1 text-green-900 rounded-xl text-xs">100 Akun</span>
-        <div class="relative ml-auto">
-          <input type="text" id="periode-laporan" placeholder="Search" class="border p-1 pl-8">
+    <!-- Konten -->
+    <div class="rounded-lg border  bg-card mt-5">
+      <!-- Judul Tabel -->
+      <div class="sm:flex sm:items-center p-5 pb-1">
+        <div class="mb-4">
+          <span class="font-semibold text-[18px] pr-3">Daftar Anggota</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
+        </div>
+        <div class="relative ml-auto mb-4">
+          <input type="text" v-model="searchTerm" placeholder="Search"
+            class="border rounded-lg p-1 text-[16px] py-2 pl-8">
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
         </div>
       </div>
-      <div class="pt-1">
+
+      <!-- Tabel -->
+      <div class="pt-1 overflow-auto">
         <table class="min-w-full divide-y bg-white">
           <thead class="bg-gray-50">
             <tr>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">No</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Akun Personel
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">No</th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Akun
+                Personel
               </th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Jabatan</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Daerah
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Jabatan
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Daerah
                 Militer</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Atasan</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Tanggal
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Atasan
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Tanggal
                 Dibuat</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider">Status</th>
-              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider"></th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider">Status
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-[12px] font-medium text-gray-500 tracking-wider"></th>
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
             <tr v-for="(item, index) in paginatedData" :key="index">
-              <td class="px-6 py-4 whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{ item.pelapor }}
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
+              <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
+                <img v-if="!item.gambar" src="/public/account.svg" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <div class="flex flex-col pl-2">
+                  <span class="text-[14px] font-bold ">{{ item.nama }}</span>
+                  <span class="text-[14px]">{{ item.noregis_personil }}</span>
+                </div>
+
               </td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{ item.jabatan }}
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
+                item.jabatan }}
               </td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.daerahMiliter }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.jenisLaporan }}</td>
-              <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-          item.tanggalLaporan }}</td>
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
+                item.Daerah_militer }}</td>
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
+                item.atasan }}</td>
+              <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
+                item.tgl_dibuat }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
-                <span class="p-1 pl-3 pr-3 bg-green-100 text-green-900 rounded-xl text-xs">{{ item.status }}</span>
+                <span
+                  :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Tidak Aktif' }"
+                  class="p-1 pl-3 pr-3 rounded-xl text-[12px]">
+                  {{ item.status }}
+                </span>
               </td>
-              <td class="px-5 py-4 whitespace-nowrap">
+              <td class="flex justify-end px-5 py-4 whitespace-nowrap">
                 <button @click="showModalDelete(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-600 hover:text-red-900" />
                 </button>
-                <button @click="showModalForm(item, submitFormEdit, 'Edit Anggota')" class="ml-5">
+                <button @click="showModalForm(item.id_personil, submitFormEdit, 'Edit Anggota')" class="ml-5">
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
-                <button @click="showModalDetail(item)" class=" ml-5">
+                <button @click="showModalDetail(item.id_personil)" class=" ml-5">
                   <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
             </tr>
           </tbody>
         </table>
-        <div class="flex justify-between p-4">
-          <button @click="prevPage" :disabled="currentPage === 1"
-            class="bg-white border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
-            <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
-            Previous
+
+      </div>
+
+      <!-- Data Kosong -->
+      <div class="flex justify-center w-full text-gray-600">
+        <span v-if="!paginatedData.length" class="text-[14px] text-center">Data tidak ditemukan</span>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-between p-4">
+        <button @click="prevPage" :disabled="currentPage === 1"
+          class="bg-white border h-[36px] w-[114px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md mr-2">
+          <Icon name="heroicons:arrow-left" class="h-5 w-5 text-muted-foreground" />
+          Previous
+        </button>
+        <div>
+          <span v-for="page in totalPages" :key="page" class="mr-2"
+            :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
+            @click="changePage(page)">{{
+              page }}</span>
+        </div>
+        <div>
+          <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
+            class="bg-white border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
+            Next
+            <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
           </button>
-          <div>
-            <span v-for="page in totalPages" :key="page" class="mr-2"
-              :class="{ 'bg-green-100 rounded p-1 text-green-800': currentPage === page }" @click="changePage(page)">{{
-          page }}</span>
-          </div>
-          <div>
-            <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
-              class="bg-white border-2 border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
-              Next
-              <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -188,7 +220,7 @@
       </div>
     </div>
 
-    <!-- Modal Form Edit -->
+    <!-- Modal Form -->
     <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
       <!-- Latar belakang abu-abu -->
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalForm"
@@ -354,15 +386,19 @@
         </div>
       </div>
     </div>
-
+    <!-- Modal Sukses -->
     <SuccessModal v-if="showSuccessModal" :successMessage="successMessage" :successDescription="successDescription" />
   </div>
 </template>
 
 <script>
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {
+      personel: usePelaporanPersonel(),
       imagePreview: '/_nuxt/public/account.svg',
       showDeleteModal: false,
       itemToDelete: null,
@@ -381,152 +417,38 @@ export default {
       fullName: '',
       email: '',
       phoneNumber: '',
-      data: [
-        {
-          pelapor: "John Doe",
-          jabatan: "Komandan",
-          daerahMiliter: "Wilayah A",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-08",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Jane Smith",
-          jabatan: "Kepala Intelijen",
-          daerahMiliter: "Wilayah B",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-07",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Alice Johnson",
-          jabatan: "Analis",
-          daerahMiliter: "Wilayah C",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-06",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Bob Brown",
-          jabatan: "Staf Operasi",
-          daerahMiliter: "Wilayah D",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-05",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Eva Wilson",
-          jabatan: "Kepala Logistik",
-          daerahMiliter: "Wilayah E",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-03-04",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Michael Johnson",
-          jabatan: "Kepala Keuangan",
-          daerahMiliter: "Wilayah F",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-03-03",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Sarah White",
-          jabatan: "Kepala Personalia",
-          daerahMiliter: "Wilayah G",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-03-02",
-          status: "Aktif"
-        },
-        {
-          pelapor: "David Martinez",
-          jabatan: "Staf Administrasi",
-          daerahMiliter: "Wilayah H",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-03-01",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Emily Brown",
-          jabatan: "Analis Data",
-          daerahMiliter: "Wilayah I",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-29",
-          status: "Aktif"
-        },
-        {
-          pelapor: "James Taylor",
-          jabatan: "Kepala Teknologi Informasi",
-          daerahMiliter: "Wilayah J",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-28",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Olivia Anderson",
-          jabatan: "Kepala Operasi",
-          daerahMiliter: "Wilayah K",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-27",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Daniel Miller",
-          jabatan: "Staf Produksi",
-          daerahMiliter: "Wilayah L",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-26",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Sophia Thomas",
-          jabatan: "Kepala Penjualan",
-          daerahMiliter: "Wilayah M",
-          jenisLaporan: "Laporan Harian",
-          tanggalLaporan: "2024-02-25",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Matthew Jackson",
-          jabatan: "Staf Pemasaran",
-          daerahMiliter: "Wilayah N",
-          jenisLaporan: "Laporan Mingguan",
-          tanggalLaporan: "2024-02-24",
-          status: "Aktif"
-        },
-        {
-          pelapor: "Ava Harris",
-          jabatan: "Kepala Pengadaan",
-          daerahMiliter: "Wilayah O",
-          jenisLaporan: "Laporan Bulanan",
-          tanggalLaporan: "2024-02-23",
-          status: "Aktif"
-        },
-        {
-          pelapor: "William Wilson",
-          jabatan: "Kepala Sumber Daya Manusia",
-          daerahMiliter: "Wilayah P",
-          jenisLaporan: "Laporan Tahunan",
-          tanggalLaporan: "2024-02-22",
-          status: "Aktif"
-        },
-        // Add more dummy data as needed
-      ],
+      data: [],
       currentPage: 1,
-      pageSize: 5
+      pageSize: 5,
+      searchTerm: ''
     }
   },
+  async mounted() {
+    // Memanggil API
+    await this.personel.fetchPersonel()
+    this.data = this.personel.dataPersonel.data
+
+  },
   computed: {
+    filteredData() {
+      return this.data.filter(item => {
+        return item.nama.toLowerCase().includes(this.searchTerm.toLowerCase());
+      });
+    },
     paginatedData() {
       const startIndex = (this.currentPage - 1) * this.pageSize;
       const endIndex = startIndex + this.pageSize;
-      return this.data.slice(startIndex, endIndex);
+      return this.filteredData.slice(startIndex, endIndex);
     },
     totalPages() {
-      return Math.ceil(this.data.length / this.pageSize);
+      return Math.ceil(this.filteredData.length / this.pageSize);
     }
   },
+
   methods: {
+    resetPage() {
+      this.currentPage = 1;
+    },
     previewImage(event) {
       const file = event.target.files[0];
       if (file && file.type.includes('image')) {
@@ -560,6 +482,9 @@ export default {
           this.successMessage = "Berhasil Dihapus";
           this.successDescription = "Anda berhasil menghapus anggota";
           this.showSuccessModal = true;
+          setTimeout(() => {
+            this.showSuccessModal = false;
+          }, 2000);
         }
       }
     },
