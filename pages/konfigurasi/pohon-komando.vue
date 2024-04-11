@@ -49,62 +49,25 @@
 </template>
 
 <script>
+import { useKonfigurasi } from '~/stores/useKonfigurasi';
+
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {
+      pohon: useKonfigurasi(),
       isDataKomandoActive: true,
       isPohonKomandoActive: false,
-      familyData: [
-        {
-          name: "Cameron Williamson",
-          image: "/account.svg",
-          position: "KSAD",
-          children: [
-            {
-              name: "Eleanor Pena",
-              image: "/account.svg",
-              position: "KODAM",
-              children: [
-                {
-                  name: "Bessie Cooper",
-                  image: "/account.svg",
-                  position: "KOREM 072/Pamungkas (DIY)",
-                  children: [
-                    {
-                      name: "Ralph Edwards",
-                      image: "/account.svg",
-                      position: "KODIM 0732/Sleman (DIY)",
-                    },
-                    {
-                      name: "Darrell Steward",
-                      image: "/account.svg",
-                      position: "KODIM 1006/Babarsari",
-                    },
-                  ]
-                },
-                {
-                  name: "Devon Lane",
-                  image: "/account.svg",
-                  position: "KOREM 101/Antasari",
-                  children: [
-                    {
-                      name: "Ralph Edwards",
-                      image: "/account.svg",
-                      position: "KODIM 0732/Sleman (DIY)",
-                    },
-                    {
-                      name: "Darrell Steward",
-                      image: "/account.svg",
-                      position: "KODIM 1006/Babarsari",
-                    },
-                  ]
-                },
-              ]
-            },
-          ]
-        },
-      ]
+      familyData: []
     };
+  },
+  async mounted() {
+    // Memanggil API
+    await this.pohon.fetchPohon()
+    console.log("CEK", this.pohon)
+    this.familyData = this.pohon.dataPohon.data
   },
   methods: {
     toggleButton(buttonName) {

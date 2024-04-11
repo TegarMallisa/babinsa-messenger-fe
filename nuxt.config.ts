@@ -7,9 +7,11 @@ export default defineNuxtConfig({
     "nuxt-headlessui",
     "@morev/vue-transitions/nuxt",
     "@nuxtjs/tailwindcss",
+    '@pinia/nuxt',
   ],
   tailwindcss: { exposeConfig: true },
   headlessui: { prefix: "H" },
+  
   app: {
     head: {
       title: "Big Military System",
@@ -22,5 +24,6 @@ export default defineNuxtConfig({
       ],
     },
   },
+  
 
 });

@@ -131,7 +131,8 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img :src="item.foto" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar='-'" src="/public/account.svg" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar!='-'" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.personel }}</span>
                   <span class="text-[14px]">{{ item.id_registrasi }}</span>
@@ -142,7 +143,7 @@
       item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.daerahMiliter }}</td>
+      item.daerah_militer }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
       item.jenis_laporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
@@ -351,9 +352,13 @@
 </template>
 
 <script>
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {
+      laporan: usePelaporanPersonel(),
       showDeleteModal: false,
       showSuccessModal: false,
       successMessage: "",
@@ -367,23 +372,9 @@ export default {
     }
   },
   async mounted() {
-    try {
-      const response = await fetch(apiLink() + "/report/v1/list", {
-        method: "GET",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-      });
-      if (!response.ok) {
-        console.log('Gagal mengambil data');
-      }
-      const data = await response.json();
-      this.data = data.data;
-
-    } catch (error) {
-      console.error('Terjadi kesalahan saat mengambil data:', error);
-    }
+    // Memanggil API
+    await this.laporan.fetchLaporan()
+    this.data = this.laporan.dataLaporan.data
   },
   computed: {
     filteredData() {

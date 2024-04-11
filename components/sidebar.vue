@@ -16,9 +16,10 @@
             </div>
           </div>
 
-          <NuxtLink to="/" class="ml-20 hover:bg-gray-200">
+          <button @click="handleLogout()" class="ml-20 hover:bg-gray-200">
             <Icon name="heroicons:arrow-right-on-rectangle" class="h-5 w-5 m-1 text-muted-foreground" />
-          </NuxtLink>
+          </button>
+
         </div>
       </div>
     </div>
@@ -29,9 +30,11 @@
 </template>
 
 <script>
+
 export default {
   data() {
     return {
+      auth: useAuthStore(),
       akun: [],
       menu: [
         {
@@ -91,24 +94,39 @@ export default {
       ],
     }
   },
+
   async mounted() {
-    try {
-      const response = await fetch(apiLink() + "/auth/v1/detail/(id)", {
-        method: "GET",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-      });
-      if (!response.ok) {
-        console.log('Gagal mengambil data');
-      }
-      const data = await response.json();
-      this.akun = data.data.admin;
-    } catch (error) {
-      console.error('Terjadi kesalahan saat mengambil data:', error);
-    }
+    // if (this.auth.isLoggedIn) {
+    //   return navigateTo("/");
+    // }
+    await this.auth.fetchUser()
+    this.akun = this.auth.user.data.admin
+
+
+    // try {
+    //   const response = await fetch(apiLink() + "/auth/v1/detail/(id)", {
+    //     method: "GET",
+    //     credentials: "include",
+    //     headers: {
+    //       "Content-Type": "application/json"
+    //     },
+    //   });
+    //   if (!response.ok) {
+    //     console.log('Gagal mengambil data');
+    //   }
+    //   const data = await response.json();
+    //   this.akun = data.data.admin;
+    // } catch (error) {
+    //   console.error('Terjadi kesalahan saat mengambil data:', error);
+    // }
+
   },
+  methods: {
+    async handleLogout() {
+      await this.auth.logout()
+    }
+  }
+
 
 };
 </script>

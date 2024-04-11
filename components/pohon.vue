@@ -7,11 +7,11 @@
                         <a href="javascript:void(0);" @click="toggleMember(member)">
                             <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
                                 <div class="sm:flex sm:justify-center">
-                                    <img :src="member.image" alt="Member" class=" h-[40px] w-[40px]">
+                                    <img src="/public/account.svg" alt="Member" class=" h-[40px] w-[40px]">
                                 </div>
                                 <div class="flex flex-col items-start pl-2">
-                                    <span class="text-[14] font-bold">{{ member.position }}</span>
-                                    <span class="text-[14]">{{ member.name }}</span>
+                                    <span class="text-[14] font-bold">{{ member.wilayah }}</span>
+                                    <span class="text-[14]">{{ member.nama }}</span>
                                 </div>
 
                             </div>

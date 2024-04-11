@@ -57,11 +57,13 @@
         </form>
       </div>
     </div>
+      
   </NuxtLayout>
 
 </template>
 
 <script>
+import { useAuthStore } from "~/stores/useAuthStore";
 definePageMeta({
   layout: "custom",
 });
@@ -69,6 +71,7 @@ definePageMeta({
 export default {
   data() {
     return {
+      auth: useAuthStore(),
       form: {
         email: '',
         password: '',
@@ -88,46 +91,58 @@ export default {
     },
 
     async handleLogin() {
-      try {
-        const response = await fetch(apiLink()+"/auth/v1/login", {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: this.form.email,
-            password: this.form.password
-          })
-        });
-
-        const responseData = await response.json();
-
-        if (response.status === 200) {
-          // Login berhasil
-          console.log(responseData.message);
-          console.log("Nama:", responseData.data.nama);
-          console.log("Email:", responseData.data.email);
-          this.$router.push('/welcome-page');
-        } else if (response.status === 404) {
-          this.errorMessage = responseData.message;
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-          console.log(responseData.message);
-        } else if (response.status === 401) {
-          // Password salah
-          this.errorMessage = responseData.message;
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-        } else {
-          // Tangani kasus lain jika diperlukan
-          console.error("Unexpected error occurred:", responseData.message);
-        }
-      } catch (error) {
-        console.error("An error occurred during login:", error);
+      if (this.auth.isLoggedIn) {
+        return navigateTo("/");
       }
+      const { error } = await this.auth.login(this.form);
+      if (!error.value) {
+        return navigateTo("/welcome-page"); 
+      } else {
+        this.errorMessage = error._object.v8YbfLNdKG.data.message
+        setTimeout(() => {
+          this.errorMessage = "";
+        }, 1000);
+      }
+      // try {
+      //   const response = await fetch(apiLink() + "/auth/v1/login", {
+      //     method: "POST",
+      //     credentials: "include",
+      //     headers: {
+      //       "Content-Type": "application/json"
+      //     },
+      //     body: JSON.stringify({
+      //       email: this.form.email,
+      //       password: this.form.password
+      //     })
+      //   });
+
+      //   const responseData = await response.json();
+
+      //   if (response.status === 200) {
+      //     // Login berhasil
+      //     console.log(responseData.message);
+      //     console.log("Nama:", responseData.data.nama);
+      //     console.log("Email:", responseData.data.email);
+      //     this.$router.push('/welcome-page');
+      //   } else if (response.status === 404) {
+      //     this.errorMessage = responseData.message;
+      //     setTimeout(() => {
+      //       this.errorMessage = "";
+      //     }, 1500);
+      //     console.log(responseData.message);
+      //   } else if (response.status === 401) {
+      //     // Password salah
+      //     this.errorMessage = responseData.message;
+      //     setTimeout(() => {
+      //       this.errorMessage = "";
+      //     }, 1500);
+      //   } else {
+      //     // Tangani kasus lain jika diperlukan
+      //     console.error("Unexpected error occurred:", responseData.message);
+      //   }
+      // } catch (error) {
+      //   console.error("An error occurred during login:", error);
+      // }
     }
 
 

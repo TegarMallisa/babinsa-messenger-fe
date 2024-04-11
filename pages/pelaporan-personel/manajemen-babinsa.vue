@@ -126,7 +126,8 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="!item.gambar" src="/public/account.svg" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.nama }}</span>
                   <span class="text-[14px]">{{ item.noregis_personil }}</span>
@@ -137,7 +138,7 @@
                 item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-                item.wilayah }}</td>
+                item.Daerah_militer }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
                 item.atasan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
@@ -391,9 +392,13 @@
 </template>
 
 <script>
+definePageMeta({
+  middleware: ['auth']
+});
 export default {
   data() {
     return {
+      personel: usePelaporanPersonel(),
       imagePreview: '/_nuxt/public/account.svg',
       showDeleteModal: false,
       itemToDelete: null,
@@ -419,22 +424,10 @@ export default {
     }
   },
   async mounted() {
-    try {
-      const response = await fetch(apiLink() + "/members/v1/list", {
-        method: "GET",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-      });
-      if (!response.ok) {
-        console.log('Gagal mengambil data');
-      }
-      const data = await response.json();
-      this.data = data.data;
-    } catch (error) {
-      console.error('Terjadi kesalahan saat mengambil data:', error);
-    }
+    // Memanggil API
+    await this.personel.fetchPersonel()
+    this.data = this.personel.dataPersonel.data
+
   },
   computed: {
     filteredData() {
