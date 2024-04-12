@@ -26,7 +26,7 @@
           Proses
         </button>
       </form>
-      <NuxtLink to="/" class="text-[#DC6803] hover:underline text-center font-bold mt-4 block">
+      <NuxtLink to="/login" class="text-[#DC6803] hover:underline text-center font-bold mt-4 block">
         <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
         <span>Kembali Halaman Utama</span>
       </NuxtLink>

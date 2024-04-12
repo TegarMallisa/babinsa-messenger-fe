@@ -50,7 +50,7 @@
           Reset Password
         </button>
       </form>
-      <NuxtLink to="/" class="text-[#DC6803] hover:underline text-center font-bold mt-10 block">
+      <NuxtLink to="/login" class="text-[#DC6803] hover:underline text-center font-bold mt-10 block">
         <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
         <span>Kembali Halaman Utama</span>
       </NuxtLink>
@@ -140,7 +140,7 @@ export default {
           // Tunggu 2 detik, lalu tutup pop-up dan redirect ke halaman "/"
           setTimeout(() => {
             this.closeSuccessPopup();
-            this.$router.push('/');
+            this.$router.push('/login');
           }, 2000);
         } else if (response.status === 500) {
           this.$router.push({path:'/reset-password/input-email', query: { msg: responseData.message}});

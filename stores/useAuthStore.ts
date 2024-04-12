@@ -24,8 +24,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function fetchUser() {
-    const {data, error} = await useApiFetch("/auth/v1/detail/(id)");
-    console.log("USER",error)
+    const {data} = await useApiFetch("/auth/v1/detail/(id)");
     user.value = data.value as User;
   }
 
@@ -35,9 +34,6 @@ export const useAuthStore = defineStore('auth', () => {
       method: "POST",
       body: credentials,
     });
-
-
-
     await fetchUser();
 
     return login;
