@@ -37,9 +37,21 @@ export default {
       required: true
     }
   },
+  created() {
+    // Set default 'open' status for each member in the family array
+    this.setDefaultOpenStatus(this.family);
+  },
   methods: {
     toggleMember(member) {
       member.open = !member.open; // Toggle the open status of the current member
+    },
+    setDefaultOpenStatus(family) {
+      family.forEach(member => {
+        member.open = true; // Set 'open' status to true for each member
+        if (member.children && member.children.length > 0) {
+          this.setDefaultOpenStatus(member.children); // Recursively set 'open' status for children
+        }
+      });
     }
   }
 };

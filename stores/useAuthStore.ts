@@ -1,5 +1,5 @@
-import {defineStore} from "pinia";
-import {useApiFetch} from "~/composables/useApiFetch";
+import { defineStore } from "pinia";
+import { useApiFetch } from "~/composables/useApiFetch";
 
 type User = {
   id: number;
@@ -13,19 +13,30 @@ type Credentials = {
 }
 
 
+type OTPPayload = {
+  email: string;
+  otp: string;
+}
+
+type ResetPasswordPayload = {
+  email: string;
+  newPassword: string;
+  confirmPassword: string
+}
+
+
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
   const isLoggedIn = computed(() => !!user.value)
 
   async function logout() {
-    await useApiFetch("/auth/v1/logout", {method: "POST"});
+    await useApiFetch("/auth/v1/logout", { method: "POST" });
     user.value = null;
-    navigateTo("/");
+    navigateTo("/login");
   }
 
   async function fetchUser() {
-    const {data, error} = await useApiFetch("/auth/v1/detail/(id)");
-    console.log("USER",error)
+    const { data } = await useApiFetch("/auth/v1/detail/(id)");
     user.value = data.value as User;
   }
 
@@ -35,14 +46,47 @@ export const useAuthStore = defineStore('auth', () => {
       method: "POST",
       body: credentials,
     });
-
-
-
     await fetchUser();
 
     return login;
   }
 
+  async function sendOTP(email: string) {
+    const sendOTP = await useApiFetch("/auth/v1/send-otp", {
+      method: "POST",
+      body: { email },
+    });
 
-  return {user, login, isLoggedIn, fetchUser, logout}
+    return sendOTP
+  }
+
+  async function verifyOTP(payload: OTPPayload) {
+    const verifyOTP = await useApiFetch("/auth/v1/input-otp", {
+      method: "POST",
+      body: payload,
+    });
+    console.log(verifyOTP)
+    return verifyOTP;
+  }
+
+  async function resetPassword(payload: ResetPasswordPayload) {
+    const resetPassword = await useApiFetch("/auth/v1/new-password", {
+      method: "PATCH",
+      body: payload,
+    });
+    console.log(resetPassword)
+    return resetPassword;
+  }
+
+
+  return {
+    user,
+    login,
+    isLoggedIn,
+    fetchUser,
+    logout,
+    sendOTP,
+    verifyOTP,
+    resetPassword
+  };
 })

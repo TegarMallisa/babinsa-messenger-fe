@@ -1,6 +1,6 @@
 <template>
   <div class="flex justify-center items-center h-screen bg-gray-200">
-    <div class="bg-white p-8 rounded-lg w-[445px] h-flex" >
+    <div class="bg-white p-8 rounded-lg w-[445px] h-flex">
       <span class="mb-4 text-3xl font-bold block text-center">Lupa Password</span>
       <span class="block mb-4 text-center">Masukkan password baru Anda</span>
       <form class="block" @submit.prevent="submitForm">
@@ -41,23 +41,24 @@
           </div>
           <span v-if="passwordMismatch" class="text-red-500 text-sm">Password tidak sama!</span>
           <span v-if="passwordMismatch && passwordCriteria" class="text-red-500 text-sm"> dan </span>
-          <span v-if="passwordCriteria" class="text-red-500 text-sm">Password harus memiliki minimal 8 karakter, setidaknya satu huruf besar, satu huruf kecil, satu angka, dan satu karakter khusus</span>
+          <span v-if="passwordCriteria" class="text-red-500 text-sm">Password harus memiliki minimal 8 karakter,
+            setidaknya satu huruf besar, satu huruf kecil, satu angka, dan satu karakter khusus</span>
         </div>
 
         <button type="submit"
-          class="bg-[#095C37] hover:bg-[#099250] transition-all duration-200 w-full text-blue-50 rounded-lg p-2"
+          class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-[16px] transition-all duration-200 w-full text-blue-50 rounded-lg p-2"
           :disabled="passwordMismatch || !newPassword || !confirmPassword || passwordCriteria">
           Reset Password
         </button>
       </form>
-      <NuxtLink to="/" class="text-[#DC6803] hover:underline text-center font-bold mt-10 block">
+      <NuxtLink to="/login" class="text-[#DC6803] hover:underline text-center font-bold mt-10 block">
         <Icon name="heroicons:arrow-left" class="h-6 w-6 mr-2 pl-2" />
         <span>Kembali Halaman Utama</span>
       </NuxtLink>
 
       <!-- Pop-up component -->
       <SuccessResetPassword v-if="showSuccessPopup" @close="closeSuccessPopup" />
-      
+
     </div>
   </div>
 </template>
@@ -69,6 +70,7 @@ definePageMeta({
 export default {
   data() {
     return {
+      auth: useAuthStore(),
       newPasswordVisible: false,
       confirmPasswordVisible: false,
       newPassword: '',
@@ -119,40 +121,26 @@ export default {
       }
     },
     async submitForm() {
-      try {
-        const response = await fetch(apiLink()+"/auth/v1/new-password", {
-          method: "PATCH",
-          headers: {"Content-Type": "application/json",},
-          credentials: "include",
-          body: JSON.stringify({
-            email: this.email,
-            newPassword: this.newPassword,
-            confirmPassword: this.confirmPassword
-          })
+      console.log(
+        {
+        email: this.email,
+        newPassword: this.newPassword,
+        confirmPassword: this.confirmPassword
+      }
+      )
+      const { error } = await this.auth.resetPassword({
+        email: this.email,
+        newPassword: this.newPassword,
+        confirmPassword: this.confirmPassword
+      });
+      console.log(error)
+      if (!error.value) {
+        return navigateTo("/login");
+      } else {
+        useRouter().push({
+          path: '/reset-password/input-email',
+          query: { msg: error._object[key].data.message }
         });
-
-        const responseData = await response.json();
-        
-        if (response.status === 200) {
-          console.log(responseData.message);
-          this.showSuccessPopup = true;
-
-          // Tunggu 2 detik, lalu tutup pop-up dan redirect ke halaman "/"
-          setTimeout(() => {
-            this.closeSuccessPopup();
-            this.$router.push('/');
-          }, 2000);
-        } else if (response.status === 500) {
-          this.$router.push({path:'/reset-password/input-email', query: { msg: responseData.message}});
-        } else {
-          this.errorMessage = responseData.message;
-          console.log(responseData.message);
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-        }
-      } catch (error) {
-        console.error("An error occurred during login:", error);
       }
 
     },

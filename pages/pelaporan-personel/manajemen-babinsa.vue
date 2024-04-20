@@ -89,7 +89,7 @@
       <div class="sm:flex sm:items-center p-5 pb-1">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Anggota</span>
-          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Akun</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ data.length }} Akun</span>
         </div>
         <div class="relative ml-auto mb-4">
           <input type="text" v-model="searchTerm" placeholder="Search"
@@ -423,11 +423,11 @@ export default {
       searchTerm: ''
     }
   },
-  async mounted() {
+  async created() {
     // Memanggil API
     await this.personel.fetchPersonel()
+    console.log("CEK MOUNTED", this.personel)
     this.data = this.personel.dataPersonel.data
-
   },
   computed: {
     filteredData() {

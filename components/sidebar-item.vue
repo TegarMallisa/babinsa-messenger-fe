@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col">
-    <NuxtLink to="/welcome-page" class="p-5">
+    <NuxtLink to="/" class="p-5">
       <span class="text-[20px] font-bold ">Big Military System</span>
     </NuxtLink>
     
