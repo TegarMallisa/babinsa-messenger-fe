@@ -63,10 +63,9 @@ export default {
       familyData: []
     };
   },
-  async mounted() {
-    // Memanggil API
+  async created() {
     await this.pohon.fetchPohon()
-    console.log("CEK", this.pohon)
+    console.log("CEK MOUNTED", this.pohon)
     this.familyData = this.pohon.dataPohon.data
   },
   methods: {

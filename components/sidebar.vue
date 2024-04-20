@@ -96,30 +96,8 @@ export default {
   },
 
   async mounted() {
-    // if (this.auth.isLoggedIn) {
-    //   return navigateTo("/");
-    // }
     await this.auth.fetchUser()
     this.akun = this.auth.user.data.admin
-
-
-    // try {
-    //   const response = await fetch(apiLink() + "/auth/v1/detail/(id)", {
-    //     method: "GET",
-    //     credentials: "include",
-    //     headers: {
-    //       "Content-Type": "application/json"
-    //     },
-    //   });
-    //   if (!response.ok) {
-    //     console.log('Gagal mengambil data');
-    //   }
-    //   const data = await response.json();
-    //   this.akun = data.data.admin;
-    // } catch (error) {
-    //   console.error('Terjadi kesalahan saat mengambil data:', error);
-    // }
-
   },
   methods: {
     async handleLogout() {

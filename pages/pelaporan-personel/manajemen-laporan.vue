@@ -97,7 +97,7 @@
       <div class="sm:flex sm:items-center p-5">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Laporan</span>
-          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">100 Laporan</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ data.length }} Laporan</span>
         </div>
         <div class="relative ml-auto mb-4">
           <input type="text" v-model="searchTerm" placeholder="Search"
@@ -131,8 +131,9 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img v-if="item.gambar='-'" src="/public/account.svg" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
-                <img v-if="item.gambar!='-'" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar = '-'" src="/public/account.svg" alt="error"
+                  class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar != '-'" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.personel }}</span>
                   <span class="text-[14px]">{{ item.id_registrasi }}</span>
@@ -140,14 +141,14 @@
 
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.jabatan }}
+                item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.daerah_militer }}</td>
+                item.daerah_militer }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.jenis_laporan }}</td>
+                item.jenis_laporan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
-      item.Tanggal_laporan }}</td>
+                item.Tanggal_laporan }}</td>
               <td class="flex justify-end px-6 py-4 whitespace-nowrap ">
                 <button @click="openDeleteModal(item)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-400 hover:text-red-900" />
@@ -176,7 +177,7 @@
           <span v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-      page }}</span>
+              page }}</span>
         </div>
         <div>
           <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
@@ -371,9 +372,10 @@ export default {
       searchTerm: ''
     }
   },
-  async mounted() {
+  async created() {
     // Memanggil API
     await this.laporan.fetchLaporan()
+    console.log("CEK MOUNTED", this.laporan)
     this.data = this.laporan.dataLaporan.data
   },
   computed: {

@@ -22,7 +22,7 @@
         </div>
 
         <button type="submit"
-          class="bg-[#095C37] hover:bg-[#099250] transition-all duration-200 w-full text-blue-50 rounded-lg p-2">
+          class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-[16px] transition-all duration-200 w-full text-blue-50 rounded-lg p-2">
           Proses
         </button>
       </form>
@@ -42,54 +42,32 @@ export default {
   data() {
     return {
       email: '',
-      errorMessage: ''
+      errorMessage: '',
+      auth: useAuthStore()
     };
   },
   mounted() {
     const msg = this.$route.query.msg;
     this.errorMessage = msg
     setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
+      this.errorMessage = "";
+    }, 1500);
   },
   methods: {
     async handleForgot() {
-      try {
-
-        const response = await fetch(apiLink()+"/auth/v1/send-otp", {
-          method: "POST",
-          headers: {"Content-Type": "application/json",},
-          credentials: "include",
-          body: JSON.stringify({
-            email: this.email
-          })
+      const { error } = await this.auth.sendOTP(this.email);
+      if (!error.value) {
+        useRouter().push({
+          path: '/reset-password/input-otp',
+          query: { email: this.email }
         });
-        
-        const responseData = await response.json();
-
-        if (response.status === 200) {
-
-          const email = this.email;
-          this.$router.push({ path: '/reset-password/input-otp', query: { email } });
-        } else if (response.status === 400) {
-          this.errorMessage = responseData.message;
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-          console.log(responseData.message);
-        } else if (response.status === 500) {
-          this.errorMessage = responseData.message;
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-        } else {
-          this.errorMessage = responseData.message;
-          setTimeout(() => {
-            this.errorMessage = "";
-          }, 1500);
-        }
-      } catch (error) {
-        console.error("An error occurred during login:", error);
+      } else {
+        const key = error._key
+        console.log(error)
+        this.errorMessage = error._object[key].data.message
+        setTimeout(() => {
+          this.errorMessage = "";
+        }, 1000);
       }
     }
   }
