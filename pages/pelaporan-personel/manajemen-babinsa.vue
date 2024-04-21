@@ -158,7 +158,7 @@
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
-                <button @click="showModalDetail(item.id_personil)" class=" ml-5">
+                <button @click="showModalDetail(item)" class=" ml-5">
                   <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
@@ -236,7 +236,7 @@
             </svg>
           </button>
         </div>
-        <div class="px-4 py-3 sm:px-6" style="max-height: 610px; overflow-y: auto;">
+        <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto" >
           <div class="">
             <label class="block text-sm text-left font-medium text-gray-700">Upload Foto</label>
             <div class="flex items-center space-x-4">

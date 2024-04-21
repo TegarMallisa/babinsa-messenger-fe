@@ -222,6 +222,7 @@
         </div>
       </div>
     </div>
+    
     <!-- Modal Detail -->
     <div v-if="showDetail" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalDetail"
@@ -230,8 +231,8 @@
 
 
       <div class="flex item-center z-50">
-        <div class="bg-white rounded-lg p-4 w-full text-center md:w-[600px]">
-          <div class="w-full bg-gray-50 px-4 py-3 rounded-lg flex justify-between items-center">
+        <div class="bg-white rounded-lg p-4 text-center max-w-md w-full">
+          <div class="w-full bg-card px-4 py-3 rounded-lg flex justify-between items-center">
             <h2 class="text-lg font-semibold text-gray-900" id="modal-title">Detail Akun</h2>
             <button @click="closeModalDetail" class="text-gray-500 hover:text-gray-700">
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -240,7 +241,7 @@
             </button>
           </div>
 
-          <div class="mt-4  max-h-[800px] w-full overflow-y-auto">
+          <div class="max-h-[610px] w-full overflow-y-auto">
 
             <div class="relative mt-2">
               <div class="flex m-2 mb-6">
