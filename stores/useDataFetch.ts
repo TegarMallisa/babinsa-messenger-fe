@@ -24,10 +24,18 @@ type DataLaporan = {
   Tanggal_laporan: string,
 }
 
+type DataPohon = {
+  id_personil: string,
+  wilayah: string,
+  nama: string,
+  children: NodeList
+}
 
-export const usePelaporanPersonel = defineStore('data', () => {
+
+export const useDataFetch = defineStore('data', () => {
   const dataPersonel = ref<DataPersonel | null>(null)
   const dataLaporan = ref<DataLaporan | null>(null)
+  const dataPohon = ref<DataPohon | null>(null)
   
   async function fetchPersonel() {
     const {data,error} = await useApiFetch("/members/v1/list");
@@ -40,8 +48,11 @@ export const usePelaporanPersonel = defineStore('data', () => {
     dataLaporan.value = data.value as DataLaporan;
   }
 
+  async function fetchPohon() {
+    const {data,error} = await useApiFetch("/members/v1/structure");
+    console.log(error)
+    dataPohon.value = data.value as DataPohon;
+  }
 
-
-
-  return {dataPersonel, dataLaporan, fetchPersonel, fetchLaporan}
+  return {dataPersonel, dataLaporan, dataPohon, fetchPersonel, fetchLaporan, fetchPohon}
 })
