@@ -50,6 +50,8 @@
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
+                <option>KOREM</option>
+                <option>KORAMIL</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -65,6 +67,8 @@
               <select id="Jabatan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
+                <option>Babinsa</option>
+                <option>Atasan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -377,7 +381,7 @@
               <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-white" />
               Hapus
             </button>
-            <button @click="showModalForm"
+            <button @click="showModalForm(itemToShow.id_personil, submitFormEdit, 'Edit Anggota')"
               class="w-full bg-orange-500 text-white font-semibold px-4 py-2 rounded-md ml-2">
               <Icon name="heroicons:pencil" class="h-5 w-5 text-muted-foreground text-white" />
               Edit
