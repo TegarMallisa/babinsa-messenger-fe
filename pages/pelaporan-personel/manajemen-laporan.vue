@@ -43,6 +43,9 @@
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jenis Laporan</option>
+                <option>Harian-Pagi</option>
+                <option>Harian-Siang</option>
+                <option>Harian-Malam</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -59,6 +62,8 @@
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
+                <option>KOREM</option>
+                <option>KORAMIL</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -74,6 +79,8 @@
               <select id="jabatan" class="w-full py-2 border h-[44px] rounded-lg text-[16px] pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
+                <option>Babinsa</option>
+                <option>Atasan</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
