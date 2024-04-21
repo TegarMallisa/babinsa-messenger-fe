@@ -398,7 +398,7 @@ definePageMeta({
 export default {
   data() {
     return {
-      personel: usePelaporanPersonel(),
+      personel: useDataFetch(),
       imagePreview: '/_nuxt/public/account.svg',
       showDeleteModal: false,
       itemToDelete: null,
@@ -429,6 +429,7 @@ export default {
     console.log("CEK MOUNTED", this.personel)
     this.data = this.personel.dataPersonel.data
   },
+  
   computed: {
     filteredData() {
       return this.data.filter(item => {
@@ -444,7 +445,6 @@ export default {
       return Math.ceil(this.filteredData.length / this.pageSize);
     }
   },
-
   methods: {
     resetPage() {
       this.currentPage = 1;

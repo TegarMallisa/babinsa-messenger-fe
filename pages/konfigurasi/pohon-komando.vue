@@ -49,7 +49,6 @@
 </template>
 
 <script>
-import { useKonfigurasi } from '~/stores/useKonfigurasi';
 
 definePageMeta({
   middleware: ['auth']
@@ -57,7 +56,7 @@ definePageMeta({
 export default {
   data() {
     return {
-      pohon: useKonfigurasi(),
+      pohon: useDataFetch(),
       isDataKomandoActive: true,
       isPohonKomandoActive: false,
       familyData: []

@@ -359,7 +359,7 @@ definePageMeta({
 export default {
   data() {
     return {
-      laporan: usePelaporanPersonel(),
+      laporan: useDataFetch(),
       showDeleteModal: false,
       showSuccessModal: false,
       successMessage: "",
