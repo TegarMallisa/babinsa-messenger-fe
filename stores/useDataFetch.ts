@@ -11,6 +11,14 @@ type DataPersonel = {
   tgl_dibuat: string;
 }
 
+type filterPersonel = {
+  startDate: string;
+  endDate: string;
+  levelDaerahMiliter: string;
+  jabatan: string;
+}
+
+
 type DataLaporan = {
   id_laporan: string,
   id_personil: string,
@@ -23,6 +31,15 @@ type DataLaporan = {
   status: string,
   Tanggal_laporan: string,
 }
+
+type filterLaporan = {
+  startDate: string;
+  endDate: string;
+  jabatan: string;
+  jenis: string;
+  daerah_militer: string;
+}
+
 
 type DataPohon = {
   id_personil: string,
@@ -40,8 +57,8 @@ type DataJabatan = {
 }
 
 type DaerahMiliter = {
-  kode: string,
-  wilayah: string
+  level: string,
+  daerah_militer: string
 }
 
 export const useDataFetch = defineStore('data', () => {
@@ -52,25 +69,37 @@ export const useDataFetch = defineStore('data', () => {
   const dataJabatan = ref<DataJabatan | null>(null)
   const dataDaerahMiliter = ref<DaerahMiliter | null>(null)
 
+  // Manajemen Babinsa
   async function fetchPersonel() {
     const { data, error } = await useApiFetch("/members/v1/list");
-    console.log(error)
     dataPersonel.value = data.value as DataPersonel;
   }
+  async function fetchFilterPersonel(filterPersonel: filterPersonel) {
+    const filteredPersonel = await useApiFetch("/members/v1/filter", { method: "POST", body: filterPersonel });
+    console.log("filter", filteredPersonel)
+    return filteredPersonel
+  }
 
+  // Manajemen Laporan
   async function fetchLaporan() {
     const { data } = await useApiFetch("/report/v1/list");
 
     dataLaporan.value = data.value as DataLaporan;
   }
+  async function fetchFilterLaporan(filterLaporan: filterLaporan) {
+    console.log("filter")
+    const filteredLaporan = await useApiFetch("/report/v1/filter", { method: "POST", body: filterLaporan });
+    return filteredLaporan
+  }
 
+  // Pohon Komando
   async function fetchPohon() {
     const { data, error } = await useApiFetch("/members/v1/structure");
     console.log(error)
     dataPohon.value = data.value as DataPohon;
   }
 
-
+  // Filltering
   async function fetchJenisLaporan() {
     const { data, error } = await useApiFetch("/military-units/v1/dropdown-jenis");
     dataJenisLaporan.value = data.value as DataJenisLaporan;
@@ -82,11 +111,11 @@ export const useDataFetch = defineStore('data', () => {
   }
 
   async function fetchDaerahMiliter() {
-    const { data, error } = await useApiFetch("/military-units/v1/dropdown-militer");
+    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jenis-militer");
     dataDaerahMiliter.value = data.value as DaerahMiliter;
   }
 
 
 
-  return { dataPersonel, dataLaporan, dataPohon, dataJenisLaporan, dataJabatan, dataDaerahMiliter, fetchDaerahMiliter , fetchJabatan, fetchJenisLaporan, fetchPersonel, fetchLaporan, fetchPohon }
+  return { dataPersonel, dataLaporan, dataPohon, dataJenisLaporan, dataJabatan, dataDaerahMiliter,fetchFilterLaporan, fetchFilterPersonel, fetchDaerahMiliter, fetchJabatan, fetchJenisLaporan, fetchPersonel, fetchLaporan, fetchPohon }
 })

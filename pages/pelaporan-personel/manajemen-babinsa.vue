@@ -28,29 +28,24 @@
 
     <!-- Filter -->
     <div class="rounded-lg border bg-card p-5">
+      <span class="text-[14px] text-red-600" v-if="filteredData">{{ msgFilter }}</span>
       <div class="flex items-center justify-center">
         <div class="flex flex-wrap items-center justify-between w-full">
           <!-- Input 1: Periode Laporan -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="periode-laporan" class="block text-[14px] mb-1">Periode Laporan</label>
-            <div class="relative">
-              <div class="absolute top-0 right-2 flex items-center h-full text-gray-400">
-                <Icon name="heroicons:calendar" class="h-5 w-5 mr-2 text-muted-foreground" />
-              </div>
-              <input type="text" id="periode-laporan" placeholder="Pilih Periode"
-                class="w-full h-[44px] text-[16px] rounded-lg border p-1 py-2 pr-4 pl-4">
-            </div>
+            <DatePicker v-model="date" />
           </div>
 
           <!-- Input 2: Daerah Militer -->
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="daerah-militer" class="block text-[14px] mb-1">Daerah Militer</label>
             <div class="relative">
-              <select id="daerah-militer"
+              <select id="daerah-militer" v-model="filterDaerahMiliter"
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
-                <option v-for="(item, index) in daerahMiliter" :key="index">{{ item.wilayah }}</option>
+                <option v-for="(item, index) in daerahMiliter" :key="index">{{ item.daerah_militer }}</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -63,7 +58,8 @@
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="Jabatan" class="block text-[14px] mb-1">Jenis Jabatan</label>
             <div class="relative">
-              <select id="Jabatan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
+              <select id="Jabatan" v-model="filterJabatan"
+                class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
                 <option v-for="(item, index) in jabatan" :key="index">{{ item }}</option>
@@ -78,8 +74,10 @@
 
 
           <div class="mb-4 mt-7 md:mb-0 ">
-            <button id="buttonTampilkan"
-              class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
+            <button @click="filteredData"
+              class="mr-2 bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
+            <button @click="clearFilter" v-if="buttonClearFilter"
+              class="bg-red-500 hover:bg-red-800 shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Clear</button>
           </div>
         </div>
       </div>
@@ -406,6 +404,11 @@ definePageMeta({
 export default {
   data() {
     return {
+      buttonClearFilter: false,
+      msgFilter: "",
+      filterDaerahMiliter: "Pilih Daerah Militer",
+      filterJabatan: "Pilih Jabatan",
+      date: [],
       personel: useDataFetch(),
       imagePreview: null,
       showDeleteModal: false,
@@ -426,7 +429,8 @@ export default {
       email: '',
       phoneNumber: '',
       data: [],
-      jabatan:[],
+      dataOriginal: [],
+      jabatan: [],
       daerahMiliter: [],
       currentPage: 1,
       pageSize: 5,
@@ -437,20 +441,17 @@ export default {
     // Memanggil API
 
     await this.personel.fetchJabatan()
-    console.log("CEK MOUNTED", this.personel.dataJabatan.data)
     this.jabatan = this.personel.dataJabatan.data
 
     await this.personel.fetchDaerahMiliter()
-    console.log("CEK MOUNTED", this.personel.dataJabatan.data)
     this.daerahMiliter = this.personel.dataDaerahMiliter.data
 
-    await this.personel.fetchPersonel()
-    console.log("CEK MOUNTED", this.personel)
-    this.data = this.personel.dataPersonel.data
+    this.data = await this.fetchDataPersonel()
+
   },
 
   computed: {
-    filteredData() {
+    searchData() {
       return this.data.filter(item => {
         return item.nama.toLowerCase().includes(this.searchTerm.toLowerCase());
       });
@@ -458,13 +459,69 @@ export default {
     paginatedData() {
       const startIndex = (this.currentPage - 1) * this.pageSize;
       const endIndex = startIndex + this.pageSize;
-      return this.filteredData.slice(startIndex, endIndex);
+      return this.searchData.slice(startIndex, endIndex);
     },
     totalPages() {
-      return Math.ceil(this.filteredData.length / this.pageSize);
+      return Math.ceil(this.searchData.length / this.pageSize);
     }
   },
   methods: {
+    async fetchDataPersonel() {
+      await this.personel.fetchPersonel()
+      this.dataOriginal = this.personel.dataPersonel.data
+      return this.dataOriginal
+    },
+    cariLevel(daerahMiliter) {
+      // Cari level berdasarkan daerah militer yang diinputkan
+      const inputDaerahMiliter = daerahMiliter.toUpperCase();
+      const data = this.daerahMiliter.find(item => item.daerah_militer.toUpperCase() === inputDaerahMiliter);
+      if (data) {
+        return data.level;
+      } else {
+        return '';
+      }
+    },
+
+    clearFilter() {
+      this.filterDaerahMiliter = "Pilih Daerah Militer",
+        this.filterJabatan = "Pilih Jabatan",
+        this.date = [],
+        this.data = this.dataOriginal
+      this.buttonClearFilter = false
+    },
+    async filteredData() {
+      if (this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
+        console.log("Kosong")
+        this.msgFilter = "pilih salah satu filter";
+        setTimeout(() => {
+          this.msgFilter = "";
+        }, 1000);
+      } else {
+        var jabatan = ""
+        var daerahMiliter = ""
+        var startDate = formattedDate(this.date)[0]
+        var endDate = formattedDate(this.date)[1]
+        if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
+          daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
+        }
+        if (this.filterJabatan != "Pilih Jabatan") {
+          jabatan = this.filterJabatan
+        }
+        var reqBody = {
+          startDate: startDate,
+          endDate: endDate,
+          levelDaerahMiliter: daerahMiliter,
+          jabatan: jabatan,
+        }
+        const { data } = await this.personel.fetchFilterPersonel(reqBody)
+
+        this.data = data.value.data
+
+        this.buttonClearFilter = true
+      }
+
+    },
+
     resetPage() {
       this.currentPage = 1;
     },
@@ -478,6 +535,8 @@ export default {
         reader.readAsDataURL(file);
       }
     },
+
+
     // Metode untuk menampilkan modal
     showModalDelete(item) {
       this.showDetailUser = false;

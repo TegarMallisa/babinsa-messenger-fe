@@ -16,7 +16,6 @@
         </template>
 
     </VueDatePicker>
-    <!-- <div v-if="formattedDate">{{ formattedDate }}</div> -->
 </template>
 
 <script setup>
@@ -35,14 +34,7 @@ const presetDates = ref([
     { label: 'This year', value: [startOfYear(new Date()), new Date()] },
 ]);
 
-//   const formattedDate = computed(() => {
-//     if (date.value && date.value.length === 2) {
-//       const startDate = format(date.value[0], 'yyyy-MM-dd');
-//       const endDate = format(date.value[1], 'yyyy-MM-dd');
-//       return [startDate, endDate];
-//     }
-//     return null;
-//   });
+
 </script>
 
 <style lang="scss">
