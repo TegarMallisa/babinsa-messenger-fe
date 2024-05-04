@@ -104,7 +104,5 @@ export default {
       await this.auth.logout()
     }
   }
-
-
 };
 </script>

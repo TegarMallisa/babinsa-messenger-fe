@@ -50,8 +50,7 @@
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
-                <option>KOREM</option>
-                <option>KORAMIL</option>
+                <option v-for="(item, index) in daerahMiliter" :key="index">{{ item.wilayah }}</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -67,8 +66,7 @@
               <select id="Jabatan" class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
-                <option>Babinsa</option>
-                <option>Atasan</option>
+                <option v-for="(item, index) in jabatan" :key="index">{{ item }}</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -130,7 +128,8 @@
             <tr v-for="(item, index) in paginatedData" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img v-if="!item.gambar" src="/public/account.svg" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="!item.gambar" src="/public/account.svg" alt="error"
+                  class="h-[40px] w-[40px] mr-3 rounded-full">
                 <img v-if="item.gambar" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.nama }}</span>
@@ -240,13 +239,15 @@
             </svg>
           </button>
         </div>
-        <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto" >
+        <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto">
           <div class="">
             <label class="block text-sm text-left font-medium text-gray-700">Upload Foto</label>
             <div class="flex items-center space-x-4">
               <!-- Preview Foto -->
-              <img v-if="imagePreview" :src="imagePreview" alt="Preview"
-                class="w-16 h-16 bg-gray-200 rounded-full flex-shrink-0">
+              <img v-if="!imagePreview" src="/public/account.svg" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
+              <img v-if="imagePreview" :src="imagePreview" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
               <!-- Input file untuk memilih gambar -->
               <input type="file" @change="previewImage" ref="fileInput" class="hidden">
               <button @click="$refs.fileInput.click()"
@@ -335,7 +336,10 @@
 
           <div class="m-4">
             <div class="flex justify-center items-center">
-              <img v-if="imagePreview" :src="imagePreview" alt="Preview" class="w-16 h-16 bg-gray-200 rounded-full" />
+              <img v-if="!imagePreview" src="/public/account.svg" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
+              <img v-if="imagePreview" :src="imagePreview" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
             </div>
             <div class="relative mt-2">
               <div class="m-2">
@@ -403,7 +407,7 @@ export default {
   data() {
     return {
       personel: useDataFetch(),
-      imagePreview: '/_nuxt/public/account.svg',
+      imagePreview: null,
       showDeleteModal: false,
       itemToDelete: null,
       itemToShow: null,
@@ -422,6 +426,8 @@ export default {
       email: '',
       phoneNumber: '',
       data: [],
+      jabatan:[],
+      daerahMiliter: [],
       currentPage: 1,
       pageSize: 5,
       searchTerm: ''
@@ -429,11 +435,20 @@ export default {
   },
   async created() {
     // Memanggil API
+
+    await this.personel.fetchJabatan()
+    console.log("CEK MOUNTED", this.personel.dataJabatan.data)
+    this.jabatan = this.personel.dataJabatan.data
+
+    await this.personel.fetchDaerahMiliter()
+    console.log("CEK MOUNTED", this.personel.dataJabatan.data)
+    this.daerahMiliter = this.personel.dataDaerahMiliter.data
+
     await this.personel.fetchPersonel()
     console.log("CEK MOUNTED", this.personel)
     this.data = this.personel.dataPersonel.data
   },
-  
+
   computed: {
     filteredData() {
       return this.data.filter(item => {

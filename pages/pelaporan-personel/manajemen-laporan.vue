@@ -39,13 +39,11 @@
           <div class="w-full md:w-1/5 mb-4 md:mb-0 pr-4 flex-grow relative">
             <label for="jenis-laporan" class="block text-[14px] mb-1">Jenis Laporan</label>
             <div class="relative">
-              <select id="jenis-laporan"
+              <select id="jenis-laporan" 
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jenis Laporan</option>
-                <option>Harian-Pagi</option>
-                <option>Harian-Siang</option>
-                <option>Harian-Malam</option>
+                <option v-for="(item, index) in jenisLaporan" :key="index">{{ item }}</option>
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -62,8 +60,8 @@
                 class="w-full py-2 border h-[44px] text-[16px] rounded-lg pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Daerah Militer</option>
-                <option>KOREM</option>
-                <option>KORAMIL</option>
+                <option v-for="(item, index) in daerahMiliter" :key="index">{{ item.wilayah }}</option>
+
                 <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -79,9 +77,7 @@
               <select id="jabatan" class="w-full py-2 border h-[44px] rounded-lg text-[16px] pl-4 pr-10 appearance-none"
                 style="padding-right: 2.5rem;"> <!-- Menambahkan padding-right -->
                 <option disabled selected>Pilih Jabatan</option>
-                <option>Babinsa</option>
-                <option>Atasan</option>
-                <!-- Tambahkan opsi dropdown sesuai kebutuhan -->
+                <option v-for="(item, index) in jabatan" :key="index">{{ item }}</option>
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                 <Icon name="heroicons:chevron-down" class="h-5 w-5 text-black" />
@@ -140,7 +136,8 @@
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
                 <img v-if="item.gambar = '-'" src="/public/account.svg" alt="error"
                   class="h-[40px] w-[40px] mr-3 rounded-full">
-                <img v-if="item.gambar != '-'" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar != '-'" :src="item.gambar" alt="error"
+                  class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.personel }}</span>
                   <span class="text-[14px]">{{ item.id_registrasi }}</span>
@@ -229,16 +226,16 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Modal Detail -->
-    <div v-if="showDetail" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
+    <div v-if="showDetail" class="fixed inset-0 p-4 flex items-center justify-center z-50">
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalDetail"
         aria-hidden="true">
       </div>
 
 
-      <div class="flex item-center z-50">
-        <div class="bg-white rounded-lg p-4 text-center max-w-md w-full">
+      <div class="flex item-center p-2 bg-card sm:max-h-fill max-h-full z-50  rounded-lg">
+        <div class="rounded-lg bg-card max-h-[810px] text-center max-w-md w-full ">
           <div class="w-full bg-card px-4 py-3 rounded-lg flex justify-between items-center">
             <h2 class="text-lg font-semibold text-gray-900" id="modal-title">Detail Akun</h2>
             <button @click="closeModalDetail" class="text-gray-500 hover:text-gray-700">
@@ -247,12 +244,14 @@
               </svg>
             </button>
           </div>
-
-          <div class="max-h-[610px] w-full overflow-y-auto">
+          <div class="max-h-[700px] min-h-[100px] w-full overflow-y-auto pb-8">
 
             <div class="relative mt-2">
               <div class="flex m-2 mb-6">
-                <img src="/public/account.svg" alt="Preview" class="w-16 h-16 bg-gray-200 rounded-full" />
+                <img v-if="!imagePreview" src="/public/account.svg" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
+              <img v-if="imagePreview" :src="imagePreview" alt="error"
+                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
                 <div class="relative m-2 text-left">
                   <div>
                     <span class="text-xl font-bold">Cameron Williamson</span>
@@ -344,7 +343,7 @@
                 <span class="w-full md:w-1/2 text-l text-left">Lampiran</span>
               </div>
               <hr class="mb-6">
-              <div class="flex m-2">
+              <div class="flex ">
                 <img src="/public/image.png" alt="">
               </div>
 
@@ -367,6 +366,7 @@ definePageMeta({
 export default {
   data() {
     return {
+      imagePreview: null,
       laporan: useDataFetch(),
       showDeleteModal: false,
       showSuccessModal: false,
@@ -375,15 +375,31 @@ export default {
       showDetail: false,
       selectedItem: null,
       data: [],
+      jenisLaporan: [],
+      jabatan: [],
+      daerahMiliter: [],
       currentPage: 1,
       pageSize: 5,
       searchTerm: ''
     }
   },
+  // Memanggil API
   async created() {
-    // Memanggil API
+    
+    await this.laporan.fetchJenisLaporan()
+    console.log("CEK MOUNTED", this.laporan.dataJenisLaporan.data)
+    this.jenisLaporan = this.laporan.dataJenisLaporan.data
+
+    await this.laporan.fetchJabatan()
+    console.log("CEK MOUNTED", this.laporan.dataJabatan.data)
+    this.jabatan = this.laporan.dataJabatan.data
+
+    await this.laporan.fetchDaerahMiliter()
+    console.log("CEK MOUNTED", this.laporan.dataJabatan.data)
+    this.daerahMiliter = this.laporan.dataDaerahMiliter.data
+    
     await this.laporan.fetchLaporan()
-    console.log("CEK MOUNTED", this.laporan)
+    // console.log("CEK MOUNTED", this.laporan.dataLaporan.data)
     this.data = this.laporan.dataLaporan.data
   },
   computed: {
