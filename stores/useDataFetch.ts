@@ -1,5 +1,5 @@
-import {defineStore} from "pinia";
-import {useApiFetch} from "~/composables/useApiFetch";
+import { defineStore } from "pinia";
+import { useApiFetch } from "~/composables/useApiFetch";
 
 type DataPersonel = {
   id_personil: string;
@@ -31,28 +31,62 @@ type DataPohon = {
   children: NodeList
 }
 
+type DataJenisLaporan = {
+  data(arg0: string, data: any): unknown;
+}
+
+type DataJabatan = {
+  data(arg0: string, data: any): unknown;
+}
+
+type DaerahMiliter = {
+  kode: string,
+  wilayah: string
+}
 
 export const useDataFetch = defineStore('data', () => {
   const dataPersonel = ref<DataPersonel | null>(null)
   const dataLaporan = ref<DataLaporan | null>(null)
   const dataPohon = ref<DataPohon | null>(null)
-  
+  const dataJenisLaporan = ref<DataJenisLaporan | null>(null)
+  const dataJabatan = ref<DataJabatan | null>(null)
+  const dataDaerahMiliter = ref<DaerahMiliter | null>(null)
+
   async function fetchPersonel() {
-    const {data,error} = await useApiFetch("/members/v1/list");
+    const { data, error } = await useApiFetch("/members/v1/list");
     console.log(error)
     dataPersonel.value = data.value as DataPersonel;
   }
 
   async function fetchLaporan() {
-    const {data} = await useApiFetch("/report/v1/list");
+    const { data } = await useApiFetch("/report/v1/list");
+
     dataLaporan.value = data.value as DataLaporan;
   }
 
   async function fetchPohon() {
-    const {data,error} = await useApiFetch("/members/v1/structure");
+    const { data, error } = await useApiFetch("/members/v1/structure");
     console.log(error)
     dataPohon.value = data.value as DataPohon;
   }
 
-  return {dataPersonel, dataLaporan, dataPohon, fetchPersonel, fetchLaporan, fetchPohon}
+
+  async function fetchJenisLaporan() {
+    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jenis");
+    dataJenisLaporan.value = data.value as DataJenisLaporan;
+  }
+
+  async function fetchJabatan() {
+    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jabatan");
+    dataJabatan.value = data.value as DataJabatan;
+  }
+
+  async function fetchDaerahMiliter() {
+    const { data, error } = await useApiFetch("/military-units/v1/dropdown-militer");
+    dataDaerahMiliter.value = data.value as DaerahMiliter;
+  }
+
+
+
+  return { dataPersonel, dataLaporan, dataPohon, dataJenisLaporan, dataJabatan, dataDaerahMiliter, fetchDaerahMiliter , fetchJabatan, fetchJenisLaporan, fetchPersonel, fetchLaporan, fetchPohon }
 })
