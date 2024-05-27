@@ -4,7 +4,7 @@
             <div class="genealogy-tree overflow-auto">
                 <ul>
                     <li v-for="(member, index) in family" :key="index">
-                        <a href="javascript:void(0);" @click="toggleMember(member)">
+                        <a  @click="toggleMember(member)">
                             <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
                                 <div class="sm:flex sm:justify-center">
                                     <img src="/public/account.svg" alt="Member" class=" h-[40px] w-[40px]">
@@ -17,8 +17,7 @@
                             </div>
 
                         </a>
-                        <ul class="flex flex-col items-center"
-                            v-if="member.open && member.children && member.children.length">
+                        <ul class="flex flex-col items-center" v-if="member.open && member.children && member.children.length" ref="childUl">
                             <Pohon :family="member.children"></Pohon>
                         </ul>
                     </li>
@@ -40,10 +39,16 @@ export default {
   created() {
     // Set default 'open' status for each member in the family array
     this.setDefaultOpenStatus(this.family);
+    // Adjust height of connection line
+    this.adjustConnectionLineHeight();
   },
   methods: {
     toggleMember(member) {
       member.open = !member.open; // Toggle the open status of the current member
+      // Adjust height of connection line when toggling
+      this.$nextTick(() => {
+        this.adjustConnectionLineHeight();
+      });
     },
     setDefaultOpenStatus(family) {
       family.forEach(member => {
@@ -51,6 +56,17 @@ export default {
         if (member.children && member.children.length > 0) {
           this.setDefaultOpenStatus(member.children); // Recursively set 'open' status for children
         }
+      });
+    },
+    adjustConnectionLineHeight() {
+      this.$nextTick(() => {
+        this.$refs.childUl.forEach((ul) => {
+          const numChildren = ul.children.length;
+          const connectionLine = ul.previousElementSibling.querySelector('ul::before');
+          if (connectionLine) {
+            connectionLine.style.height = `${40 * numChildren}px`; // Adjust height based on number of children
+          }
+        });
       });
     }
   }
@@ -95,7 +111,8 @@ export default {
 }
 
 .genealogy-tree li:only-child {
-    padding-top: 0;
+    /* ubah */
+    padding-top: 0 ;
 }
 
 .genealogy-tree li:first-child::before,

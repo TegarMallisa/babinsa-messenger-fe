@@ -13,12 +13,13 @@
 
       <!-- Bagian Tombol -->
       <div class="mb-5">
-        <button class="bg-white font-semibold p-2 pl-5 h-[44px] ext-[16px] rounded-lg border shadow mr-3">
+        <button class="bg-white font-semibold p-2 pl-5 h-[44px] ext-[16px] rounded-lg border shadow mr-3"
+          @click="downloadPersonil">
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
 
-        <button @click="showModalForm(item, submitFormAdd, 'Tambah Anggota')"
+        <button @click="showModalForm(null, submitFormAdd, 'Tambah Anggota')"
           class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white font-semibold p-2 pr-4 pl-4 h-[44px] ext-[16px] rounded-lg border ">
           <Icon name="heroicons:plus" class="h-5 w-5 text-white text-muted-foreground" />
           Akun
@@ -71,13 +72,11 @@
             </div>
           </div>
 
-
-
           <div class="mb-4 mt-7 md:mb-0 ">
             <button @click="filteredData"
               class="mr-2 bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
             <button @click="clearFilter" v-if="buttonClearFilter"
-              class="bg-red-500 hover:bg-red-800 shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Clear</button>
+              class="bg-red-500 hover:bg-red-800 shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Reset</button>
           </div>
         </div>
       </div>
@@ -86,10 +85,10 @@
     <!-- Konten -->
     <div class="rounded-lg border  bg-card mt-5">
       <!-- Judul Tabel -->
-      <div class="sm:flex sm:items-center p-5 pb-1">
+      <div class="sm:flex sm:items-center p-5 ">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Anggota</span>
-          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ data.length }} Akun</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ totalData }} Akun</span>
         </div>
         <div class="relative ml-auto mb-4">
           <input type="text" v-model="searchTerm" placeholder="Search"
@@ -123,12 +122,13 @@
             </tr>
           </thead>
           <tbody class="bg-white divide-y divide-gray-200">
-            <tr v-for="(item, index) in paginatedData" :key="index">
+            <tr v-for="(item, index) in data" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img v-if="!item.gambar" src="/public/account.svg" alt="error"
+                <img v-if="item.gambar == '-'" src="/public/account.svg" alt="error"
                   class="h-[40px] w-[40px] mr-3 rounded-full">
-                <img v-if="item.gambar" :src="item.gambar" alt="error" class="h-[40px] w-[40px] mr-3 rounded-full">
+                <img v-if="item.gambar && item.gambar != '-'" :src="item.gambar" alt="error"
+                  class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.nama }}</span>
                   <span class="text-[14px]">{{ item.noregis_personil }}</span>
@@ -139,14 +139,14 @@
                 item.jabatan }}
               </td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
-                item.Daerah_militer }}</td>
+                item.daerah_militer }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
                 item.atasan }}</td>
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
                 item.tgl_dibuat }}</td>
               <td class="px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">
                 <span
-                  :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Tidak Aktif' }"
+                  :class="{ 'bg-green-100 text-green-900': item.status === 'Aktif', 'bg-red-100 text-red-900': item.status == 'Nonaktif' }"
                   class="p-1 pl-3 pr-3 rounded-xl text-[12px]">
                   {{ item.status }}
                 </span>
@@ -159,7 +159,7 @@
                   <Icon name="heroicons:pencil"
                     class="h-5 w-5 text-muted-foreground text-orange-600 hover:text-orange-900" />
                 </button>
-                <button @click="showModalDetail(item)" class=" ml-5">
+                <button @click="showModalDetail(item.id_personil)" class=" ml-5">
                   <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
@@ -171,7 +171,7 @@
 
       <!-- Data Kosong -->
       <div class="flex justify-center w-full text-gray-600">
-        <span v-if="!paginatedData.length" class="text-[14px] text-center">Data tidak ditemukan</span>
+        <span v-if="!data.length" class="text-[14px] text-center">Data tidak ditemukan</span>
       </div>
 
       <!-- Pagination -->
@@ -182,13 +182,13 @@
           Previous
         </button>
         <div>
-          <span v-for="page in totalPages" :key="page" class="mr-2"
+          <button v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-              page }}</span>
+              page }}</button>
         </div>
         <div>
-          <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
+          <button @click="nextPage" :disabled="currentPage >= totalPages"
             class="bg-white border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
             Next
             <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
@@ -222,7 +222,7 @@
     </div>
 
     <!-- Modal Form -->
-    <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-50">
+    <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-10">
       <!-- Latar belakang abu-abu -->
       <div class="bg-gray-200 bg-opacity-75 transition-opacity fixed inset-0 z-40" @click="closeModalForm"
         aria-hidden="true"></div>
@@ -237,71 +237,90 @@
             </svg>
           </button>
         </div>
-        <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto">
-          <div class="">
-            <label class="block text-sm text-left font-medium text-gray-700">Upload Foto</label>
+        <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto z-40">
+          <div class="mb-10">
+            <label class="block text-sm text-left font-medium text-gray-700 mb-2">Upload Foto</label>
             <div class="flex items-center space-x-4">
               <!-- Preview Foto -->
-              <img v-if="!imagePreview" src="/public/account.svg" alt="error"
-                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
-              <img v-if="imagePreview" :src="imagePreview" alt="error"
-                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
-              <!-- Input file untuk memilih gambar -->
+              <img v-if="!imagePreview || imagePreview == '' || imagePreview == '-'" src="/public/account.svg"
+                alt="error" class="h-[64px] w-[64px] bg-gray-200 rounded-full flex-shrink-0">
+              <img v-else="imagePreview != ''" :src="imagePreview" alt="error"
+                class="h-[64px] w-[64px] bg-gray-200 rounded-full flex-shrink-0 border shadow-md">
               <input type="file" @change="previewImage" ref="fileInput" class="hidden">
               <button @click="$refs.fileInput.click()"
-                class="text-sm font-medium text-blue-600 hover:text-blue-800">Pilih Foto</button>
+                class="text-sm h-[44px] w-[158px] text-[16px] border border-spacing-1 hover:bg-gray-100 rounded-lg shadow font-semibold">
+                <Icon name="heroicons:cloud-arrow-up" class="h-5 w-5 text-black mr-3" />Upload Foto
+              </button>
             </div>
 
-            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Wilayah Militer</label>
-            <select v-model="selectedMilitaryRegion"
-              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
-              <!-- Dropdown Wilayah Militer -->
-              <option value="wilayah1">Wilayah 1</option>
-              <option value="wilayah2">Wilayah 2</option>
-              <option value="wilayah3">Wilayah 3</option>
-            </select>
 
-            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Atasan</label>
-            <select v-model="selectedSuperior"
+            <label for="daerah-militer" class=" block text-left text-[14px] pb-2 pt-4">Pilih Satuan
+              Militer</label>
+            <div class="relative">
+              <multiselect v-model="wilayah_militer" tag-placeholder="Pilih Satuan Militer"
+                placeholder="Pilih Satuan Militer" label="wilayah" track-by="kode" :options="dropdownSatuanMiliter"
+                :multiple="false" :taggable="true" @tag="addTag">
+              </multiselect>
+            </div>
+
+
+
+            <label for="atasan" class="block text-left text-[14px] pb-2 pt-4">Pilih Atasan</label>
+            <div class="relative">
+              <multiselect v-model="atasan" tag-placeholder="Pilih Atasan" placeholder="Pilih Atasan" label="nama"
+                track-by="id_wilayah_kerja" :options="dropdownAtasan" :multiple="false" :taggable="true" @tag="addTag">
+              </multiselect>
+            </div>
+
+            <label v-if="formType === 'Edit Anggota'" for="status"
+              class=" block text-left text-[14px] pb-2 pt-4">Status</label>
+            <div v-if="formType === 'Edit Anggota'" class="relative">
+              <multiselect v-model="status" tag-placeholder="Pilih Status" placeholder="Pilih Status"
+                :options="dropdownStatus" :multiple="false" :taggable="true" @tag="addTag">
+              </multiselect>
+            </div>
+            <label for="jabatan" class=" block text-left text-[14px] pb-2 pt-4">Jabatan</label>
+            <div class="relative">
+              <multiselect v-model="jabatanForm" tag-placeholder="Pilih Jabatan" placeholder="Pilih Jabatan"
+                :options="dropdownJabatan" :multiple="false" :taggable="true" @tag="addTag">
+              </multiselect>
+            </div>
+
+            <label v-if="formType === 'Tambah Anggota'"
+              class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Username</label>
+            <input v-if="formType === 'Tambah Anggota'" v-model="username" type="text" placeholder="Masukan Username"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
-              <!-- Dropdown Atasan -->
-              <option value="atasan1">Atasan 1</option>
-              <option value="atasan2">Atasan 2</option>
-              <option value="atasan3">Atasan 3</option>
-            </select>
+
 
             <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">No. ID Personel</label>
-            <input v-model="personnelId" type="text"
+            <input v-model="personnelId" type="text" placeholder="Masukan NO. ID Personel"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
 
             <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">NIK</label>
-            <input v-model="nik" type="text"
+            <input v-model="nik" type="text" placeholder="Masukan NIK"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
 
             <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Nama Lengkap</label>
-            <input v-model="fullName" type="text"
+            <input v-model="fullName" type="text" placeholder="Masukan Nama Lengkap"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
 
             <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Email</label>
-            <input v-model="email" type="email"
+            <input v-model="email" type="email" placeholder="Masukan Email"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
 
             <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">No. Handphone</label>
-            <input v-model="phoneNumber" type="text"
+            <input v-model="phoneNumber" type="text" placeholder="Masukan No. Handphone"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
 
-            <label class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4">Pilih Wilayah Militer</label>
-            <select v-model="selectedMilitaryRegion"
-              class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2">
-              <!-- Dropdown Wilayah Militer -->
-              <option value="wilayah1">Wilayah 1</option>
-              <option value="wilayah2">Wilayah 2</option>
-              <option value="wilayah3">Wilayah 3</option>
-            </select>
+            <label for="daerah-militer" class=" block text-left text-[14px] pb-2 pt-4">Pilih Wilayah Militer</label>
+            <multiselect v-model="selectedWilayahMiliter" tag-placeholder="Pilih Wilayah Militer"
+              placeholder="Cari Wilayah Militer" label="nama" track-by="id_wilayah_kerja"
+              :options="dropdownWilayahMiliter" :multiple="true" :taggable="true" @tag="addTag">
+            </multiselect>
           </div>
         </div>
 
-        <div class="bg-gray-50 px-4 py-3 sm:px-6 flex justify-end rounded-lg">
+        <div class="bg-gray-50 px-4 py-3 sm:px-6 flex justify-end rounded-lg z-20">
           <button @click="closeModalForm"
             class=" w-full mr-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border  rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50">
             Cancel
@@ -334,43 +353,48 @@
 
           <div class="m-4">
             <div class="flex justify-center items-center">
-              <img v-if="!imagePreview" src="/public/account.svg" alt="error"
-                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
-              <img v-if="imagePreview" :src="imagePreview" alt="error"
-                class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
+              <img v-if="detailData.gambar == '' || detailData.gambar == '-'" src="/public/account.svg" alt="error"
+                class="h-[64px] w-[64px] bg-gray-200 rounded-full flex-shrink-0">
+              <img v-else :src="detailData.gambar" alt="error"
+                class="h-[64px] w-[64px] bg-gray-200 rounded-full flex-shrink-0">
             </div>
             <div class="relative mt-2">
               <div class="m-2">
-                <span class="text-xl font-bold">Name</span>
+                <span class="text-xl font-bold">{{ detailData.nama_lengkap }}</span>
               </div>
               <div class="mb-6">
                 <span class="text-l">IDPersonel</span>
                 &nbsp;
-                <span class="text-l">57654321</span>
+                <span class="text-l">{{ detailData.noregis_personil }}</span>
               </div>
               <div class="flex m-2">
                 <span class="w-full md:w-1/2 text-l text-left">NIK</span>
-                <span class="w-full md:w-1/2 text-l text-left">5457005556001</span>
+                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.nik }}</span>
               </div>
               <hr>
               <div class="flex m-2">
                 <span class="w-full md:w-1/2 text-l text-left">Atasan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Tidak Memiliki Atasan</span>
+                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.atasan.nama }}</span>
               </div>
               <hr>
               <div class="flex m-2">
                 <span class="w-full md:w-1/2 text-l text-left">Wilayah Kerja</span>
-                <span class="w-full md:w-1/2 text-l text-left">Sumatra Utara</span>
+                <span class="w-full md:w-1/2 text-l text-left">
+                  <span v-for="(item, index) in detailData.wilayah_kerja">{{ item.nama }}<span
+                      v-if="index !== detailData.wilayah_kerja.length - 1">, </span></span>
+                </span>
               </div>
               <hr>
               <div class="flex m-2">
                 <span class="w-full md:w-1/2 text-l text-left">No.Handphone</span>
-                <span class="w-full md:w-1/2 text-l text-left">08214675641</span>
+                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.no_hp }}</span>
               </div>
               <hr>
               <div class="flex m-2">
                 <span class="w-full md:w-1/2 text-l text-left">Email</span>
-                <span class="w-full md:w-1/2 text-l text-left">example@example.com</span>
+                <span
+                  class="w-full md:w-1/2 text-l text-left whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[8rem]">{{
+                    detailData.email }}</span>
               </div>
               <hr class="mb-6">
             </div>
@@ -383,7 +407,7 @@
               <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-white" />
               Hapus
             </button>
-            <button @click="showModalForm(itemToShow.id_personil, submitFormEdit, 'Edit Anggota')"
+            <button @click="showModalForm(itemToShow, submitFormEdit, 'Edit Anggota')"
               class="w-full bg-orange-500 text-white font-semibold px-4 py-2 rounded-md ml-2">
               <Icon name="heroicons:pencil" class="h-5 w-5 text-muted-foreground text-white" />
               Edit
@@ -392,25 +416,60 @@
         </div>
       </div>
     </div>
+
     <!-- Modal Sukses -->
     <SuccessModal v-if="showSuccessModal" :successMessage="successMessage" :successDescription="successDescription" />
+
   </div>
 </template>
-
+<style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <script>
+import Multiselect from 'vue-multiselect';
+
 definePageMeta({
   middleware: ['auth']
 });
 export default {
+  components: {
+    Multiselect
+  },
   data() {
     return {
+      wilayah_militer: [],
+      selectedWilayahMiliter: [],
+      atasan: [],
+
+      dropdownSatuanMiliter: [],
+      dropdownAtasan: [],
+      dropdownWilayahMiliter: [],
+      dropdownJabatan: ["Babinsa", "KSAD", "Panglima"],
+      dropdownStatus: ["Aktif", "Nonaktif"],
+
+
+
+
+
       buttonClearFilter: false,
+      paginatedDataLoaded: false,
       msgFilter: "",
       filterDaerahMiliter: "Pilih Daerah Militer",
       filterJabatan: "Pilih Jabatan",
+
+
+
       date: [],
       personel: useDataFetch(),
-      imagePreview: null,
+
+      imagePreview: "",
+      personnelId: "",
+      nik: "",
+      fullName: "",
+      email: "",
+      phoneNumber: "",
+      status: "",
+      username: '',
+      jabatanForm: "",
+
       showDeleteModal: false,
       itemToDelete: null,
       itemToShow: null,
@@ -421,56 +480,140 @@ export default {
       formType: "",
       successMessage: "",
       successDescription: "",
-      selectedMilitaryRegion: '',
-      selectedSuperior: '',
-      personnelId: '',
-      nik: '',
-      fullName: '',
-      email: '',
-      phoneNumber: '',
-      data: [],
-      dataOriginal: [],
+
+
+      data: {},
+
+      detailData: [],
+      typeData: "all",
+
+      totalData: '',
+
       jabatan: [],
       daerahMiliter: [],
+
       currentPage: 1,
-      pageSize: 5,
-      searchTerm: ''
+      pageSize: 10,
+      searchTerm: '',
+
+      totalPages: 0,
     }
   },
   async created() {
     // Memanggil API
-
     await this.personel.fetchJabatan()
     this.jabatan = this.personel.dataJabatan.data
 
     await this.personel.fetchDaerahMiliter()
     this.daerahMiliter = this.personel.dataDaerahMiliter.data
 
-    this.data = await this.fetchDataPersonel()
+    // this.data = await this.fetchDataPersonel(page)
+    await this.paginatedData()
+
 
   },
-
-  computed: {
-    searchData() {
-      return this.data.filter(item => {
-        return item.nama.toLowerCase().includes(this.searchTerm.toLowerCase());
-      });
+  watch: {
+    async searchTerm(newVal) {
+      this.searchFunction()
     },
-    paginatedData() {
-      const startIndex = (this.currentPage - 1) * this.pageSize;
-      const endIndex = startIndex + this.pageSize;
-      return this.searchData.slice(startIndex, endIndex);
+    async wilayah_militer(newVal) {
+      this.dropatasan()
+      this.dropwilayah()
     },
-    totalPages() {
-      return Math.ceil(this.searchData.length / this.pageSize);
-    }
   },
   methods: {
-    async fetchDataPersonel() {
-      await this.personel.fetchPersonel()
-      this.dataOriginal = this.personel.dataPersonel.data
-      return this.dataOriginal
+    async satuanMiliter() {
+      const { data, error } = await this.personel.fetchDropdownSatuanMiliter()
+      return data._rawValue.data
     },
+
+    async dropatasan() {
+      console.log("Ceeeeeeeeeeek", this.satuan_militer)
+      const { data, error } = await this.personel.fetchDropdownAtasan(this.wilayah_militer.kode)
+      this.dropdownAtasan = data._rawValue.data
+      console.log("cekk ", this.dropdownAtasan)
+    },
+
+    async dropwilayah() {
+      const { data, error } = await this.personel.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
+      console.log("data drop", data._rawValue)
+      if (data._rawValue != null) {
+        this.dropdownWilayahMiliter = data._rawValue.wilayah_kerja;
+      }
+    },
+
+    async searchFunction() {
+      if (this.searchTerm.trim() !== '') {
+        this.typeData = 'search'
+        this.currentPage = 1
+        await this.paginatedData()
+      } else {
+        this.typeData = 'all'
+        await this.paginatedData()
+      }
+    },
+    async paginatedData() {
+      if (this.typeData == 'all') {
+        var data = await this.fetchDataPersonel(this.currentPage.toString())
+
+        // this.paginatedDataLoaded = true;
+        this.data = data.filter(item => { return item })
+      } else if (this.typeData == 'filter') {
+        this.currentPage = 1
+        if (this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
+          console.log("Kosong")
+          this.msgFilter = "pilih salah satu filter";
+          setTimeout(() => {
+            this.msgFilter = "";
+          }, 1000);
+        } else {
+          var jabatan = ""
+          var daerahMiliter = ""
+          var startDate = formattedDate(this.date)[0]
+          var endDate = formattedDate(this.date)[1]
+          if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
+            daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
+          }
+          if (this.filterJabatan != "Pilih Jabatan") {
+            jabatan = this.filterJabatan
+          }
+          var reqBody = {
+            startDate: startDate,
+            endDate: endDate,
+            levelDaerahMiliter: daerahMiliter,
+            jabatan: jabatan,
+            index: this.currentPage
+          }
+          const { data } = await this.personel.fetchFilterPersonel(reqBody)
+
+          this.data = data.value.data.filter(item => { return item })
+          var dataLength = data._rawValue.datatampil
+          this.totalPages = Math.ceil(dataLength / 10)
+          this.buttonClearFilter = true
+        }
+      } else if (this.typeData == 'search') {
+        var reqBody = {
+          search: this.searchTerm,
+          index: this.currentPage,
+        }
+        const { data } = await this.personel.fetchSearchPersonel(reqBody)
+
+        this.data = data.value.data.filter(item => { return item })
+        console.log("cekkkk",)
+        var dataLength = data._rawValue.datatampil
+        this.totalPages = Math.ceil(dataLength / 10)
+      }
+    },
+
+    async fetchDataPersonel(page) {
+      // console.log(page)
+      const data = await this.personel.fetchPersonel(page)
+      var dataLength = data._rawValue.datatampil
+      this.totalData = data._rawValue.totalData
+      this.totalPages = Math.ceil(dataLength / 10)
+      return this.personel.dataPersonel.data
+    },
+
     cariLevel(daerahMiliter) {
       // Cari level berdasarkan daerah militer yang diinputkan
       const inputDaerahMiliter = daerahMiliter.toUpperCase();
@@ -482,45 +625,21 @@ export default {
       }
     },
 
-    clearFilter() {
-      this.filterDaerahMiliter = "Pilih Daerah Militer",
-        this.filterJabatan = "Pilih Jabatan",
-        this.date = [],
-        this.data = this.dataOriginal
+    // filter data
+    async clearFilter() {
+      this.filterDaerahMiliter = "Pilih Daerah Militer"
+      this.filterJabatan = "Pilih Jabatan"
+      this.date = []
+      this.currentPage = 1
+      this.typeData = "all"
+      await this.paginatedData()
       this.buttonClearFilter = false
     },
     async filteredData() {
-      if (this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
-        console.log("Kosong")
-        this.msgFilter = "pilih salah satu filter";
-        setTimeout(() => {
-          this.msgFilter = "";
-        }, 1000);
-      } else {
-        var jabatan = ""
-        var daerahMiliter = ""
-        var startDate = formattedDate(this.date)[0]
-        var endDate = formattedDate(this.date)[1]
-        if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
-          daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
-        }
-        if (this.filterJabatan != "Pilih Jabatan") {
-          jabatan = this.filterJabatan
-        }
-        var reqBody = {
-          startDate: startDate,
-          endDate: endDate,
-          levelDaerahMiliter: daerahMiliter,
-          jabatan: jabatan,
-        }
-        const { data } = await this.personel.fetchFilterPersonel(reqBody)
-
-        this.data = data.value.data
-
-        this.buttonClearFilter = true
-      }
-
+      this.typeData = "filter"
+      await this.paginatedData()
     },
+
 
     resetPage() {
       this.currentPage = 1;
@@ -535,28 +654,25 @@ export default {
         reader.readAsDataURL(file);
       }
     },
-
-
-    // Metode untuk menampilkan modal
+    // menampilkan modal delete
     showModalDelete(item) {
       this.showDetailUser = false;
-      this.itemToDelete = item; // Simpan item yang akan dihapus
-      this.showDeleteModal = true; // Tampilkan modal
-
+      this.itemToDelete = item.id_personil;
+      this.showDeleteModal = true;
     },
     // Metode untuk menutup modal
     closeModal() {
       this.showDeleteModal = false; // Sembunyikan modal
       this.itemToDelete = null; // Reset item yang akan dihapus
     },
+
     // Metode untuk mengkonfirmasi penghapusan
-    deleteConfirmed() {
+    async deleteConfirmed() {
       if (this.itemToDelete) {
-        const index = this.data.indexOf(this.itemToDelete);
-        if (index !== -1) {
-          this.data.splice(index, 1); // Hapus item dari data
-          this.closeModal(); // Tutup modal setelah penghapusan
-          // Setelah penghapusan berhasil, tampilkan modal sukses
+        const { data, error } = await this.personel.deletePersonel(this.itemToDelete)
+        if (data._rawValue) {
+          await this.paginatedData()
+          this.closeModal();
           this.successMessage = "Berhasil Dihapus";
           this.successDescription = "Anda berhasil menghapus anggota";
           this.showSuccessModal = true;
@@ -567,18 +683,67 @@ export default {
       }
     },
 
-    nextPage() {
+    async nextPage() {
       this.currentPage++;
+      console.log("NOW", this.currentPage)
+      await this.paginatedData()
+      setTimeout(() => {
+        this.paginatedData()
+      }, 50);
     },
-    prevPage() {
+    async prevPage() {
       this.currentPage--;
+      await this.paginatedData()
+      setTimeout(() => {
+        this.paginatedData()
+      }, 50);
     },
-    showModalForm(item, submitForm, formType) {
+
+    async showModalForm(id_personil, submitForm, formType) {
+      this.dropdownSatuanMiliter = await this.satuanMiliter()
       this.submitForm = submitForm;
       this.formType = formType;
-      this.itemToShow = item;
-      this.showDetailUser = false;
-      this.showFormModal = true;
+      this.itemToShow = id_personil;
+      if (formType == "Tambah Anggota") {
+        this.imagePreview = ""
+        this.wilayah_militer = []
+        this.selectedWilayahMiliter = []
+        this.atasan = []
+        this.personnelId = ""
+        this.nik = ""
+        this.fullName = ""
+        this.email = ""
+        this.phoneNumber = ""
+
+
+        this.showDetailUser = false;
+        this.showFormModal = true;
+
+      } else if (formType == "Edit Anggota") {
+        const data = await this.detail(id_personil)
+        const fetchh = data
+
+        console.log("coy", data)
+        this.imagePreview = data.gambar
+        this.selectedWilayahMiliter = data.wilayah_kerja
+        this.status = data.status
+        this.jabatanForm = data.jabatan
+        this.atasan = data.atasan
+        this.personnelId = data.noregis_personil
+        this.nik = data.nik
+        this.fullName = data.nama_lengkap
+        this.email = data.email
+        this.phoneNumber = data.no_hp
+
+
+
+        this.wilayah_militer = data.daerah_militer
+
+
+
+        this.showDetailUser = false;
+        this.showFormModal = true;
+      }
     },
     closeModalForm() {
       this.showFormModal = false;
@@ -586,49 +751,95 @@ export default {
     handleFileChange(event) {
       this.foto = event.target.files[0];
     },
-    submitFormEdit() {
-      // Lakukan sesuatu dengan data yang telah diisi dan foto yang diunggah
-      console.log('Nilai Wilayah Militer:', this.selectedMilitaryRegion);
-      console.log('Nilai Atasan:', this.selectedSuperior);
-      console.log('No. ID Personel:', this.personnelId);
-      console.log('NIK:', this.nik);
-      console.log('Nama Lengkap:', this.fullName);
-      console.log('Email:', this.email);
-      console.log('No. Handphone:', this.phoneNumber);
-      this.closeModalForm()
-      // Setelah ini, Anda dapat menambahkan logika untuk mengirimkan data ke server, dll.
-      // Kemudian, Anda dapat menutup modal dengan memanggil this.closeModal()
-      this.successMessage = "Berhasil Disimpan";
-      this.successDescription = "Anda berhasil memperbarui data";
-      this.showSuccessModal = true;
-      setTimeout(() => {
-        this.showSuccessModal = false;
-      }, 2000);
+    async submitFormEdit() {
+      var wilayahKerja = [];
+      this.selectedWilayahMiliter.forEach(item => {
+        console.log()
+        wilayahKerja.push(item.id_wilayah_kerja);
+      });
+      var reqBody = {
+        noregis_personil: this.personnelId,
+        nik: this.nik,
+        nama: this.fullName,
+        status: this.status,
+        email: this.email,
+        no_hp: this.phoneNumber,
+        id_daerah_militer: this.wilayah_militer.kode ? this.wilayah_militer.kode : null,
+        id_wilayah_kerja: wilayahKerja,
+        id_atasan: this.atasan.id_personil ? this.atasan.id_personil : null,
+        gambar: "-",
+        jabatan: this.jabatanForm
+      }
+      console.log(reqBody)
+      console.log(this.itemToShow)
+
+      const { data, error } = await this.personel.editPersonel(this.itemToShow, reqBody)
+      console.log(data)
+      console.log(error)
+      if (data._rawValue) {
+        this.paginatedData()
+
+        this.closeModalForm()
+        this.successMessage = "Berhasil Disimpan";
+        this.successDescription = "Anda berhasil memperbarui data";
+        this.showSuccessModal = true;
+        setTimeout(() => {
+          this.showSuccessModal = false;
+        }, 2000);
+      }
     },
-    submitFormAdd() {
-      // Lakukan sesuatu dengan data yang telah diisi dan foto yang diunggah
-      console.log('Nilai Wilayah Militer:', this.selectedMilitaryRegion);
-      console.log('Nilai Atasan:', this.selectedSuperior);
-      console.log('No. ID Personel:', this.personnelId);
-      console.log('NIK:', this.nik);
-      console.log('Nama Lengkap:', this.fullName);
-      console.log('Email:', this.email);
-      console.log('No. Handphone:', this.phoneNumber);
-      this.closeModalForm()
-      // Setelah ini, Anda dapat menambahkan logika untuk mengirimkan data ke server, dll.
-      // Kemudian, Anda dapat menutup modal dengan memanggil this.closeModal()
-      this.successMessage = "Berhasil Disimpan";
-      this.successDescription = "Anda berhasil menyimpan data";
-      this.showSuccessModal = true;
-      setTimeout(() => {
-        this.showSuccessModal = false;
-      }, 2000);
+    async submitFormAdd() {
+      var wilayahKerja = [];
+      this.selectedWilayahMiliter.forEach(item => {
+        console.log()
+        wilayahKerja.push(item.id_wilayah_kerja);
+      });
+      var reqBody = {
+        noregis_personil: this.personnelId,
+        nik: this.nik,
+        nama: this.fullName,
+        username: this.username,
+        email: this.email,
+        no_hp: this.phoneNumber,
+        id_daerah_militer: this.wilayah_militer.kode ? this.wilayah_militer.kode : null,
+        id_wilayah_kerja: wilayahKerja,
+        id_atasan: this.atasan.id_personil ? this.atasan.id_personil : null,
+        gambar: "-",
+        jabatan: this.jabatanForm
+      }
+      console.log(reqBody)
+
+      const { data, error } = await this.personel.registerPersonel(reqBody)
+      console.log(data)
+      console.log(error)
+      if (data._rawValue) {
+        this.paginatedData()
+        this.closeModalForm()
+        this.successMessage = "Berhasil Disimpan";
+        this.successDescription = "Anda berhasil menyimpan data";
+        this.showSuccessModal = true;
+        setTimeout(() => {
+          this.showSuccessModal = false;
+        }, 2000);
+      }
     },
-    changePage(page) {
+
+
+    async changePage(page) {
       this.currentPage = page;
+      await this.paginatedData()
     },
-    showModalDetail(item) {
-      this.itemToShow = item; // Simpan item yang akan dihapus
+    async detail(uid) {
+      const data = await this.personel.fetchDetailPersonel(uid)
+      console.log("ceeeeeeeeeee", data)
+      return data._rawValue.data
+    },
+
+
+    async showModalDetail(id_personil) {
+      const data = await this.detail(id_personil)
+      this.detailData = data
+      this.itemToShow = id_personil; // Simpan item yang akan dihapus
       this.showDetailUser = true; // Tampilkan modal
     },
     // Metode untuk menutup modal
@@ -636,6 +847,30 @@ export default {
       this.showDetailUser = false; // Sembunyikan modal
       this.itemToShow = null; // Reset item yang akan ditampilkan
     },
+    async downloadPersonil() {
+      try {
+        const { data, error } = await this.personel.downloadPersonil();
+        const blob = await data._rawValue;
+        const url = window.URL.createObjectURL(blob);
+
+        // Membuat elemen <a> untuk memicu unduhan
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'personil_data'; // Nama file yang diunduh, Anda bisa mengubah sesuai kebutuhan
+        document.body.appendChild(a);
+        a.click();
+
+        // Menghapus elemen <a> setelah unduhan selesai
+        setTimeout(() => {
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        }, 0);
+
+      } catch (error) {
+        console.error('Error during file download:', error);
+      }
+    }
+
   }
 }
 </script>
