@@ -12,7 +12,8 @@
       </div>
       <!-- Bagian Tombol -->
       <div class="mb-5">
-        <button class="bg-card p-1 font-semibold pl-4 pr-2 h-[44px] text-[16px] rounded-lg border shadow">
+        <button class="bg-card p-1 font-semibold pl-4 pr-2 h-[44px] text-[16px] rounded-lg border shadow"
+          @click="downloadLaporan">
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
@@ -82,11 +83,11 @@
           </div>
 
 
-          <div class="mb-4 mt-7 md:mb-0 ">
+          <div class="mb-4 mt-7 md:mb-0 item-center">
             <button @click="filteredData"
               class="mr-2 bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Tampilkan</button>
             <button @click="clearFilter" v-if="buttonClearFilter"
-              class="bg-red-500 hover:bg-red-800 shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Clear</button>
+              class="bg-red-500 hover:bg-red-800 shadow-inner text-white py-2 px-4 h-[44px] text-[16px] rounded-lg ml-auto">Reset</button>
           </div>
         </div>
       </div>
@@ -98,7 +99,7 @@
       <div class="sm:flex sm:items-center p-5">
         <div class="mb-4">
           <span class="font-semibold text-[18px] pr-3">Daftar Laporan</span>
-          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ data.length }} Laporan</span>
+          <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ totalData }} Laporan</span>
         </div>
         <div class="relative ml-auto mb-4">
           <input type="text" v-model="searchTerm" placeholder="Search"
@@ -129,12 +130,12 @@
             </tr>
           </thead>
           <tbody class="bg-card divide-y divide-gray-200">
-            <tr v-for="(item, index) in paginatedData" :key="index">
+            <tr v-for="(item, index) in data" :key="index">
               <td class="px-6 py-4 text-[14px] whitespace-nowrap">{{ (currentPage - 1) * pageSize + index + 1 }}</td>
               <td class="flex px-6 py-4 whitespace-nowrap overflow-hidden overflow-ellipsis">
-                <img v-if="item.gambar = '-'" src="/public/account.svg" alt="error"
+                <img v-if="item.gambar == '-'" src="/public/account.svg" alt="error"
                   class="h-[40px] w-[40px] mr-3 rounded-full">
-                <img v-if="item.gambar != '-'" :src="item.gambar" alt="error"
+                <img v-if="item.gambar && item.gambar != '-'" :src="item.gambar" alt="error"
                   class="h-[40px] w-[40px] mr-3 rounded-full">
                 <div class="flex flex-col pl-2">
                   <span class="text-[14px] font-bold ">{{ item.personel }}</span>
@@ -152,10 +153,10 @@
               <td class="px-6 py-4 text-[14px] whitespace-nowrap overflow-hidden overflow-ellipsis max-w-[10rem]">{{
                 item.Tanggal_laporan }}</td>
               <td class="flex justify-end px-6 py-4 whitespace-nowrap ">
-                <button @click="openDeleteModal(item)" class="">
+                <button @click="openDeleteModal(item.id_laporan)" class="">
                   <Icon name="heroicons:trash" class="h-5 w-5 text-muted-foreground text-red-400 hover:text-red-900" />
                 </button>
-                <button @click="showModalDetail" class=" ml-5">
+                <button @click="showModalDetail(item.id_laporan)" class=" ml-5">
                   <Icon name="heroicons:eye" class="h-5 w-5 text-muted-foreground text-blue-400 hover:text-blue-900" />
                 </button>
               </td>
@@ -166,7 +167,7 @@
       </div>
       <!-- Data Kosong -->
       <div class="flex justify-center w-full text-gray-600">
-        <span v-if="!paginatedData.length" class="text-[14px] text-center">Data tidak ditemukan</span>
+        <span v-if="!data.length" class="text-[14px] text-center">Data tidak ditemukan</span>
       </div>
       <!-- Pagination -->
       <div class="flex justify-between p-4">
@@ -176,13 +177,13 @@
           Previous
         </button>
         <div>
-          <span v-for="page in totalPages" :key="page" class="mr-2"
+          <button v-for="page in totalPages" :key="page" class="mr-2"
             :class="{ 'bg-green-100 text-[14px] rounded p-1 text-green-800': currentPage === page }"
             @click="changePage(page)">{{
-              page }}</span>
+              page }}</button>
         </div>
         <div>
-          <button @click="nextPage" :disabled="currentPage * pageSize >= data.length"
+          <button @click="nextPage" :disabled="currentPage >= totalPages"
             class="bg-card border h-[36px] w-[88px] text-[14px] border-gray-300 hover:bg-gray-300 px-3 py-1 rounded-md">
             Next
             <Icon name="heroicons:arrow-right" class="h-5 w-5 text-muted-foreground" />
@@ -216,7 +217,7 @@
             </div>
           </div>
           <div class="flex justify-center">
-            <button @click="deleteItem(selectedItem)"
+            <button @click="deleteItem"
               class="w-full bg-red-600 text-white font-semibold px-4 py-2 rounded-md mr-2">Hapus</button>
             <button @click="closeModal"
               class="w-full bg-white border-2 text-gray-800 font-semibold px-4 py-2 rounded-md ml-2">Cancel</button>
@@ -252,97 +253,32 @@
                   class="h-16 w-16 bg-gray-200 rounded-full flex-shrink-0">
                 <div class="relative m-2 text-left">
                   <div>
-                    <span class="text-xl font-bold">Cameron Williamson</span>
+                    <span class="text-xl font-bold">{{ detailData.nama }}</span>
                   </div>
                   <div>
-                    <span class="text-l">Babinsa-545700001</span>
+                    <span class="text-l">{{ detailData.jabatanXnoregis }}</span>
                   </div>
                 </div>
               </div>
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Laporan</span>
-                <span class="w-full md:w-1/2 text-l text-left">22 Jan 2024,14:00</span>
+              <div v-for="(rows, title) in detailData">
+                <div
+                  v-if="title != 'lampiran' && title != 'id_personil' && title != 'gambarr' && title != 'id_laporan' && title != 'nama' && title != 'jabatanXnoregis'">
+                  <div class="flex m-2">
+                    <span class="w-full md:w-1/2 text-l text-left">{{ title }}</span>
+                    <span class="w-full md:w-1/2 text-l text-left">{{ rows }}</span>
+                  </div>
+                  <hr>
+                </div>
+
               </div>
-              <hr>
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Daerah Militer</span>
-                <span class="w-full md:w-1/2 text-l text-left">KOREM</span>
-              </div>
-              <hr>
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Tema Laporan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Lapor Harian</span>
-              </div>
-              <hr>
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Jenis Laporan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Harian-Pagi</span>
-              </div>
-              <hr>
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Judul Laporan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Situasi Terkini</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Kepada YTH - Komandan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Cameron @example.com</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Deskripsi</span>
-                <span class="w-full md:w-1/2 text-l text-left">Hari ini, kami melaporkan perkembangan dan kejadian
-                  terkini di lingkungan</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Budaya</span>
-                <span class="w-full md:w-1/2 text-l text-left">Saat ini, kita tengah merayakan keberagaman budaya
-                  melalui serangkaian acara dan festival seni</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Hankam</span>
-                <span class="w-full md:w-1/2 text-l text-left">Secara keseluruhan, situasi keamanan nasional tetap
-                  stabil. </span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Sosbud</span>
-                <span class="w-full md:w-1/2 text-l text-left">Program-program kesejahteraan sosial terus
-                  ditingkatkan</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Ekonomi</span>
-                <span class="w-full md:w-1/2 text-l text-left">Ekonomi kita mengalami pertumbuhan stabil dengan
-                  kontribusi</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Politik</span>
-                <span class="w-full md:w-1/2 text-l text-left">Stabilitas politik tetap terjaga, dengan kerjasama lintas
-                  partai </span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Ideologi</span>
-                <span class="w-full md:w-1/2 text-l text-left">Pendidikan ideologi terus ditingkatkan untuk memastikan
-                  pemahaman</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
-                <span class="w-full md:w-1/2 text-l text-left">Kegiatan</span>
-                <span class="w-full md:w-1/2 text-l text-left">Sejumlah kegiatan sosial masyarakat telah
-                  dilaksanakan,</span>
-              </div>
-              <hr class="mb-6">
-              <div class="flex m-2">
+
+
+              <div class="flex m-2 mt-4">
                 <span class="w-full md:w-1/2 text-l text-left">Lampiran</span>
               </div>
               <hr class="mb-6">
-              <div class="flex ">
-                <img src="/public/image.png" alt="">
+              <div v-for="data in detailData.lampiran" class="flex ">
+                <img :src="data" alt="">
               </div>
 
             </div>
@@ -371,7 +307,7 @@ export default {
       msgFilter: "",
       buttonClearFilter: false,
 
-      imagePreview: null,
+      imagePreview: '',
       laporan: useDataFetch(),
       showDeleteModal: false,
       showSuccessModal: false,
@@ -379,14 +315,27 @@ export default {
       successDescription: "",
       showDetail: false,
       selectedItem: null,
-      data: [],
+
+      data: {},
+
       dataOriginal: [],
       jenisLaporan: [],
       jabatan: [],
       daerahMiliter: [],
+
       currentPage: 1,
-      pageSize: 5,
-      searchTerm: ''
+      pageSize: 10,
+      searchTerm: '',
+
+      detailData: [],
+      typeData: "all",
+
+
+      totalPages: 0,
+      totalData: '',
+      paginatedDataLoaded: false,
+
+
     }
   },
   // Memanggil API
@@ -401,30 +350,98 @@ export default {
     await this.laporan.fetchDaerahMiliter()
     this.daerahMiliter = this.laporan.dataDaerahMiliter.data
 
+    // console.log('cekk', this.typeData)
     // await this.laporan.fetchLaporan()
-    this.data = await this.fetchDataLaporan()
+    await this.paginatedData()
   },
-  computed: {
-    searchData() {
-      return this.data.filter(item => {
-        return item.personel.toLowerCase().includes(this.searchTerm.toLowerCase());
-      });
+
+  watch: {
+    async searchTerm(newVal) {
+      this.searchFunction()
     },
-    paginatedData() {
-      const startIndex = (this.currentPage - 1) * this.pageSize;
-      const endIndex = startIndex + this.pageSize;
-      return this.searchData.slice(startIndex, endIndex);
-    },
-    totalPages() {
-      return Math.ceil(this.searchData.length / this.pageSize);
-    }
   },
+
   methods: {
-    async fetchDataLaporan() {
-      await this.laporan.fetchLaporan()
-      this.dataOriginal = this.laporan.dataLaporan.data
-      return this.dataOriginal
+    async searchFunction() {
+      if (this.searchTerm.trim() !== '') {
+        this.typeData = 'search'
+        this.currentPage = 1
+        await this.paginatedData()
+        setTimeout(() => {
+          this.paginatedData()
+        }, 50);
+      } else {
+        this.typeData = 'all'
+        await this.paginatedData()
+      }
     },
+    async paginatedData() {
+      if (this.typeData == 'all') {
+        var data = await this.fetchDataLaporan(this.currentPage.toString())
+        this.data = data.filter(item => { return item })
+        console.log("cek data fetch", this.data)
+      } else if (this.typeData == 'filter') {
+        // this.currentPage = 1
+        if (this.filterJenisLaporan == "Pilih Jenis Laporan" && this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
+          this.msgFilter = "pilih salah satu filter";
+          setTimeout(() => {
+            this.msgFilter = "";
+          }, 1000);
+        } else {
+          var jabatan = ""
+          var daerahMiliter = ""
+          var jenis = ""
+
+          var startDate = formattedDate(this.date)[0]
+          var endDate = formattedDate(this.date)[1]
+          if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
+            daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
+          }
+          if (this.filterJabatan != "Pilih Jabatan") {
+            jabatan = this.filterJabatan
+          }
+          if (this.filterJenisLaporan != "Pilih Jenis Laporan") {
+            jenis = this.filterJenisLaporan
+          }
+          var reqBody = {
+            startDate: startDate,
+            endDate: endDate,
+            daerah_militer: daerahMiliter,
+            jabatan: jabatan,
+            jenis: jenis,
+            index: this.currentPage
+          }
+          console.log("cekkkkkkkkk body", reqBody)
+          const { data } = await this.laporan.fetchFilterLaporan(reqBody)
+
+          this.data = data.value.data.filter(item => { return item })
+          var dataLength = data._rawValue.datatampil
+          console.log("cekkkkkkkkk", dataLength)
+          this.totalPages = Math.ceil(dataLength / 10)
+          this.buttonClearFilter = true
+        }
+      } else if (this.typeData == 'search') {
+        var reqBody = {
+          search: this.searchTerm,
+          index: this.currentPage,
+        }
+        const { data } = await this.laporan.fetchSearchLaporan(reqBody)
+
+        this.data = data.value.data.filter(item => { return item })
+        console.log("cekkkk",)
+        var dataLength = data._rawValue.datatampil
+        this.totalPages = Math.ceil(dataLength / 10)
+      }
+    },
+    async fetchDataLaporan(page) {
+      const data = await this.laporan.fetchLaporan(page)
+      var dataLength = data._rawValue.datatampil
+      this.totalData = data._rawValue.totalData
+      this.totalPages = Math.ceil(dataLength / 10)
+      return this.laporan.dataLaporan.data
+    },
+
+
     cariLevel(daerahMiliter) {
       // Cari level berdasarkan daerah militer yang diinputkan
       const inputDaerahMiliter = daerahMiliter.toUpperCase();
@@ -436,50 +453,20 @@ export default {
       }
     },
 
-    clearFilter() {
-      this.filterDaerahMiliter = "Pilih Daerah Militer",
-      this.filterJenisLaporan = "Pilih Jenis Laporan",
-      this.filterJabatan = "Pilih Jabatan",
-      this.date = [],
-      this.data = this.dataOriginal
+    async clearFilter() {
+      this.filterDaerahMiliter = "Pilih Daerah Militer"
+      this.filterJenisLaporan = "Pilih Jenis Laporan"
+      this.filterJabatan = "Pilih Jabatan"
+      this.date = []
+      this.currentPage = 1
+      this.typeData = "all"
+      await this.paginatedData()
       this.buttonClearFilter = false
     },
+
     async filteredData() {
-      if (this.filterJenisLaporan == "Pilih Jenis Laporan" && this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
-        console.log("Kosong")
-        this.msgFilter = "pilih salah satu filter";
-        setTimeout(() => {
-          this.msgFilter = "";
-        }, 1000);
-      } else {
-        var jabatan = ""
-        var daerahMiliter = ""
-        var jenisLaporan = ""
-        var startDate = formattedDate(this.date)[0]
-        var endDate = formattedDate(this.date)[1]
-        if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
-          daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
-        }
-        if (this.filterJabatan != "Pilih Jabatan") {
-          jabatan = this.filterJabatan
-        }
-        if (this.filterJenisLaporan != "Pilih Jenis Laporan") {
-          jenisLaporan = this.filterJenisLaporan
-        }
-        var reqBody = {
-          startDate: startDate,
-          endDate: endDate,
-          jabatan: jabatan,
-          jenis: jenisLaporan,
-          daerah_militer: daerahMiliter,
-        }
-        const { data } = await this.laporan.fetchFilterLaporan(reqBody)
-        console.log("cek", data)
-
-        this.data = data.value.data
-
-        this.buttonClearFilter = true
-      }
+      this.typeData = "filter"
+      await this.paginatedData()
 
     },
 
@@ -487,21 +474,31 @@ export default {
     resetPage() {
       this.currentPage = 1;
     },
-    nextPage() {
+    async nextPage() {
       this.currentPage++;
+      console.log("NOW", this.currentPage)
+      await this.paginatedData()
+      setTimeout(() => {
+        this.paginatedData()
+      }, 50);
     },
-    prevPage() {
+    async prevPage() {
       this.currentPage--;
+      await this.paginatedData()
+      setTimeout(() => {
+        this.paginatedData()
+      }, 50);
     },
-    editItem(item) {
-      // Handle edit action
-    },
-    deleteItem(item) {
-      // Handle delete action
-      const index = this.data.indexOf(item);
-      if (index !== -1) {
-        this.data.splice(index, 1);
-        this.selectedItem = null; // Reset selectedItem setelah penghapusan
+
+    async deleteItem() {
+      var item = this.selectedItem
+      console.log(item)
+      const { data, error } = await this.laporan.deleteLaporan(item)
+      console.log(data)
+      console.log(error)
+      if (data._rawValue) {
+        await this.paginatedData()
+        this.selectedItem = null; 
         this.showDeleteModal = false;
         this.successMessage = "Berhasil Dihapus";
         this.successDescription = "Anda berhasil menghapus laporan";
@@ -513,24 +510,67 @@ export default {
     },
     openDeleteModal(item) {
       this.showDeleteModal = true;
-      this.selectedItem = item; // Tetapkan item yang dipilih untuk dihapus
+      this.selectedItem = item;
     },
     // Metode untuk menutup modal
     closeModal() {
       this.showDeleteModal = false; // Sembunyikan modal
       this.itemToDelete = null; // Reset item yang akan dihapus
     },
-    showModalDetail(item) {
-      this.itemToShow = item; // Simpan item yang akan dihapus
-      this.showDetail = true; // Tampilkan modal
-    },
+
     closeModalDetail() {
       this.showDetail = false; // Sembunyikan modal
       this.itemToShow = null; // Reset item yang akan ditampilkan
     },
-    changePage(page) {
+    async detail(id_laporan) {
+      const data = await this.laporan.fetchDetailLaporan(id_laporan)
+
+      return data._rawValue.data
+    },
+
+    async showModalDetail(id_laporan) {
+      console.log("cekkkkk data detail", id_laporan)
+      const data = await this.detail(id_laporan)
+      this.detailData = data
+      this.imagePreview = data.gambarr
+      this.itemToShow = id_laporan; // Simpan item yang akan dihapus
+      this.showDetail = true; // Tampilkan modal
+    },
+    async changePage(page) {
       this.currentPage = page;
+      await this.paginatedData()
+      setTimeout(() => {
+        this.paginatedData()
+      }, 50);
+
+    },
+
+    async downloadLaporan() {
+      try {
+        const { data, error } = await this.laporan.downloadLaporan();
+        const blob = await data._rawValue;
+        const url = window.URL.createObjectURL(blob);
+
+        // Membuat elemen <a> untuk memicu unduhan
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'personil_data'; // Nama file yang diunduh, Anda bisa mengubah sesuai kebutuhan
+        document.body.appendChild(a);
+        a.click();
+
+        // Menghapus elemen <a> setelah unduhan selesai
+        setTimeout(() => {
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        }, 0);
+
+      } catch (error) {
+        console.error('Error during file download:', error);
+      }
     }
+
+
+
   }
 }
 </script>

@@ -21,6 +21,7 @@
     "nuxt-icon": "^0.6.9",
     "tailwind-scrollbar": "^3.1.0",
     "vue": "^3.4.21",
+    "vue-multiselect": "^3.0.0",
     "vue-router": "^4.3.0"
   },
   "devDependencies": {
