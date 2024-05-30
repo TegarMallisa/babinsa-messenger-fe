@@ -1,4 +1,4 @@
-import {useAuthStore} from "~/stores/useAuthStore";
+import {useAuthStore} from "~/stores/use-auth-store";
 
 export default defineNuxtRouteMiddleware((to, from) => {
   const auth = useAuthStore();

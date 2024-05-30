@@ -1,7 +1,13 @@
+<script setup lang="ts">
+import HeaderMenu from '~/components/header-menu.vue';
+</script>
+
+
+
 <template>
   <!-- Header for Sidebar Toggle -->
   <header class="lg:hidden bg-card p-3 z-10">
-    <HeaderMenu />
+    <HeaderMenu/>
   </header>
     <div class="lg:grid font-sans-inter lg:grid-cols-[280px,1fr] ">
       <!-- Sidebar -->

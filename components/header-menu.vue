@@ -23,7 +23,6 @@
 </template>
 
 <script setup lang="ts">
-
   // Used to open/close menu
   const isOpen = ref(false);
 </script>

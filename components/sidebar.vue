@@ -97,7 +97,7 @@ export default {
 
   async mounted() {
     await this.auth.fetchUser()
-    this.akun = this.auth.user.data.admin
+    this.akun = this.auth.user.res.data.admin
   },
   methods: {
     async handleLogout() {

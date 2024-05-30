@@ -39,8 +39,8 @@
       </button>
     </div>
 
-    <Pohon v-if="isPohonKomandoActive" :family="familyData" />
-    <PohonKomandoTabel v-if="isDataKomandoActive" />
+    <LazyPohon v-if="isPohonKomandoActive" :family="familyData" />
+    <LazyPohonKomandoTabel v-if="isDataKomandoActive" />
 
     <!-- Modal Form -->
     <div v-if="showFormModal" class="fixed inset-0 overflow-y-auto flex items-center justify-center z-10">
@@ -57,6 +57,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
           </button>
+        </div>
+        <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg mr-4 ml-4" v-if="errorMessage">
+          <span class="text-white text-[14px]">{{ errorMessage }}</span>
         </div>
         <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto z-40">
           <div class="mb-10">
@@ -172,7 +175,7 @@ export default {
       dropdownSatuanMiliter: [],
       dropdownAtasan: [],
       dropdownWilayahMiliter: [],
-      dropdownJabatan: ["Babinsa", "KSAD", "Panglima"],
+      dropdownJabatan: [],
       showFormModal: false,
 
       wilayah_militer: [],
@@ -188,17 +191,22 @@ export default {
       status: "",
       username: '',
       jabatanForm: "",
+      errorMessage: "",
 
       successMessage: "",
       successDescription: "",
-      showSuccessModal:false,
+      showSuccessModal: false,
 
     };
   },
   async created() {
-    await this.pohon.fetchPohon()
-    console.log("CEK MOUNTED", this.pohon)
-    this.familyData = this.pohon.dataPohon.data
+    await this.pohon.fetchJabatan()
+    this.dropdownJabatan = this.pohon.dataJabatan.res.data
+    
+    await this.fetchStructurePohon()
+  },
+  async mounted() {
+    await this.fetchStructurePohon()
   },
   watch: {
     async wilayah_militer(newVal) {
@@ -207,31 +215,36 @@ export default {
     },
   },
   methods: {
+
     async satuanMiliter() {
       const { data, error } = await this.pohon.fetchDropdownSatuanMiliter()
-      return data._rawValue.data
+
+      return data._rawValue.res.data
+    },
+
+    async fetchStructurePohon() {
+      await this.pohon.fetchPohon()
+      this.familyData = this.pohon.dataPohon.res.data
     },
 
     async dropatasan() {
       const { data, error } = await this.pohon.fetchDropdownAtasan(this.wilayah_militer.kode)
-      this.dropdownAtasan = data._rawValue.data
-      console.log(this.dropdownAtasan)
-      console.log("cekk ", this.dropdownAtasan)
+      this.dropdownAtasan = data._rawValue.res.data
+      this.atasan = []
     },
 
     async dropwilayah() {
       const { data, error } = await this.pohon.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
       console.log("data drop", data._rawValue)
       if (data._rawValue != null) {
-        this.dropdownWilayahMiliter = data._rawValue.wilayah_kerja;
-
+        this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
+        this.selectedWilayahMiliter = []
       }
     },
 
     async submitForm() {
       var wilayahKerja = [];
       this.selectedWilayahMiliter.forEach(item => {
-        console.log()
         wilayahKerja.push(item.id_wilayah_kerja);
       });
       var reqBody = {
@@ -247,20 +260,25 @@ export default {
         gambar: "-",
         jabatan: this.jabatanForm
       }
-      console.log(reqBody)
 
       const { data, error } = await this.pohon.registerPersonel(reqBody)
       console.log(data)
       console.log(error)
       if (data._rawValue) {
-
         this.closeModalForm()
         this.successMessage = "Berhasil Disimpan";
         this.successDescription = "Anda berhasil menyimpan data";
         this.showSuccessModal = true;
+        await this.fetchStructurePohon()
         setTimeout(() => {
           this.showSuccessModal = false;
         }, 2000);
+      } else {
+        const key = error._key
+        this.errorMessage = error._object[key].data.message
+        setTimeout(() => {
+          this.errorMessage = "";
+        }, 1000);
       }
     },
 
@@ -274,12 +292,13 @@ export default {
       this.showFormModal = true;
     },
 
-    toggleButton(buttonName) {
+    async toggleButton(buttonName) {
       // Setiap tombol diklik, atur variabel sesuai dengan nama tombol yang diklik
       if (buttonName === 'dataKomando') {
         this.isDataKomandoActive = true;
         this.isPohonKomandoActive = false;
       } else if (buttonName === 'pohonKomando') {
+        await this.fetchStructurePohon()
         this.isDataKomandoActive = false;
         this.isPohonKomandoActive = true;
       }

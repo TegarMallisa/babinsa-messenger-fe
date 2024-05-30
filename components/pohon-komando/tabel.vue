@@ -81,6 +81,10 @@
 
 
             </div>
+            <!-- Data Kosong -->
+            <div class="flex justify-center w-full text-gray-600">
+                <span v-if="!data.length" class="text-[14px] text-center">Data tidak ditemukan</span>
+            </div>
             <!-- Pagination -->
             <div class="flex justify-between p-4">
                 <button @click="prevPage" :disabled="currentPage === 1"
@@ -148,6 +152,9 @@
                     </div>
 
                     <span class="text-left text-[12px]">Lengkapi form pengisian wilayah militer</span>
+                </div>
+                <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg mr-4 ml-4" v-if="errorMessage">
+                    <span class="text-white text-[14px]">{{ errorMessage }}</span>
                 </div>
                 <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto z-40">
                     <div class="mb-10">
@@ -263,12 +270,13 @@
                             <hr>
                             <div class="flex m-2">
                                 <span class="w-full md:w-1/2 text-l text-left">Atasan</span>
-                                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.nama_atasan }}</span>
+                                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.atasan.nama }}</span>
                             </div>
                             <hr>
                             <div class="flex m-2">
                                 <span class="w-full md:w-1/2 text-l text-left">Wilayah Kerja</span>
-                                <span class="w-full md:w-1/2 text-l text-left">{{ detailData.wilayah_militer }}</span>
+                                <span class="w-full md:w-1/2 text-l text-left">{{ gabungData(detailData.wilayah_kerja)
+                                    }}</span>
                             </div>
                             <hr>
                             <div class="flex m-2">
@@ -338,6 +346,7 @@ export default {
             submitForm: null,
             successMessage: "",
             successDescription: "",
+            errorMessage: "",
 
             typeData: "all",
             totalPages: 0,
@@ -365,7 +374,6 @@ export default {
         async selectedSatuanMiliter(newVal) {
             this.dropatasan()
             this.dropwilayah()
-            console.log(this.selectedSatuanMiliter)
         },
 
     },
@@ -391,7 +399,6 @@ export default {
         async paginatedData() {
             if (this.typeData == 'all') {
                 var data = await this.fetchData(this.currentPage.toString())
-                console.log(data)
                 this.data = data.filter(item => { return item })
             } else if (this.typeData == 'search') {
                 var reqBody = {
@@ -399,40 +406,49 @@ export default {
                     index: this.currentPage,
                 }
                 const { data } = await this.dataPohon.fetchSearchPohon(reqBody)
+                if (data._rawValue) {
+                    this.data = data.value.res.data.filter(item => { return item })
 
-                this.data = data.value.data.filter(item => { return item })
-                console.log("cekkkk",)
-                var dataLength = data._rawValue.datatampil
-                this.totalPages = Math.ceil(dataLength / 10)
+                    
+                    var dataLength = data._rawValue.res.totalData
+                    this.totalPages = Math.ceil(dataLength / 10)
+
+                } else {
+                    var dataKosong = []
+                    this.data = dataKosong.filter(item => { return item })
+
+                    var dataLength = 0
+                    this.totalPages = 1
+
+                }
             }
         },
 
         async fetchData(page) {
             const data = await this.dataPohon.fetchDataPohon(page)
-            console.log("cekk", data)
-            var dataLength = data._rawValue.datatampil
+            var dataLength = data._rawValue.res.totalData
             this.totalPages = Math.ceil(dataLength / 10)
-            return this.dataPohon.dataTabelPohon.data
+            return this.dataPohon.dataTabelPohon.res.data
         },
 
         async satuanMiliter() {
             const { data, error } = await this.dataPohon.fetchDropdownSatuanMiliter()
-            return data._rawValue.data
+            return data._rawValue.res.data
         },
 
         async dropatasan() {
-            console.log("Ceeeeeeeeeeek", this.satuan_militer)
+
             const { data, error } = await this.dataPohon.fetchDropdownAtasan(this.selectedSatuanMiliter.kode)
-            this.dropdownAtasan = data._rawValue.data
-            console.log("cekk ", this.dropdownAtasan)
+            this.dropdownAtasan = data._rawValue.res.data
+            this.selectAtasan=[]
         },
 
         async dropwilayah() {
             const { data, error } = await this.dataPohon.fetchDropdownWilayahMiliter(this.selectedSatuanMiliter.kode)
-            console.log("data drop", data._rawValue)
+            console.log("data drop", data._rawValue.res)
             if (data._rawValue != null) {
-                this.dropdownWilayahMiliter = data._rawValue.wilayah_kerja;
-
+                this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
+                this.selectedWilayahMiliter=[]
             }
         },
 
@@ -447,6 +463,9 @@ export default {
                 return '';
             }
 
+        },
+        gabungData(data) {
+            return data.map(item => item.nama.charAt(0).toUpperCase() + item.nama.slice(1)).join(', ')
         },
 
 
@@ -524,7 +543,7 @@ export default {
 
         async detail(uid) {
             const data = await this.dataPohon.fetchDetailTabelPohon(uid)
-            return data._rawValue.data
+            return data._rawValue.res.data
         },
         closeModalForm() {
             this.showFormModal = false;
@@ -553,16 +572,24 @@ export default {
             console.log("cek data req body", reqBody)
 
             const { data, error } = await this.dataPohon.editDataPohon(this.itemToShow, reqBody)
+            if (data._rawValue) {
 
-            this.closeModalForm()
-            await this.paginatedData()
+                this.closeModalForm()
+                await this.paginatedData()
 
-            this.successMessage = "Berhasil Disimpan";
-            this.successDescription = "Anda berhasil memperbarui data";
-            this.showSuccessModal = true;
-            setTimeout(() => {
-                this.showSuccessModal = false;
-            }, 2000);
+                this.successMessage = "Berhasil Disimpan";
+                this.successDescription = "Anda berhasil memperbarui data";
+                this.showSuccessModal = true;
+                setTimeout(() => {
+                    this.showSuccessModal = false;
+                }, 2000);
+            } else {
+                const key = error._key
+                this.errorMessage = error._object[key].data.message
+                setTimeout(() => {
+                    this.errorMessage = "";
+                }, 1000);
+            }
         },
 
 

@@ -262,7 +262,7 @@
               </div>
               <div v-for="(rows, title) in detailData">
                 <div
-                  v-if="title != 'lampiran' && title != 'id_personil' && title != 'gambarr' && title != 'id_laporan' && title != 'nama' && title != 'jabatanXnoregis'">
+                  v-if="title != 'lampiran' && title != 'id_personil' && title != 'gambar' && title != 'id_laporan' && title != 'nama' && title != 'jabatanXnoregis'">
                   <div class="flex m-2">
                     <span class="w-full md:w-1/2 text-l text-left">{{ title }}</span>
                     <span class="w-full md:w-1/2 text-l text-left">{{ rows }}</span>
@@ -338,20 +338,18 @@ export default {
 
     }
   },
-  // Memanggil API
+  // Memanggil API diawal
   async created() {
 
     await this.laporan.fetchJenisLaporan()
-    this.jenisLaporan = this.laporan.dataJenisLaporan.data
+    this.jenisLaporan = this.laporan.dataJenisLaporan.res.data
 
     await this.laporan.fetchJabatan()
-    this.jabatan = this.laporan.dataJabatan.data
+    this.jabatan = this.laporan.dataJabatan.res.data
 
     await this.laporan.fetchDaerahMiliter()
-    this.daerahMiliter = this.laporan.dataDaerahMiliter.data
+    this.daerahMiliter = this.laporan.dataDaerahMiliter.res.data
 
-    // console.log('cekk', this.typeData)
-    // await this.laporan.fetchLaporan()
     await this.paginatedData()
   },
 
@@ -379,7 +377,6 @@ export default {
       if (this.typeData == 'all') {
         var data = await this.fetchDataLaporan(this.currentPage.toString())
         this.data = data.filter(item => { return item })
-        console.log("cek data fetch", this.data)
       } else if (this.typeData == 'filter') {
         // this.currentPage = 1
         if (this.filterJenisLaporan == "Pilih Jenis Laporan" && this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
@@ -414,9 +411,9 @@ export default {
           console.log("cekkkkkkkkk body", reqBody)
           const { data } = await this.laporan.fetchFilterLaporan(reqBody)
 
-          this.data = data.value.data.filter(item => { return item })
-          var dataLength = data._rawValue.datatampil
-          console.log("cekkkkkkkkk", dataLength)
+          this.data = data.value.res.data.filter(item => { return item })
+          var dataLength = data._rawValue.res.datatampil
+
           this.totalPages = Math.ceil(dataLength / 10)
           this.buttonClearFilter = true
         }
@@ -426,19 +423,28 @@ export default {
           index: this.currentPage,
         }
         const { data } = await this.laporan.fetchSearchLaporan(reqBody)
+        if (data._rawValue != null) {
 
-        this.data = data.value.data.filter(item => { return item })
-        console.log("cekkkk",)
-        var dataLength = data._rawValue.datatampil
-        this.totalPages = Math.ceil(dataLength / 10)
+          this.data = data._rawValue.res.data.filter(item => { return item })
+          console.log("cekkkk", this.data)
+          var dataLength = data._rawValue.res.datatampil
+          this.totalPages = Math.ceil(dataLength / 10)
+        }else{
+          var dataKosong=[]
+          this.data = dataKosong.filter(item => { return item })
+          
+          var dataLength = 0
+          this.totalPages = 1
+
+        }
       }
     },
     async fetchDataLaporan(page) {
       const data = await this.laporan.fetchLaporan(page)
-      var dataLength = data._rawValue.datatampil
-      this.totalData = data._rawValue.totalData
+      var dataLength = data._rawValue.res.datatampil
+      this.totalData = data._rawValue.res.totalData
       this.totalPages = Math.ceil(dataLength / 10)
-      return this.laporan.dataLaporan.data
+      return this.laporan.dataLaporan.res.data
     },
 
 
@@ -476,7 +482,6 @@ export default {
     },
     async nextPage() {
       this.currentPage++;
-      console.log("NOW", this.currentPage)
       await this.paginatedData()
       setTimeout(() => {
         this.paginatedData()
@@ -494,11 +499,9 @@ export default {
       var item = this.selectedItem
       console.log(item)
       const { data, error } = await this.laporan.deleteLaporan(item)
-      console.log(data)
-      console.log(error)
       if (data._rawValue) {
         await this.paginatedData()
-        this.selectedItem = null; 
+        this.selectedItem = null;
         this.showDeleteModal = false;
         this.successMessage = "Berhasil Dihapus";
         this.successDescription = "Anda berhasil menghapus laporan";
@@ -524,17 +527,15 @@ export default {
     },
     async detail(id_laporan) {
       const data = await this.laporan.fetchDetailLaporan(id_laporan)
-
-      return data._rawValue.data
+      return data._rawValue.res.data
     },
 
     async showModalDetail(id_laporan) {
-      console.log("cekkkkk data detail", id_laporan)
       const data = await this.detail(id_laporan)
       this.detailData = data
-      this.imagePreview = data.gambarr
-      this.itemToShow = id_laporan; // Simpan item yang akan dihapus
-      this.showDetail = true; // Tampilkan modal
+      this.imagePreview = data.gambar
+      this.itemToShow = id_laporan; 
+      this.showDetail = true; 
     },
     async changePage(page) {
       this.currentPage = page;
