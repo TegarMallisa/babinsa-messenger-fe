@@ -237,6 +237,9 @@
             </svg>
           </button>
         </div>
+        <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg mr-4 ml-4" v-if="errorMessage">
+          <span class="text-white text-[14px]">{{ errorMessage }}</span>
+        </div>
         <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto z-40">
           <div class="mb-10">
             <label class="block text-sm text-left font-medium text-gray-700 mb-2">Upload Foto</label>
@@ -445,6 +448,7 @@ export default {
       dropdownJabatan: ["Babinsa", "KSAD", "Panglima"],
       dropdownStatus: ["Aktif", "Nonaktif"],
 
+      errorMessage: '',
 
 
 
@@ -502,10 +506,11 @@ export default {
   async created() {
     // Memanggil API
     await this.personel.fetchJabatan()
-    this.jabatan = this.personel.dataJabatan.data
+    this.jabatan = this.personel.dataJabatan.res.data
+
 
     await this.personel.fetchDaerahMiliter()
-    this.daerahMiliter = this.personel.dataDaerahMiliter.data
+    this.daerahMiliter = this.personel.dataDaerahMiliter.res.data
 
     // this.data = await this.fetchDataPersonel(page)
     await this.paginatedData()
@@ -524,21 +529,19 @@ export default {
   methods: {
     async satuanMiliter() {
       const { data, error } = await this.personel.fetchDropdownSatuanMiliter()
-      return data._rawValue.data
+      return data._rawValue.res.data
     },
 
     async dropatasan() {
       console.log("Ceeeeeeeeeeek", this.satuan_militer)
       const { data, error } = await this.personel.fetchDropdownAtasan(this.wilayah_militer.kode)
-      this.dropdownAtasan = data._rawValue.data
-      console.log("cekk ", this.dropdownAtasan)
+      this.dropdownAtasan = data._rawValue.res.data
     },
 
     async dropwilayah() {
       const { data, error } = await this.personel.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
-      console.log("data drop", data._rawValue)
       if (data._rawValue != null) {
-        this.dropdownWilayahMiliter = data._rawValue.wilayah_kerja;
+        this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
       }
     },
 
@@ -556,12 +559,10 @@ export default {
       if (this.typeData == 'all') {
         var data = await this.fetchDataPersonel(this.currentPage.toString())
 
-        // this.paginatedDataLoaded = true;
         this.data = data.filter(item => { return item })
       } else if (this.typeData == 'filter') {
         this.currentPage = 1
         if (this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
-          console.log("Kosong")
           this.msgFilter = "pilih salah satu filter";
           setTimeout(() => {
             this.msgFilter = "";
@@ -584,12 +585,19 @@ export default {
             jabatan: jabatan,
             index: this.currentPage
           }
-          const { data } = await this.personel.fetchFilterPersonel(reqBody)
-
-          this.data = data.value.data.filter(item => { return item })
-          var dataLength = data._rawValue.datatampil
-          this.totalPages = Math.ceil(dataLength / 10)
-          this.buttonClearFilter = true
+          const { data, error } = await this.personel.fetchFilterPersonel(reqBody)
+          if(data._rawValue!=null){
+            this.data = data.value.res.data.filter(item => { return item })
+            var dataLength = data._rawValue.res.datatampil
+            this.totalPages = Math.ceil(dataLength / 10)
+            this.buttonClearFilter = true
+          }else{
+            var dataKosong =[] 
+            this.data = dataKosong.filter(item => { return item })
+            var dataLength = 0
+            this.totalPages = 1
+            this.buttonClearFilter = true
+          }
         }
       } else if (this.typeData == 'search') {
         var reqBody = {
@@ -597,21 +605,29 @@ export default {
           index: this.currentPage,
         }
         const { data } = await this.personel.fetchSearchPersonel(reqBody)
+        if(data._rawValue!=null){
+          this.data = data._rawValue.res.data.filter(item => { return item })
+          var dataLength = data._rawValue.res.datatampil
+          this.totalPages = Math.ceil(dataLength / 10)
+          
+        }else{
+          var dataKosong = []
+          this.data = dataKosong.filter(item => { return item })
+          var dataLength = 0
+          this.totalPages = 1
 
-        this.data = data.value.data.filter(item => { return item })
-        console.log("cekkkk",)
-        var dataLength = data._rawValue.datatampil
-        this.totalPages = Math.ceil(dataLength / 10)
+        }
       }
     },
 
     async fetchDataPersonel(page) {
       // console.log(page)
       const data = await this.personel.fetchPersonel(page)
-      var dataLength = data._rawValue.datatampil
-      this.totalData = data._rawValue.totalData
+      console.log("cek data", data)
+      var dataLength = data._rawValue.res.totalData
+      this.totalData = data._rawValue.res.totalData
       this.totalPages = Math.ceil(dataLength / 10)
-      return this.personel.dataPersonel.data
+      return data._rawValue.res.data
     },
 
     cariLevel(daerahMiliter) {
@@ -685,7 +701,6 @@ export default {
 
     async nextPage() {
       this.currentPage++;
-      console.log("NOW", this.currentPage)
       await this.paginatedData()
       setTimeout(() => {
         this.paginatedData()
@@ -777,15 +792,29 @@ export default {
       console.log(data)
       console.log(error)
       if (data._rawValue) {
-        this.paginatedData()
+        if (data._rawValue.kode == "200") {
 
-        this.closeModalForm()
-        this.successMessage = "Berhasil Disimpan";
-        this.successDescription = "Anda berhasil memperbarui data";
-        this.showSuccessModal = true;
+          this.paginatedData()
+
+          this.closeModalForm()
+          this.successMessage = "Berhasil Disimpan";
+          this.successDescription = "Anda berhasil memperbarui data";
+          this.showSuccessModal = true;
+          setTimeout(() => {
+            this.showSuccessModal = false;
+          }, 2000);
+        } else {
+          this.errorMessage = data._rawValue.message
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1000);
+        }
+      } else {
+        const key = error._key
+        this.errorMessage = error._object[key].res.data.message
         setTimeout(() => {
-          this.showSuccessModal = false;
-        }, 2000);
+          this.errorMessage = "";
+        }, 1000);
       }
     },
     async submitFormAdd() {
@@ -821,6 +850,12 @@ export default {
         setTimeout(() => {
           this.showSuccessModal = false;
         }, 2000);
+      } else {
+        const key = error._key
+        this.errorMessage = error._object[key].res.data.message
+        setTimeout(() => {
+          this.errorMessage = "";
+        }, 1000);
       }
     },
 
@@ -832,7 +867,7 @@ export default {
     async detail(uid) {
       const data = await this.personel.fetchDetailPersonel(uid)
       console.log("ceeeeeeeeeee", data)
-      return data._rawValue.data
+      return data._rawValue.res.data
     },
 
 

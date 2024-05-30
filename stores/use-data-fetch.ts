@@ -14,22 +14,6 @@ type DataPersonel = {
   tgl_dibuat: string;
 }
 
-type DetailPersonel = {
-  id_personil: string;
-  username: string;
-  gambar: string;
-  noregis_personil: string;
-  nama_lengkap: string;
-  nik: string;
-  no_hp: string;
-  email: string;
-  nama_atasan: string;
-  id_atasan: string;
-  daerah_militer: string;
-  satuan_militer: string;
-  kode_daerah_militer: string;
-  wilayah_militer: string;
-}
 
 type filterPersonel = {
   startDate: string;
@@ -146,7 +130,7 @@ type editPersonil = {
 export const useDataFetch = defineStore('data', () => {
   // Manajemen Babinsa
   const dataPersonel = ref<DataPersonel | null>(null)
-  const detailPersonel = ref<DetailPersonel | null>(null)
+
 
 
   const dataLaporan = ref<DataLaporan | null>(null)
@@ -159,6 +143,7 @@ export const useDataFetch = defineStore('data', () => {
   // Manajemen Babinsa
   async function fetchPersonel(page: string) {
     const { data, error } = await useApiFetch("/members/v1/list/" + page);
+    console.log(data)
     dataPersonel.value = data.value as DataPersonel;
     return data
   }
@@ -294,7 +279,6 @@ export const useDataFetch = defineStore('data', () => {
 
   return {
     dataPersonel,
-    detailPersonel,
     dataLaporan,
     dataPohon,
     dataJenisLaporan,

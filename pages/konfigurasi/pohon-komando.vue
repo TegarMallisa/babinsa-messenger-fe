@@ -58,6 +58,9 @@
             </svg>
           </button>
         </div>
+        <div class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg mr-4 ml-4" v-if="errorMessage">
+          <span class="text-white text-[14px]">{{ errorMessage }}</span>
+        </div>
         <div class="px-4 py-3 sm:px-6 max-h-[610px] w-full overflow-y-auto z-40">
           <div class="mb-10">
             <label class="block text-sm text-left font-medium text-gray-700 mb-2">Upload Foto</label>
@@ -188,17 +191,17 @@ export default {
       status: "",
       username: '',
       jabatanForm: "",
+      errorMessage:"",
 
       successMessage: "",
       successDescription: "",
-      showSuccessModal:false,
+      showSuccessModal: false,
 
     };
   },
   async created() {
     await this.pohon.fetchPohon()
-    console.log("CEK MOUNTED", this.pohon)
-    this.familyData = this.pohon.dataPohon.data
+    this.familyData = this.pohon.dataPohon.res.data
   },
   watch: {
     async wilayah_militer(newVal) {
@@ -209,12 +212,12 @@ export default {
   methods: {
     async satuanMiliter() {
       const { data, error } = await this.pohon.fetchDropdownSatuanMiliter()
-      return data._rawValue.data
+      return data._rawValue.res.data
     },
 
     async dropatasan() {
       const { data, error } = await this.pohon.fetchDropdownAtasan(this.wilayah_militer.kode)
-      this.dropdownAtasan = data._rawValue.data
+      this.dropdownAtasan = data._rawValue.res.data
       console.log(this.dropdownAtasan)
       console.log("cekk ", this.dropdownAtasan)
     },
@@ -223,7 +226,7 @@ export default {
       const { data, error } = await this.pohon.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
       console.log("data drop", data._rawValue)
       if (data._rawValue != null) {
-        this.dropdownWilayahMiliter = data._rawValue.wilayah_kerja;
+        this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
 
       }
     },
@@ -261,6 +264,12 @@ export default {
         setTimeout(() => {
           this.showSuccessModal = false;
         }, 2000);
+      } else {
+        const key = error._key
+        this.errorMessage = error._object[key].data.message
+        setTimeout(() => {
+          this.errorMessage = "";
+        }, 1000);
       }
     },
 
