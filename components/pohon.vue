@@ -7,7 +7,8 @@
                         <a  @click="toggleMember(member)">
                             <div class="lg:flex bg-card lg:justify-center rounded-lg border p-2 h-fit w-fit">
                                 <div class="sm:flex sm:justify-center">
-                                    <img src="/public/account.svg" alt="Member" class=" h-[40px] w-[40px]">
+                                    <img v-if="member.gambar!=''&&member.gambar!=null&&member.gambar!='-'" :src="member.gambar" alt="Member" class=" h-[40px] w-[40px] rounded-full">
+                                    <img v-else src="/public/account.svg" alt="Member" class="h-[40px] w-[40px] rounded-full">
                                 </div>
                                 <div class="flex flex-col items-start pl-2">
                                     <span class="text-[14] font-bold">{{ member.wilayah }}</span>
