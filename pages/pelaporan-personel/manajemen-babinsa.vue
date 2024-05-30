@@ -285,7 +285,7 @@
             <label for="jabatan" class=" block text-left text-[14px] pb-2 pt-4">Jabatan</label>
             <div class="relative">
               <multiselect v-model="jabatanForm" tag-placeholder="Pilih Jabatan" placeholder="Pilih Jabatan"
-                :options="dropdownJabatan" :multiple="false" :taggable="true" @tag="addTag">
+                :options="jabatan" :multiple="false" :taggable="true" @tag="addTag">
               </multiselect>
             </div>
 
@@ -445,7 +445,6 @@ export default {
       dropdownSatuanMiliter: [],
       dropdownAtasan: [],
       dropdownWilayahMiliter: [],
-      dropdownJabatan: ["Babinsa", "KSAD", "Panglima"],
       dropdownStatus: ["Aktif", "Nonaktif"],
 
       errorMessage: '',
@@ -533,15 +532,18 @@ export default {
     },
 
     async dropatasan() {
-      console.log("Ceeeeeeeeeeek", this.satuan_militer)
       const { data, error } = await this.personel.fetchDropdownAtasan(this.wilayah_militer.kode)
       this.dropdownAtasan = data._rawValue.res.data
+      console.log("Cek drop", this.dropdownAtasan)
+      this.atasan=[]
+
     },
 
     async dropwilayah() {
       const { data, error } = await this.personel.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
       if (data._rawValue != null) {
         this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
+        this.selectedWilayahMiliter=[]
       }
     },
 
@@ -811,7 +813,7 @@ export default {
         }
       } else {
         const key = error._key
-        this.errorMessage = error._object[key].res.data.message
+        this.errorMessage = error._object[key].data.message
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);
@@ -852,7 +854,7 @@ export default {
         }, 2000);
       } else {
         const key = error._key
-        this.errorMessage = error._object[key].res.data.message
+        this.errorMessage = error._object[key].data.message
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);

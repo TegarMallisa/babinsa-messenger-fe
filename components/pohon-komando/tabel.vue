@@ -374,7 +374,6 @@ export default {
         async selectedSatuanMiliter(newVal) {
             this.dropatasan()
             this.dropwilayah()
-            console.log(this.selectedSatuanMiliter)
         },
 
     },
@@ -427,7 +426,6 @@ export default {
 
         async fetchData(page) {
             const data = await this.dataPohon.fetchDataPohon(page)
-
             var dataLength = data._rawValue.res.totalData
             this.totalPages = Math.ceil(dataLength / 10)
             return this.dataPohon.dataTabelPohon.res.data
@@ -439,10 +437,10 @@ export default {
         },
 
         async dropatasan() {
-            console.log("Ceeeeeeeeeeek", this.satuan_militer)
+
             const { data, error } = await this.dataPohon.fetchDropdownAtasan(this.selectedSatuanMiliter.kode)
             this.dropdownAtasan = data._rawValue.res.data
-            console.log("cekk ", this.dropdownAtasan)
+            this.selectAtasan=[]
         },
 
         async dropwilayah() {
@@ -450,7 +448,7 @@ export default {
             console.log("data drop", data._rawValue.res)
             if (data._rawValue != null) {
                 this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
-
+                this.selectedWilayahMiliter=[]
             }
         },
 
