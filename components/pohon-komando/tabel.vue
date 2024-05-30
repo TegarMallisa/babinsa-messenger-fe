@@ -568,9 +568,12 @@ export default {
 
         async submitFormEdit() {
             var wilayahKerja = [];
-            this.selectedWilayahMiliter.forEach(item => {
-                wilayahKerja.push(item.id_wilayah_kerja);
-            });
+
+            if (this.selectedWilayahMiliter != []) {
+                this.selectedWilayahMiliter.forEach(item => {
+                    wilayahKerja.push(item.id_wilayah_kerja);
+                });
+            }
 
             console.log("wilayah kerja", this.selectedWilayahMiliter)
             console.log("wilayah atasan", this.selectAtasan.id_personil)

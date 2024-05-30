@@ -202,7 +202,7 @@ export default {
   async created() {
     await this.pohon.fetchJabatan()
     this.dropdownJabatan = this.pohon.dataJabatan.res.data
-    
+
     await this.fetchStructurePohon()
   },
   async mounted() {
@@ -244,9 +244,11 @@ export default {
 
     async submitForm() {
       var wilayahKerja = [];
-      this.selectedWilayahMiliter.forEach(item => {
-        wilayahKerja.push(item.id_wilayah_kerja);
-      });
+      if (this.selectedWilayahMiliter != []) {
+        this.selectedWilayahMiliter.forEach(item => {
+          wilayahKerja.push(item.id_wilayah_kerja);
+        });
+      }
       var reqBody = {
         noregis_personil: this.personnelId,
         nik: this.nik,
