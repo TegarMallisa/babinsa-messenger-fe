@@ -358,6 +358,7 @@ export default {
             selectAtasan: [],
             selectedWilayahMiliter: [],
             selectedSatuanMiliter: [],
+            defaultSatuanMiliter: [],
             personnelId: '',
             fullName: '',
             email: '',
@@ -409,7 +410,7 @@ export default {
                 if (data._rawValue) {
                     this.data = data.value.res.data.filter(item => { return item })
 
-                    
+
                     var dataLength = data._rawValue.res.totalData
                     this.totalPages = Math.ceil(dataLength / 10)
 
@@ -440,15 +441,26 @@ export default {
 
             const { data, error } = await this.dataPohon.fetchDropdownAtasan(this.selectedSatuanMiliter.kode)
             this.dropdownAtasan = data._rawValue.res.data
-            this.selectAtasan=[]
+            if (this.selectedSatuanMiliter != this.defaultSatuanMiliter) {
+
+
+                this.errorMessage = "Sesuaikan lagi data atasan dan wilayah militer"
+                setTimeout(() => {
+                    this.errorMessage = "";
+                }, 3000);
+
+                this.selectAtasan = []
+            }
         },
 
         async dropwilayah() {
             const { data, error } = await this.dataPohon.fetchDropdownWilayahMiliter(this.selectedSatuanMiliter.kode)
-            console.log("data drop", data._rawValue.res)
             if (data._rawValue != null) {
                 this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
-                this.selectedWilayahMiliter=[]
+                if (this.selectedSatuanMiliter != this.defaultSatuanMiliter) {
+
+                    this.selectedWilayahMiliter = []
+                }
             }
         },
 
@@ -525,8 +537,10 @@ export default {
             const data = await this.detail(id_personil)
 
             this.imagePreview = data.gambar
-            this.selectedSatuanMiliter = [data.daerah_militer]
-            this.selectAtasan = [data.atasan]
+            this.selectedSatuanMiliter = data.daerah_militer
+            this.defaultSatuanMiliter = data.daerah_militer
+
+            this.selectAtasan = data.atasan
             this.selectedWilayahMiliter = data.wilayah_kerja
 
 
@@ -558,6 +572,8 @@ export default {
                 wilayahKerja.push(item.id_wilayah_kerja);
             });
 
+            console.log("wilayah kerja", this.selectedWilayahMiliter)
+            console.log("wilayah atasan", this.selectAtasan.id_personil)
 
             var reqBody = {
                 noregis_personil: this.personnelId,

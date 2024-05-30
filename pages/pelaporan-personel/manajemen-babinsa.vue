@@ -439,6 +439,7 @@ export default {
   data() {
     return {
       wilayah_militer: [],
+      defaultWilayahMiliter: [],
       selectedWilayahMiliter: [],
       atasan: [],
 
@@ -484,6 +485,7 @@ export default {
       successMessage: "",
       successDescription: "",
 
+      formType: "",
 
       data: {},
 
@@ -534,8 +536,15 @@ export default {
     async dropatasan() {
       const { data, error } = await this.personel.fetchDropdownAtasan(this.wilayah_militer.kode)
       this.dropdownAtasan = data._rawValue.res.data
-      console.log("Cek drop", this.dropdownAtasan)
-      this.atasan=[]
+      if (this.defaultWilayahMiliter != this.wilayah_militer) {
+        this.atasan = []
+        if (this.formType == "Edit Anggota") {
+          this.errorMessage = "Sesuaikan lagi data atasan dan wilayah militer"
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 3000);
+        }
+      }
 
     },
 
@@ -543,7 +552,10 @@ export default {
       const { data, error } = await this.personel.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
       if (data._rawValue != null) {
         this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
-        this.selectedWilayahMiliter=[]
+        if (this.defaultWilayahMiliter != this.wilayah_militer) {
+
+          this.selectedWilayahMiliter = []
+        }
       }
     },
 
@@ -588,13 +600,13 @@ export default {
             index: this.currentPage
           }
           const { data, error } = await this.personel.fetchFilterPersonel(reqBody)
-          if(data._rawValue!=null){
+          if (data._rawValue != null) {
             this.data = data.value.res.data.filter(item => { return item })
             var dataLength = data._rawValue.res.datatampil
             this.totalPages = Math.ceil(dataLength / 10)
             this.buttonClearFilter = true
-          }else{
-            var dataKosong =[] 
+          } else {
+            var dataKosong = []
             this.data = dataKosong.filter(item => { return item })
             var dataLength = 0
             this.totalPages = 1
@@ -607,12 +619,12 @@ export default {
           index: this.currentPage,
         }
         const { data } = await this.personel.fetchSearchPersonel(reqBody)
-        if(data._rawValue!=null){
+        if (data._rawValue != null) {
           this.data = data._rawValue.res.data.filter(item => { return item })
           var dataLength = data._rawValue.res.datatampil
           this.totalPages = Math.ceil(dataLength / 10)
-          
-        }else{
+
+        } else {
           var dataKosong = []
           this.data = dataKosong.filter(item => { return item })
           var dataLength = 0
@@ -717,6 +729,7 @@ export default {
     },
 
     async showModalForm(id_personil, submitForm, formType) {
+      this.formType = formType
       this.dropdownSatuanMiliter = await this.satuanMiliter()
       this.submitForm = submitForm;
       this.formType = formType;
@@ -740,7 +753,7 @@ export default {
         const data = await this.detail(id_personil)
         const fetchh = data
 
-        console.log("coy", data)
+
         this.imagePreview = data.gambar
         this.selectedWilayahMiliter = data.wilayah_kerja
         this.status = data.status
@@ -755,6 +768,7 @@ export default {
 
 
         this.wilayah_militer = data.daerah_militer
+        this.defaultWilayahMiliter = data.daerah_militer
 
 
 
