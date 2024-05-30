@@ -784,10 +784,12 @@ export default {
     },
     async submitFormEdit() {
       var wilayahKerja = [];
-      this.selectedWilayahMiliter.forEach(item => {
-        console.log()
-        wilayahKerja.push(item.id_wilayah_kerja);
-      });
+      if (this.selectedWilayahMiliter!=[]) {
+        this.selectedWilayahMiliter.forEach(item => {
+          wilayahKerja.push(item.id_wilayah_kerja);
+        });
+      }
+
       var reqBody = {
         noregis_personil: this.personnelId,
         nik: this.nik,
@@ -795,9 +797,9 @@ export default {
         status: this.status,
         email: this.email,
         no_hp: this.phoneNumber,
-        id_daerah_militer: this.wilayah_militer.kode ? this.wilayah_militer.kode : null,
+        id_daerah_militer: this.wilayah_militer ? this.wilayah_militer.kode : null,
         id_wilayah_kerja: wilayahKerja,
-        id_atasan: this.atasan.id_personil ? this.atasan.id_personil : null,
+        id_atasan: this.atasan ? this.atasan.id_personil : this.atasan,
         gambar: "-",
         jabatan: this.jabatanForm
       }
@@ -835,10 +837,11 @@ export default {
     },
     async submitFormAdd() {
       var wilayahKerja = [];
-      this.selectedWilayahMiliter.forEach(item => {
-        console.log()
-        wilayahKerja.push(item.id_wilayah_kerja);
-      });
+      if (this.selectedWilayahMiliter!=[]) {
+        this.selectedWilayahMiliter.forEach(item => {
+          wilayahKerja.push(item.id_wilayah_kerja);
+        });
+      }
       var reqBody = {
         noregis_personil: this.personnelId,
         nik: this.nik,
