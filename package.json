@@ -8,7 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "start": "nodemon --watch .env --exec 'node ./.output/server/index.mjs'"
+    "start": "nodemon --watch ./.output --exec 'node ./.output/server/index.mjs'"
   },
   "dependencies": {
     "@amcharts/amcharts5": "^5.8.6",

@@ -13,6 +13,7 @@
 /store
 /utils
 /.env-sample
+/.env.example
 /.gitignore
 /.gitlab-ci-exclude
 /.gitlab-ci-include
