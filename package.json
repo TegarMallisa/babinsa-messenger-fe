@@ -1,5 +1,5 @@
 {
-  "name": "bms-baninsa-messenger-fe",
+  "name": "bms-babinsa-messenger-fe",
   "version": "0.0.5",
   "private": true,
   "scripts": {
@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "start": "nodemon --watch .env --exec 'node ./.output/server/index.mjs'"
   },
   "dependencies": {
     "@amcharts/amcharts5": "^5.8.6",

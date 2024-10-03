@@ -1,40 +1,34 @@
+variables:
+    CICD_ENV: "build-deploy" #Jika ada library baru
+    #CICD_ENV: "deploy-only"  #Jika tidak ada library baru
+
 stages:
-  - build
-  - deploy
+    - build
+    - deploy
 
-#build depedency
+
 build:
-  stage: build
-  image: totorajo/pm2:node18.18.2-ecosystem
-  before_script:
-    - npm install
-  script:
-    - npm run build
+    stage: build
+    image: totorajo/nuxt:3.12.2
+    before_script:
+        - |
+            if [[ "$CI_COMMIT_BRANCH" =~ ^staging.* ]]; then
+                echo ${ENV_BABINSA_STG} | base64 -di > .env
+            elif [[ "$CI_COMMIT_BRANCH" =~ ^production.* ]]; then
+                echo ${ENV_BABINSA_PROD} | base64 -di > .env
+            fi
+    script:
+        - npm install
+        - npm run build
+    artifacts:
+        paths:
+            - .output
+            - node_modules
+            - package-lock.json
+    rules:
+        - if: '$CICD_ENV == "build-deploy" && ($CI_COMMIT_BRANCH =~ /^staging.*/ || $CI_COMMIT_BRANCH =~ /^production.*/)'
 
-  artifacts:
-    paths:
-      - .output/
 
-  only:
-    - staging
-
-
-#deploy to server staging
-deploy-staging:
-  stage: deploy
-  image: totorajo/gitlab-ci:v1
-  before_script:
-    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y)'
-    - mkdir -p ~/.ssh
-    - eval $(ssh-agent -s)
-    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
-
-    - apt-get update
-    - apt-get install sudo
-    - which rsync || ( apt-get update -y && apt-get install rsync -y )
-  script:
-    - ssh-add <(echo "$vm_staging_babinsa")
-    - rsync -rvzD -e "ssh -o StrictHostKeyChecking=no" --exclude={.git,README.md,CHANGELOG,.idea,.gitlab-ci.yml,.gitignore,vendor,dev-note,cicd} ./ gamain@103.49.238.26:/home/gamain/container/staging/web/bms-babinsa-messenger-fe
-  only:
-    - staging
-
+include:
+    - local: '/cicd/babinsa/.gitlab-ci.yml'
+    
