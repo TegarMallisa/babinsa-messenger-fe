@@ -6,6 +6,8 @@ export function useApiFetch<T>(path: string, options: UseFetchOptions<T> = {}) {
   const config = useRuntimeConfig();
   const API_GATEWAY = config.public.API_GATEWAY as string;
 
+  console.log("API_GATEWAY", API_GATEWAY);
+  
   let headers: any = {
     accept: "application/json",
     referer: API_GATEWAY
@@ -22,7 +24,6 @@ export function useApiFetch<T>(path: string, options: UseFetchOptions<T> = {}) {
       ...headers,
       ...useRequestHeaders(["referer", "cookie"]),
     }
-
   }
 
 
