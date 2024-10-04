@@ -1,10 +1,14 @@
-import type {UseFetchOptions} from 'nuxt/app'
-import {useRequestHeaders} from "nuxt/app";
+import type { UseFetchOptions } from 'nuxt/app'
+import { useRequestHeaders } from "nuxt/app";
+import { useRuntimeConfig } from '#imports';
 
 export function useApiFetch<T>(path: string, options: UseFetchOptions<T> = {}) {
+  const config = useRuntimeConfig();
+  const API_GATEWAY = config.public.API_GATEWAY as string;
+
   let headers: any = {
     accept: "application/json",
-    referer: "http://103.49.238.26:1902"
+    referer: API_GATEWAY
   }
 
   const token = useCookie('jwtToken');
@@ -16,13 +20,13 @@ export function useApiFetch<T>(path: string, options: UseFetchOptions<T> = {}) {
   if (process.server) {
     headers = {
       ...headers,
-      ...useRequestHeaders(["referer","cookie"]),
+      ...useRequestHeaders(["referer", "cookie"]),
     }
-    
+
   }
 
 
-  return useFetch("http://103.49.238.26:1902" + path, {
+  return useFetch(API_GATEWAY + path, {
     credentials: "include",
     watch: false,
     ...options,

@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   ],
   tailwindcss: { exposeConfig: true },
   headlessui: { prefix: "H" },
-  
+
   app: {
     head: {
       title: "Big Military System",
@@ -24,6 +24,13 @@ export default defineNuxtConfig({
       ],
     },
   },
-  
+
+  runtimeConfig: {
+    public: {
+      API_GATEWAY: process.env.API_GATEWAY,
+    },
+  },
+
+
 
 });
