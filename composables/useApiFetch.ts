@@ -17,28 +17,51 @@ export async function useApiFetch<T>(path: string, options: AxiosRequestConfig =
   const userId = authStore.userIdData;
 
   // // Add Cookie to headers if available
-  instance.defaults.headers.common['Cookie'] = `adminId=${userId}; jwtToken=${token}`;
-  instance.defaults.headers.common['Token'] = token;
+  if (!login) {
+
+    instance.defaults.headers.common['Cookie'] = `adminId=${userId}; jwtToken=${token}`;
+    instance.defaults.headers.common['Token'] = token;
+  }
 
   try {
     const response = await instance.request<T>({ url: path, ...options });
     return response;
   } catch (error) {
+
     if (axios.isAxiosError(error)) {
       const axiosError = error as AxiosError<any>;
       if (axiosError.response) {
-        if (axiosError.response.data.metaData.code === 401) {
+        if (axiosError.response.data.kode === 401) {
           navigateTo('/login');
-        } else if (axiosError.response.data.metaData.code === 500) {
-          throw new Error('service is not available');
+        } else if (axiosError.response.data.kode === 500) {
+          return {
+            data: {
+              message: "Service is not available",
+              kode: "500",
+              res: {} as any
+            }
+          }
         }
-        throw axiosError.response.data;
+
+        return axiosError.response.data;
       } else {
 
-        throw new Error('service is not available');
+        return {
+          data: {
+            message: "Service is not available",
+            kode: "500",
+            res: {} as any
+          }
+        }
       }
     } else {
-      throw new Error('service is not available');
+      return {
+        data: {
+          message: "Service is not available",
+          kode: "500",
+          res: {} as any
+        }
+      }
     }
   }
 }

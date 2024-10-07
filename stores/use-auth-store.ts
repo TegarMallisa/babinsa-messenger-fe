@@ -1,3 +1,4 @@
+import axios from "axios";
 import { defineStore } from "pinia";
 import { useApiFetch } from "~/composables/useApiFetch";
 
@@ -49,9 +50,11 @@ export const useAuthStore = defineStore('auth', () => {
 
   // Login function
   async function login(credentials: Credentials) {
-    const loginResponse = await useApiFetch<{ res: { token: string; adminId: string } }>("/auth/v1/login", {
-      method: "POST",
-      data: credentials, // Use `data` for Axios
+
+    const loginResponse = await axios.post(`${API_GATEWAY}/auth/v1/login`, credentials, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
     });
 
     if (loginResponse.data.res.token && loginResponse.data.res.adminId) {
@@ -62,8 +65,10 @@ export const useAuthStore = defineStore('auth', () => {
       userIdCookie.value = adminId;
       userIdData.value = adminId;
 
+      // Fetch user details after successful login
       await fetchUser(adminId);
     }
+
 
     return loginResponse;
   }

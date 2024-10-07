@@ -129,18 +129,15 @@ export default {
     },
 
     async handleLogin() {
-      
       if (this.auth.isLoggedIn) {
         await navigateTo("/");
       }
-      const { error, data } = await this.auth.login(this.form);
-      console.log(data);
+      const data = await this.auth.login(this.form);
 
-      if (!error.value) {
+      if (data.data.kode == "200") {
         await navigateTo("/");
       } else {
-        const key = error._key;
-        this.errorMessage = error._object[key].data.message;
+        this.errorMessage = edata.data.message|| "Layanan tidak tersedia";
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);
