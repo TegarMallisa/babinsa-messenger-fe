@@ -1,8 +1,10 @@
 <template>
   <div class="w-full">
-    <div class="rounded-lg border h-[850px] bg-card p-20 flex flex-col items-center justify-center">
+    <div
+      class="rounded-lg border h-[850px] bg-card p-20 flex flex-col items-center justify-center"
+    >
       <div class="">
-        <img src="/public/welcome.svg" alt="">
+        <img src="/public/welcome.svg" alt="" />
       </div>
       <div class="mt-8">
         <p class="lg:text-[36px] font-semibold">
@@ -10,22 +12,14 @@
         </p>
       </div>
       <div class="">
-        <p class="lg:text-[20px]">
-          System super app big military system 2024
-        </p>
-        
+        <p class="lg:text-[20px]">System super app big military system 2024</p>
       </div>
     </div>
   </div>
-
-
-
 </template>
-
 
 <script lang="ts" setup>
 definePageMeta({
-  middleware: ['auth']
+  middleware: ["auth"],
 });
- 
 </script>

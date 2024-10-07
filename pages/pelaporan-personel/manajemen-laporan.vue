@@ -330,248 +330,190 @@ export default {
       detailData: [],
       typeData: "all",
 
-
       totalPages: 0,
       totalData: '',
       paginatedDataLoaded: false,
-
-
     }
   },
   // Memanggil API diawal
   async created() {
+    // Fetch all dropdown data concurrently
+    await Promise.all([
+      this.fetchJenisLaporan(),
+      this.fetchJabatan(),
+      this.fetchDaerahMiliter()
+    ]);
 
-    await this.laporan.fetchJenisLaporan()
-    this.jenisLaporan = this.laporan.dataJenisLaporan.res.data
-
-    await this.laporan.fetchJabatan()
-    this.jabatan = this.laporan.dataJabatan.res.data
-
-    await this.laporan.fetchDaerahMiliter()
-    this.daerahMiliter = this.laporan.dataDaerahMiliter.res.data
-
-    await this.paginatedData()
+    // Fetch the paginated data
+    await this.paginatedData();
   },
 
   watch: {
     async searchTerm(newVal) {
-      this.searchFunction()
+      this.searchFunction();
     },
   },
 
   methods: {
+    async fetchJenisLaporan() {
+      await this.laporan.fetchJenisLaporan();
+      this.jenisLaporan = this.laporan.dataJenisLaporan.res.data;
+    },
+    async fetchJabatan() {
+      await this.laporan.fetchJabatan();
+      this.jabatan = this.laporan.dataJabatan.res.data;
+    },
+    async fetchDaerahMiliter() {
+      await this.laporan.fetchDaerahMiliter();
+      this.daerahMiliter = this.laporan.dataDaerahMiliter.res.data;
+    },
+
     async searchFunction() {
-      if (this.searchTerm.trim() !== '') {
-        this.typeData = 'search'
-        this.currentPage = 1
-        await this.paginatedData()
-        setTimeout(() => {
-          this.paginatedData()
-        }, 50);
-      } else {
-        this.typeData = 'all'
-        await this.paginatedData()
-      }
+      this.typeData = this.searchTerm.trim() !== '' ? 'search' : 'all';
+      this.currentPage = 1;
+      await this.paginatedData();
     },
+
     async paginatedData() {
-      if (this.typeData == 'all') {
-        var data = await this.fetchDataLaporan(this.currentPage.toString())
-        this.data = data.filter(item => { return item })
-      } else if (this.typeData == 'filter') {
-        // this.currentPage = 1
-        if (this.filterJenisLaporan == "Pilih Jenis Laporan" && this.filterJabatan == "Pilih Jabatan" && this.filterDaerahMiliter == "Pilih Daerah Militer" && this.date.length == 0) {
-          this.msgFilter = "pilih salah satu filter";
-          setTimeout(() => {
-            this.msgFilter = "";
-          }, 1000);
-        } else {
-          var jabatan = ""
-          var daerahMiliter = ""
-          var jenis = ""
-
-          var startDate = formattedDate(this.date)[0]
-          var endDate = formattedDate(this.date)[1]
-          if (this.filterDaerahMiliter != "Pilih Daerah Militer") {
-            daerahMiliter = this.cariLevel(this.filterDaerahMiliter)
-          }
-          if (this.filterJabatan != "Pilih Jabatan") {
-            jabatan = this.filterJabatan
-          }
-          if (this.filterJenisLaporan != "Pilih Jenis Laporan") {
-            jenis = this.filterJenisLaporan
-          }
-          var reqBody = {
-            startDate: startDate,
-            endDate: endDate,
-            daerah_militer: daerahMiliter,
-            jabatan: jabatan,
-            jenis: jenis,
-            index: this.currentPage
-          }
-          console.log("cekkkkkkkkk body", reqBody)
-          const { data } = await this.laporan.fetchFilterLaporan(reqBody)
-
-          this.data = data.value.res.data.filter(item => { return item })
-          var dataLength = data._rawValue.res.datatampil
-
-          this.totalPages = Math.ceil(dataLength / 10)
-          this.buttonClearFilter = true
-        }
-      } else if (this.typeData == 'search') {
-        var reqBody = {
-          search: this.searchTerm,
-          index: this.currentPage,
-        }
-        const { data } = await this.laporan.fetchSearchLaporan(reqBody)
-        if (data._rawValue != null) {
-
-          this.data = data._rawValue.res.data.filter(item => { return item })
-          console.log("cekkkk", this.data)
-          var dataLength = data._rawValue.res.datatampil
-          this.totalPages = Math.ceil(dataLength / 10)
-        }else{
-          var dataKosong=[]
-          this.data = dataKosong.filter(item => { return item })
-          
-          var dataLength = 0
-          this.totalPages = 1
-
-        }
+      if (this.typeData === 'all') {
+        const data = await this.fetchDataLaporan(this.currentPage.toString());
+        this.data = data.filter(item => item);
+      } else if (this.typeData === 'filter') {
+        await this.handleFilterData();
+      } else if (this.typeData === 'search') {
+        await this.handleSearchData();
       }
     },
-    async fetchDataLaporan(page) {
-      const data = await this.laporan.fetchLaporan(page)
-      var dataLength = data._rawValue.res.datatampil
-      this.totalData = data._rawValue.res.totalData
-      this.totalPages = Math.ceil(dataLength / 10)
-      return this.laporan.dataLaporan.res.data
-    },
 
+    async handleFilterData() {
+      if (this.filterJenisLaporan === "Pilih Jenis Laporan" &&
+        this.filterJabatan === "Pilih Jabatan" &&
+        this.filterDaerahMiliter === "Pilih Daerah Militer" &&
+        this.date.length === 0) {
 
-    cariLevel(daerahMiliter) {
-      // Cari level berdasarkan daerah militer yang diinputkan
-      const inputDaerahMiliter = daerahMiliter.toUpperCase();
-      const data = this.daerahMiliter.find(item => item.daerah_militer.toUpperCase() === inputDaerahMiliter);
-      if (data) {
-        return data.level;
+        this.msgFilter = "pilih salah satu filter";
+        setTimeout(() => { this.msgFilter = ""; }, 1000);
       } else {
-        return '';
+        const [startDate, endDate] = formattedDate(this.date);
+        const daerahMiliter = this.filterDaerahMiliter !== "Pilih Daerah Militer" ? this.cariLevel(this.filterDaerahMiliter) : "";
+        const jabatan = this.filterJabatan !== "Pilih Jabatan" ? this.filterJabatan : "";
+        const jenis = this.filterJenisLaporan !== "Pilih Jenis Laporan" ? this.filterJenisLaporan : "";
+
+        const reqBody = { startDate, endDate, daerah_militer: daerahMiliter, jabatan, jenis, index: this.currentPage };
+        const { data } = await this.laporan.fetchFilterLaporan(reqBody);
+
+        this.data = data.value.res.data.filter(item => item);
+        const dataLength = data.data.res.datatampil;
+        this.totalPages = Math.ceil(dataLength / 10);
+        this.buttonClearFilter = true;
       }
+    },
+
+    async handleSearchData() {
+      const reqBody = { search: this.searchTerm, index: this.currentPage };
+      const { data } = await this.laporan.fetchSearchLaporan(reqBody);
+      if (data._rawValue !== null) {
+        this.data = data.data.res.data.filter(item => item);
+        const dataLength = data.data.res.datatampil;
+        this.totalPages = Math.ceil(dataLength / 10);
+      } else {
+        this.data = [];
+        this.totalPages = 1;
+      }
+    },
+
+    async fetchDataLaporan(page) {
+      const { data } = await this.laporan.fetchLaporan(page);
+      const dataLength = data.res.datatampil;
+      this.totalData = data.res.totalData;
+      this.totalPages = Math.ceil(dataLength / 10);
+      return data.res.data;
     },
 
     async clearFilter() {
-      this.filterDaerahMiliter = "Pilih Daerah Militer"
-      this.filterJenisLaporan = "Pilih Jenis Laporan"
-      this.filterJabatan = "Pilih Jabatan"
-      this.date = []
-      this.currentPage = 1
-      this.typeData = "all"
-      await this.paginatedData()
-      this.buttonClearFilter = false
-    },
-
-    async filteredData() {
-      this.typeData = "filter"
-      await this.paginatedData()
-
-    },
-
-
-    resetPage() {
+      this.filterDaerahMiliter = "Pilih Daerah Militer";
+      this.filterJenisLaporan = "Pilih Jenis Laporan";
+      this.filterJabatan = "Pilih Jabatan";
+      this.date = [];
       this.currentPage = 1;
+      this.typeData = "all";
+      await this.paginatedData();
+      this.buttonClearFilter = false;
     },
+
+    cariLevel(daerahMiliter) {
+      const inputDaerahMiliter = daerahMiliter.toUpperCase();
+      const data = this.daerahMiliter.find(item => item.daerah_militer.toUpperCase() === inputDaerahMiliter);
+      return data ? data.level : '';
+    },
+
     async nextPage() {
       this.currentPage++;
-      await this.paginatedData()
-      setTimeout(() => {
-        this.paginatedData()
-      }, 50);
+      await this.paginatedData();
     },
     async prevPage() {
       this.currentPage--;
-      await this.paginatedData()
-      setTimeout(() => {
-        this.paginatedData()
-      }, 50);
+      await this.paginatedData();
     },
 
     async deleteItem() {
-      var item = this.selectedItem
-      console.log(item)
-      const { data, error } = await this.laporan.deleteLaporan(item)
+      const { data } = await this.laporan.deleteLaporan(this.selectedItem);
       if (data._rawValue) {
-        await this.paginatedData()
+        await this.paginatedData();
         this.selectedItem = null;
         this.showDeleteModal = false;
         this.successMessage = "Berhasil Dihapus";
         this.successDescription = "Anda berhasil menghapus laporan";
         this.showSuccessModal = true;
-        setTimeout(() => {
-          this.showSuccessModal = false;
-        }, 2000);
+        setTimeout(() => { this.showSuccessModal = false; }, 2000);
       }
     },
-    openDeleteModal(item) {
-      this.showDeleteModal = true;
-      this.selectedItem = item;
-    },
-    // Metode untuk menutup modal
-    closeModal() {
-      this.showDeleteModal = false; // Sembunyikan modal
-      this.itemToDelete = null; // Reset item yang akan dihapus
-    },
-
     closeModalDetail() {
       this.showDetail = false; // Sembunyikan modal
       this.itemToShow = null; // Reset item yang akan ditampilkan
     },
-    async detail(id_laporan) {
-      const data = await this.laporan.fetchDetailLaporan(id_laporan)
-      return data._rawValue.res.data
-    },
-
-    async showModalDetail(id_laporan) {
-      const data = await this.detail(id_laporan)
-      this.detailData = data
-      this.imagePreview = data.gambar
-      this.itemToShow = id_laporan; 
-      this.showDetail = true; 
-    },
-    async changePage(page) {
-      this.currentPage = page;
-      await this.paginatedData()
-      setTimeout(() => {
-        this.paginatedData()
-      }, 50);
-
-    },
-
     async downloadLaporan() {
       try {
-        const { data, error } = await this.laporan.downloadLaporan();
+        const { data } = await this.laporan.downloadLaporan();
         const blob = await data._rawValue;
         const url = window.URL.createObjectURL(blob);
-
-        // Membuat elemen <a> untuk memicu unduhan
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'personil_data'; // Nama file yang diunduh, Anda bisa mengubah sesuai kebutuhan
+        a.download = 'personil_data';
         document.body.appendChild(a);
         a.click();
-
-        // Menghapus elemen <a> setelah unduhan selesai
         setTimeout(() => {
           document.body.removeChild(a);
           window.URL.revokeObjectURL(url);
         }, 0);
-
       } catch (error) {
         console.error('Error during file download:', error);
       }
-    }
+    },
 
-
-
+    openDeleteModal(item) {
+      this.showDeleteModal = true;
+      this.selectedItem = item;
+    },
+    closeModal() {
+      this.showDeleteModal = false;
+      this.selectedItem = null;
+    },
+    async showModalDetail(id_laporan) {
+      const data = await this.detail(id_laporan);
+      this.detailData = data;
+      this.imagePreview = data.gambar;
+      this.itemToShow = id_laporan;
+      this.showDetail = true;
+    },
+    async detail(id_laporan) {
+      const { data } = await this.laporan.fetchDetailLaporan(id_laporan);
+      return data.res.data;
+    },
+    async changePage(page) {
+      this.currentPage = page;
+      await this.paginatedData();
+    },
   }
 }
 </script>

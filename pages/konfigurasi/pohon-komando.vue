@@ -219,7 +219,7 @@ export default {
     async satuanMiliter() {
       const { data, error } = await this.pohon.fetchDropdownSatuanMiliter()
 
-      return data._rawValue.res.data
+      return data.data.res.data
     },
 
     async fetchStructurePohon() {
@@ -229,7 +229,7 @@ export default {
 
     async dropatasan() {
       const { data, error } = await this.pohon.fetchDropdownAtasan(this.wilayah_militer.kode)
-      this.dropdownAtasan = data._rawValue.res.data
+      this.dropdownAtasan = data.data.res.data
       this.atasan = []
     },
 
@@ -237,7 +237,7 @@ export default {
       const { data, error } = await this.pohon.fetchDropdownWilayahMiliter(this.wilayah_militer.kode)
       console.log("data drop", data._rawValue)
       if (data._rawValue != null) {
-        this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
+        this.dropdownWilayahMiliter = data.data.res.wilayah_kerja;
         this.selectedWilayahMiliter = []
       }
     },

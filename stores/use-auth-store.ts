@@ -12,7 +12,6 @@ type Credentials = {
   password: string;
 }
 
-
 type OTPPayload = {
   email: string;
   otp: string;
@@ -21,72 +20,101 @@ type OTPPayload = {
 type ResetPasswordPayload = {
   email: string;
   newPassword: string;
-  confirmPassword: string
+  confirmPassword: string;
 }
 
-
 export const useAuthStore = defineStore('auth', () => {
-  const user = ref<User | null>(null)
-  const isLoggedIn = computed(() => !!user.value)
+  const config = useRuntimeConfig();
+  const API_GATEWAY = config.public.API_GATEWAY as string;
 
+  const user = ref<User | null>(null);
+  const isLoggedIn = computed(() => !!user.value);
+
+  let userCookie = useCookie<string | null>('user');
+  let userData = ref<string | null>(userCookie.value);
+  let userIdCookie = useCookie<string | null>('userId');
+  let userIdData = ref<string | null>(userIdCookie.value);
+
+  // Fetch user data after login
+  async function fetchUser(id: string) {
+    const { data } = await useApiFetch(`/auth/v1/detail/${id}`, {
+      method: "GET",
+      headers: {
+        'Content-Type': 'application/json',
+        'Cookie': `adminId=${id}; jwtToken=${userCookie.value}`,
+      },
+    }) as any;
+    user.value = data;
+  }
+
+  // Login function
+  async function login(credentials: Credentials) {
+    const loginResponse = await useApiFetch<{ res: { token: string; adminId: string } }>("/auth/v1/login", {
+      method: "POST",
+      data: credentials, // Use `data` for Axios
+    });
+
+    if (loginResponse.data.res.token && loginResponse.data.res.adminId) {
+      const { token, adminId } = loginResponse.data.res;
+      userCookie.value = token;
+      userData.value = token;
+
+      userIdCookie.value = adminId;
+      userIdData.value = adminId;
+
+      await fetchUser(adminId);
+    }
+
+    return loginResponse;
+  }
+
+  // Logout function
   async function logout() {
     await useApiFetch("/auth/v1/logout", { method: "POST" });
     user.value = null;
     navigateTo("/login");
   }
 
-  async function fetchUser() {
-    const { data } = await useApiFetch("/auth/v1/detail/(id)");
-    user.value = data.value as User;
-  }
-
-  async function login(credentials: Credentials) {
-
-    const login = await useApiFetch("/auth/v1/login", {
-      method: "POST",
-      body: credentials,
-    });
-    await fetchUser();
-
-    return login;
-  }
-
+  // Send OTP
   async function sendOTP(email: string) {
-    const sendOTP = await useApiFetch("/auth/v1/send-otp", {
+    const response = await useApiFetch("/auth/v1/send-otp", {
       method: "POST",
-      body: { email },
+      data: { email }, // Use `data` for Axios
     });
 
-    return sendOTP
+    return response;
   }
 
+  // Verify OTP
   async function verifyOTP(payload: OTPPayload) {
-    const verifyOTP = await useApiFetch("/auth/v1/input-otp", {
+    const response = await useApiFetch("/auth/v1/input-otp", {
       method: "POST",
-      body: payload,
+      data: payload, // Use `data` for Axios
     });
-    console.log(verifyOTP)
-    return verifyOTP;
+
+    return response;
   }
 
+  // Reset password
   async function resetPassword(payload: ResetPasswordPayload) {
-    const resetPassword = await useApiFetch("/auth/v1/new-password", {
+    const response = await useApiFetch("/auth/v1/new-password", {
       method: "PATCH",
-      body: payload,
+      data: payload, // Use `data` for Axios
     });
-    console.log(resetPassword)
-    return resetPassword;
-  }
 
+    return response;
+  }
 
   return {
+    userData,
+    userIdData,
     user,
-    login,
     isLoggedIn,
+    login,
     fetchUser,
     logout,
     sendOTP,
     verifyOTP,
-    resetPassword
+    resetPassword,
   };
-})
+});

@@ -407,11 +407,11 @@ export default {
                     index: this.currentPage,
                 }
                 const { data } = await this.dataPohon.fetchSearchPohon(reqBody)
-                if (data._rawValue) {
+                if (data.data) {
                     this.data = data.value.res.data.filter(item => { return item })
 
 
-                    var dataLength = data._rawValue.res.totalData
+                    var dataLength = data.data.res.totalData
                     this.totalPages = Math.ceil(dataLength / 10)
 
                 } else {
@@ -427,20 +427,20 @@ export default {
 
         async fetchData(page) {
             const data = await this.dataPohon.fetchDataPohon(page)
-            var dataLength = data._rawValue.res.totalData
+            var dataLength = data.data.res.totalData
             this.totalPages = Math.ceil(dataLength / 10)
             return this.dataPohon.dataTabelPohon.res.data
         },
 
         async satuanMiliter() {
             const { data, error } = await this.dataPohon.fetchDropdownSatuanMiliter()
-            return data._rawValue.res.data
+            return data.res.data
         },
 
         async dropatasan() {
 
             const { data, error } = await this.dataPohon.fetchDropdownAtasan(this.selectedSatuanMiliter.kode)
-            this.dropdownAtasan = data._rawValue.res.data
+            this.dropdownAtasan = data.data.res.data
             if (this.selectedSatuanMiliter != this.defaultSatuanMiliter) {
 
 
@@ -455,8 +455,8 @@ export default {
 
         async dropwilayah() {
             const { data, error } = await this.dataPohon.fetchDropdownWilayahMiliter(this.selectedSatuanMiliter.kode)
-            if (data._rawValue != null) {
-                this.dropdownWilayahMiliter = data._rawValue.res.wilayah_kerja;
+            if (data.data != null) {
+                this.dropdownWilayahMiliter = data.data.res.wilayah_kerja;
                 if (this.selectedSatuanMiliter != this.defaultSatuanMiliter) {
 
                     this.selectedWilayahMiliter = []
@@ -513,7 +513,7 @@ export default {
                 const { data, error } = await this.dataPohon.deletePersonel(this.itemToDelete.id_personil)
                 console.log(data)
                 console.log(error)
-                if (data._rawValue) {
+                if (data.data) {
                     await this.paginatedData()
                     this.selectedItem = null;
                     this.showDeleteModal = false;
@@ -557,7 +557,7 @@ export default {
 
         async detail(uid) {
             const data = await this.dataPohon.fetchDetailTabelPohon(uid)
-            return data._rawValue.res.data
+            return data.data.res.data
         },
         closeModalForm() {
             this.showFormModal = false;
@@ -591,7 +591,7 @@ export default {
             console.log("cek data req body", reqBody)
 
             const { data, error } = await this.dataPohon.editDataPohon(this.itemToShow, reqBody)
-            if (data._rawValue) {
+            if (data.data) {
 
                 this.closeModalForm()
                 await this.paginatedData()

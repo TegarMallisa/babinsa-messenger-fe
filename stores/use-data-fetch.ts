@@ -1,9 +1,5 @@
-import type { List } from "@amcharts/amcharts5/.internal/core/util/List";
-import { defineStore } from "pinia";
-import { useApiFetch } from "~/composables/useApiFetch";
-
-
-// Data Personel
+import { ref } from 'vue';
+import { useApiFetch } from '~/composables/useApiFetch';
 type DataPersonel = {
   id_personil: string;
   noregis_personil: string;
@@ -125,176 +121,179 @@ type editPersonil = {
   jabatan: String,
   status: String
 }
+export function useDataFetch() {
+  // State
+  const dataPersonel = ref<DataPersonel | null>(null);
+  const dataLaporan = ref<DataLaporan | null>(null);
+  const dataPohon = ref<DataPohon | null>(null);
+  const dataTabelPohon = ref<DataTabelPohon | null>(null);
+  const dataJenisLaporan = ref<DataJenisLaporan | null>(null);
+  const dataJabatan = ref<DataJabatan | null>(null);
+  const dataDaerahMiliter = ref<DaerahMiliter | null>(null);
 
-
-export const useDataFetch = defineStore('data', () => {
-  // Manajemen Babinsa
-  const dataPersonel = ref<DataPersonel | null>(null)
-
-
-
-  const dataLaporan = ref<DataLaporan | null>(null)
-  const dataPohon = ref<DataPohon | null>(null)
-  const dataTabelPohon = ref<DataTabelPohon | null>(null)
-  const dataJenisLaporan = ref<DataJenisLaporan | null>(null)
-  const dataJabatan = ref<DataJabatan | null>(null)
-  const dataDaerahMiliter = ref<DaerahMiliter | null>(null)
-
-  // Manajemen Babinsa
+  // Manajemen Personel
   async function fetchPersonel(page: string) {
-    const { data, error } = await useApiFetch("/members/v1/list/" + page);
-    console.log(data)
-    dataPersonel.value = data.value as DataPersonel;
-    return data
+    const response = await useApiFetch<DataPersonel>("/members/v1/list/" + page);
+    dataPersonel.value = response.data;
+    return response;
   }
+
   async function fetchDetailPersonel(uid: string) {
-    const { data, error } = await useApiFetch("/members/v1/detail/" + uid);
-    dataPersonel.value = data.value as DataPersonel;
-    return data
+    const response = await useApiFetch<DataPersonel>("/members/v1/detail/" + uid);
+    dataPersonel.value = response.data;
+    return response;
   }
+
   async function fetchFilterPersonel(filterPersonel: filterPersonel) {
-    const filterLaporam = await useApiFetch("/members/v1/filter", { method: "POST", body: filterPersonel });
-    return filterLaporam
+    const response = await useApiFetch<DataPersonel>("/members/v1/filter", { method: "POST", data: filterPersonel });
+    return response;
   }
+
   async function deletePersonel(uid: string) {
-    const deletePersonel = await useApiFetch("/members/v1/delete/" + uid, { method: "DELETE" });
-    return deletePersonel
+    const response = await useApiFetch("/members/v1/delete/" + uid, { method: "DELETE" });
+    return response;
   }
+
   async function registerPersonel(reqBody: register) {
-    console.log(reqBody)
-    const registerPersonel = await useApiFetch("/members/v1/register", { method: "POST", body: reqBody });
-    return registerPersonel
+    const response = await useApiFetch("/members/v1/register", { method: "POST", data: reqBody });
+    return response;
   }
-  async function editPersonel(id_personil: String, reqBody: editPersonil) {
-    console.log(reqBody)
-    const registerPersonel = await useApiFetch("/members/v1/update/" + id_personil, { method: "PUT", body: reqBody });
-    return registerPersonel
+
+  async function editPersonel(id_personil: string, reqBody: editPersonil) {
+    const response = await useApiFetch("/members/v1/update/" + id_personil, { method: "PUT", data: reqBody });
+    return response;
   }
 
   async function fetchSearchPersonel(search: searchPersonel) {
-    const searchPersonel = await useApiFetch("/members/v1/search/" + search.search + '/' + search.index);
-    return searchPersonel
+    const response = await useApiFetch("/members/v1/search/" + search.search + '/' + search.index);
+    return response;
   }
+
   async function downloadPersonil() {
-    const downloadPersonil = await useApiFetch("/members/v1/download-data");
-    return downloadPersonil
+    const response = await useApiFetch("/members/v1/download-data");
+    return response;
   }
 
   // Manajemen Laporan
   async function fetchLaporan(page: string) {
-    const { data, error } = await useApiFetch("/report/v1/list/" + page);
-    console.log('ceklap', error)
-    dataLaporan.value = data.value as DataLaporan;
-    return data
+    const response = await useApiFetch<DataLaporan>("/report/v1/list/" + page);
+    dataLaporan.value = response.data;
+    return response;
   }
+
   async function fetchDetailLaporan(id_laporan: string) {
-    const { data, error } = await useApiFetch("/report/v1/detail/" + id_laporan);
-    console.log("cekkkkk error", error)
-    dataPersonel.value = data.value as DataPersonel;
-    return data
+    const response = await useApiFetch<DataPersonel>("/report/v1/detail/" + id_laporan);
+    dataPersonel.value = response.data;
+    return response;
   }
+
   async function fetchFilterLaporan(filterLaporan: filterLaporan) {
-    const filteredPersonel = await useApiFetch("/report/v1/filter", { method: "POST", body: filterLaporan });
-    return filteredPersonel
+    const response = await useApiFetch("/report/v1/filter", { method: "POST", data: filterLaporan });
+    return response;
   }
+
   async function fetchSearchLaporan(search: searchPersonel) {
-    const searchPersonel = await useApiFetch("/report/v1/search/" + search.search + '/' + search.index);
-    return searchPersonel
+    const response = await useApiFetch("/report/v1/search/" + search.search + '/' + search.index);
+    return response;
   }
+
   async function downloadLaporan() {
-    const downloadLaporan = await useApiFetch("/report/v1/download-data");
-    return downloadLaporan
+    const response = await useApiFetch("/report/v1/download-data");
+    return response;
   }
-  async function deleteLaporan(id_laporan: String) {
-    const deleteLaporan = await useApiFetch("/report/v1/delete/"+id_laporan, { method: "DELETE" });
-    return deleteLaporan
+
+  async function deleteLaporan(id_laporan: string) {
+    const response = await useApiFetch("/report/v1/delete/" + id_laporan, { method: "DELETE" });
+    return response;
   }
 
   // Pohon Komando
   async function fetchDataPohon(page: string) {
-    const { data, error } = await useApiFetch("/members/v1/structure-table/" + page);
-    dataTabelPohon.value = data.value as DataTabelPohon;
-    return data
+    const response = await useApiFetch<DataTabelPohon>("/members/v1/structure-table/" + page);
+    dataTabelPohon.value = response.data;
+    return response;
   }
 
   async function fetchDetailTabelPohon(uid: string) {
-    const { data, error } = await useApiFetch("/members/v1/detail-structure/" + uid);
-    dataPersonel.value = data.value as DataPersonel;
-    return data
+    const response = await useApiFetch<DataPersonel>("/members/v1/detail-structure/" + uid);
+    dataPersonel.value = response.data;
+    return response;
   }
 
   async function fetchSearchPohon(search: searchPohon) {
-    const searchPersonel = await useApiFetch("/members/v1/structure-table-search/" + search.search + '/' + search.index);
-    return searchPersonel
+    const response = await useApiFetch("/members/v1/structure-table-search/" + search.search + '/' + search.index);
+    return response;
   }
 
   async function fetchPohon() {
-    const { data, error } = await useApiFetch("/members/v1/structure");
-    console.log(error)
-    dataPohon.value = data.value as DataPohon;
-  }
-  async function editDataPohon(uid: string, reqBody: updatePohon) {
-    const edit = await useApiFetch("/members/v1/update-structure/" + uid, {
-      method: "PUT",
-      body: reqBody,
-    });
-    return edit
-  }
-  async function downloadDataPohon() {
-    const downloadDataPohon = await useApiFetch("/members/v1/download-structure-data");
-    return downloadDataPohon
+    const response = await useApiFetch<DataPohon>("/members/v1/structure");
+    dataPohon.value = response.data;
+    console.log(dataPohon.value);
+    
+    return response;
   }
 
-  // Filltering
+  async function editDataPohon(uid: string, reqBody: updatePohon) {
+    const response = await useApiFetch("/members/v1/update-structure/" + uid, { method: "PUT", data: reqBody });
+    return response;
+  }
+
+  async function downloadDataPohon() {
+    const response = await useApiFetch("/members/v1/download-structure-data");
+    return response;
+  }
+
+  // Filtering
   async function fetchJenisLaporan() {
-    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jenis");
-    dataJenisLaporan.value = data.value as DataJenisLaporan;
+    const response = await useApiFetch<DataJenisLaporan>("/military-units/v1/dropdown-jenis");
+    dataJenisLaporan.value = response.data;
+    return response;
   }
 
   async function fetchJabatan() {
-    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jabatan");
-    dataJabatan.value = data.value as DataJabatan;
+    const response = await useApiFetch<DataJabatan>("/military-units/v1/dropdown-jabatan");
+    dataJabatan.value = response.data;
+    return response;
   }
 
   async function fetchDaerahMiliter() {
-    const { data, error } = await useApiFetch("/military-units/v1/dropdown-jenis-militer");
-    dataDaerahMiliter.value = data.value as DaerahMiliter;
+    const response = await useApiFetch<DaerahMiliter>("/military-units/v1/dropdown-jenis-militer");
+    dataDaerahMiliter.value = response.data;
+    return response;
   }
-
 
   async function fetchDropdownSatuanMiliter() {
-    const satuanMiliter = await useApiFetch("/military-units/v1/dropdown-militer");
-    return satuanMiliter
+    const response = await useApiFetch("/military-units/v1/dropdown-militer");
+    return response;
   }
+
   async function fetchDropdownAtasan(code: string) {
-    const atasan = await useApiFetch("/military-units/v1/dropdown-atasan/" + code);
-    return atasan
+    const response = await useApiFetch("/military-units/v1/dropdown-atasan/" + code);
+    return response;
   }
+
   async function fetchDropdownWilayahMiliter(code: string) {
-    const wilayahMiliter = await useApiFetch("/military-units/v1/dropdown-wilayah-militer/" + code);
-    return wilayahMiliter
+    const response = await useApiFetch("/military-units/v1/dropdown-wilayah-militer/" + code);
+    return response;
   }
-
-
 
   return {
     dataPersonel,
     dataLaporan,
     dataPohon,
+    dataTabelPohon,
     dataJenisLaporan,
     dataJabatan,
     dataDaerahMiliter,
 
-    dataTabelPohon,
-
-    fetchFilterPersonel,
-    fetchSearchPersonel,
+    fetchPersonel,
     fetchDetailPersonel,
-    registerPersonel,
+    fetchFilterPersonel,
     deletePersonel,
+    registerPersonel,
     editPersonel,
+    fetchSearchPersonel,
     downloadPersonil,
-
 
     fetchLaporan,
     fetchDetailLaporan,
@@ -303,22 +302,19 @@ export const useDataFetch = defineStore('data', () => {
     downloadLaporan,
     deleteLaporan,
 
-
-    fetchDaerahMiliter,
-    fetchJabatan,
-    fetchJenisLaporan,
-    fetchPersonel,
-
-    fetchPohon,
     fetchDataPohon,
-    fetchSearchPohon,
     fetchDetailTabelPohon,
+    fetchSearchPohon,
+    fetchPohon,
     editDataPohon,
     downloadDataPohon,
 
+    fetchJenisLaporan,
+    fetchJabatan,
+    fetchDaerahMiliter,
     fetchDropdownSatuanMiliter,
     fetchDropdownAtasan,
-    fetchDropdownWilayahMiliter
-  }
+    fetchDropdownWilayahMiliter,
+  };
+}
 
-})
