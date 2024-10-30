@@ -569,12 +569,13 @@
             />
 
             <label
-              class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4"
+              class="block text-sm text-left font-medium text-gray-700 pb-2 pt-4" 
               >No. ID Personel</label
             >
             <input
               v-model="personnelId"
               type="text"
+              maxlength="9"
               placeholder="Masukan NO. ID Personel"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2"
             />
@@ -586,6 +587,7 @@
             <input
               v-model="nik"
               type="text"
+              maxlength="16"
               placeholder="Masukan NIK"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2"
             />
@@ -619,6 +621,7 @@
             <input
               v-model="phoneNumber"
               type="text"
+              maxlength="13"
               placeholder="Masukan No. Handphone"
               class="block w-full border focus:ring-indigo-500 focus:border-indigo-500 rounded-md shadow-sm p-2"
             />
@@ -930,16 +933,22 @@ export default {
     },
 
     async dropwilayah() {
-      const { data, error } = await this.personel.fetchDropdownWilayahMiliter(
-        this.wilayah_militer.kode
-      );
-      if (data.data != null) {
-        this.dropdownWilayahMiliter = data.data.res.wilayah_kerja;
-        if (this.defaultWilayahMiliter != this.wilayah_militer) {
+    try {
+      const { data } = await this.personel.fetchDropdownWilayahMiliter(this.wilayah_militer.kode);
+      if (data && data.res && data.res.wilayah_kerja) {
+        this.dropdownWilayahMiliter = data.res.wilayah_kerja;
+        if (this.defaultWilayahMiliter !== this.wilayah_militer) {
           this.selectedWilayahMiliter = [];
         }
+      } else {
+        console.warn("Wilayah militer data not found");
+        this.dropdownWilayahMiliter = [];  // Mengosongkan dropdown jika data tidak ditemukan
       }
-    },
+    } catch (error) {
+      console.error("Error fetching wilayah militer:", error);
+    }
+  },
+
 
     async searchFunction() {
       if (this.searchTerm.trim() !== "") {
@@ -951,6 +960,8 @@ export default {
         await this.paginatedData();
       }
     },
+
+    //Perbaikan methods filter manajemen-babinsa.vue
     async paginatedData() {
       if (this.typeData == "all") {
         var data = await this.fetchDataPersonel(this.currentPage.toString());
@@ -987,51 +998,48 @@ export default {
             jabatan: jabatan,
             index: this.currentPage,
           };
-          const { data, error } = await this.personel.fetchFilterPersonel(
-            reqBody
-          );
-          if (data.data != null) {
-            this.data = data.value.res.data.filter((item) => {
-              return item;
-            });
-            var dataLength = data.data.res.datatampil;
-            this.totalPages = Math.ceil(dataLength / 10);
-            this.buttonClearFilter = true;
-          } else {
-            var dataKosong = [];
-            this.data = dataKosong.filter((item) => {
-              return item;
-            });
-            var dataLength = 0;
+          try {
+            const { data } = await this.personel.fetchFilterPersonel(reqBody);
+            if (data && data.res && data.res.data) {
+              this.data = data.res.data.filter((item) => item);
+              var dataLength = data.res.datatampil;
+              this.totalPages = Math.ceil(dataLength / this.pageSize);
+              this.buttonClearFilter = true;
+            } else {
+              this.data = [];
+              this.totalPages = 1;
+              this.buttonClearFilter = false;
+            }
+          } catch (error) {
+            console.error("Error fetching filtered data:", error);
+            this.data = [];
             this.totalPages = 1;
-            this.buttonClearFilter = true;
           }
         }
-      } else if (this.typeData == "search") {
-        var reqBody = {
+      } else if (this.typeData === "search") {
+        const reqBody = {
           search: this.searchTerm,
           index: this.currentPage,
         };
-        const { data } = await this.personel.fetchSearchPersonel(reqBody);
-        if (data.data != null) {
-          this.data = data.data.res.data.filter((item) => {
-            return item;
-          });
-          var dataLength = data.data.res.datatampil;
-          this.totalPages = Math.ceil(dataLength / 10);
-        } else {
-          var dataKosong = [];
-          this.data = dataKosong.filter((item) => {
-            return item;
-          });
-          var dataLength = 0;
+        try {
+          const { data } = await this.personel.fetchSearchPersonel(reqBody);
+          if (data && data.res && data.res.data) {
+            this.data = data.res.data.filter((item) => item);
+            const dataLength = data.res.datatampil;
+            this.totalPages = Math.ceil(dataLength / this.pageSize);
+          } else {
+            this.data = [];
+            this.totalPages = 1;
+          }
+        } catch (error) {
+          console.error("Error fetching search data:", error);
+          this.data = [];
           this.totalPages = 1;
         }
       }
     },
 
     async fetchDataPersonel(page) {
-      // console.log(page)
       const data = await this.personel.fetchPersonel(page);
       console.log("cek data", data);
       var dataLength = data.data.res.totalData;
@@ -1081,16 +1089,16 @@ export default {
         reader.readAsDataURL(file);
       }
     },
+
     // menampilkan modal delete
     showModalDelete(item) {
       this.showDetailUser = false;
       this.itemToDelete = item.id_personil;
       this.showDeleteModal = true;
     },
-    // Metode untuk menutup modal
     closeModal() {
-      this.showDeleteModal = false; // Sembunyikan modal
-      this.itemToDelete = null; // Reset item yang akan dihapus
+      this.showDeleteModal = false;
+      this.itemToDelete = null;
     },
 
     // Metode untuk mengkonfirmasi penghapusan
@@ -1174,9 +1182,10 @@ export default {
     handleFileChange(event) {
       this.foto = event.target.files[0];
     },
+
     async submitFormEdit() {
       var wilayahKerja = [];
-      if (this.selectedWilayahMiliter != []) {
+      if (this.selectedWilayahMiliter.length > 0) {
         this.selectedWilayahMiliter.forEach((item) => {
           wilayahKerja.push(item.id_wilayah_kerja);
         });
@@ -1189,28 +1198,21 @@ export default {
         status: this.status,
         email: this.email,
         no_hp: this.phoneNumber,
-        id_daerah_militer: this.wilayah_militer
-          ? this.wilayah_militer.kode
-          : null,
+        id_daerah_militer: this.wilayah_militer ? this.wilayah_militer.kode : null,
         id_wilayah_kerja: wilayahKerja,
-        id_atasan: this.atasan ? this.atasan.id_personil : this.atasan,
+        id_atasan: this.atasan ? this.atasan.id_personil : null,
         gambar: "-",
         jabatan: this.jabatanForm,
       };
-      console.log(reqBody);
-      console.log(this.itemToShow);
 
-      const { data, error } = await this.personel.editPersonel(
-        this.itemToShow,
-        reqBody
-      );
-      console.log(data);
-      console.log(error);
-      if (data.data) {
-        if (data.data.kode == "200") {
-          this.paginatedData();
+      try {
+        const { data } = await this.personel.editPersonel(this.itemToShow, reqBody);
 
+        if (data && data.kode === "200") {
+          await this.paginatedData();
           this.closeModalForm();
+
+          // Set pesan sukses dan tampilkan success-modal
           this.successMessage = "Berhasil Disimpan";
           this.successDescription = "Anda berhasil memperbarui data";
           this.showSuccessModal = true;
@@ -1218,48 +1220,48 @@ export default {
             this.showSuccessModal = false;
           }, 2000);
         } else {
-          this.errorMessage = data.data.message;
+          this.errorMessage = data.message || "Gagal menyimpan data, cek kembali formulir Anda.";
           setTimeout(() => {
             this.errorMessage = "";
           }, 1000);
         }
-      } else {
-        const key = error._key;
-        this.errorMessage = error._object[key].data.message;
+      } catch (error) {
+        console.error("Error response:", error.response);
+        this.errorMessage = error.response?.data?.message || "Terjadi kesalahan saat menyimpan data.";
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);
       }
     },
+
     async submitFormAdd() {
       var wilayahKerja = [];
-      if (this.selectedWilayahMiliter != []) {
+      if (this.selectedWilayahMiliter.length > 0) {
         this.selectedWilayahMiliter.forEach((item) => {
           wilayahKerja.push(item.id_wilayah_kerja);
         });
       }
       var reqBody = {
-        noregis_personil: this.personnelId,
-        nik: this.nik,
-        nama: this.fullName,
-        username: this.username,
-        email: this.email,
-        no_hp: this.phoneNumber,
-        id_daerah_militer: this.wilayah_militer.kode
-          ? this.wilayah_militer.kode
-          : null,
-        id_wilayah_kerja: wilayahKerja,
-        id_atasan: this.atasan.id_personil ? this.atasan.id_personil : null,
-        gambar: "-",
-        jabatan: this.jabatanForm,
-      };
+      noregis_personil: this.personnelId,
+      nik: this.nik,
+      nama: this.fullName,
+      username: this.username,
+      email: this.email,
+      no_hp: this.phoneNumber,
+      id_daerah_militer: this.wilayah_militer ? this.wilayah_militer.kode : null,
+      id_wilayah_kerja: wilayahKerja,
+      id_atasan: this.atasan ? this.atasan.id_personil : null,
+      gambar: "-",
+      jabatan: this.jabatanForm,
+    };
+
       console.log(reqBody);
 
-      const { data, error } = await this.personel.registerPersonel(reqBody);
-      console.log(data);
-      console.log(error);
-      if (data.data) {
-        this.paginatedData();
+      try {
+      const { data } = await this.personel.registerPersonel(reqBody);
+      
+      if (data && data.kode === "201") {
+        await this.paginatedData();
         this.closeModalForm();
         this.successMessage = "Berhasil Disimpan";
         this.successDescription = "Anda berhasil menyimpan data";
@@ -1268,13 +1270,19 @@ export default {
           this.showSuccessModal = false;
         }, 2000);
       } else {
-        const key = error._key;
-        this.errorMessage = error._object[key].data.message;
+        this.errorMessage = data.message || "Gagal menyimpan data, cek kembali formulir Anda.";
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);
       }
-    },
+    } catch (error) {
+      console.error("Error response:", error.response);
+      this.errorMessage = error.response?.data?.message || "Terjadi kesalahan saat menyimpan data.";
+      setTimeout(() => {
+        this.errorMessage = "";
+      }, 1000);
+    }
+  },
 
     async changePage(page) {
       this.currentPage = page;
@@ -1289,34 +1297,33 @@ export default {
     async showModalDetail(id_personil) {
       const data = await this.detail(id_personil);
       this.detailData = data;
-      this.itemToShow = id_personil; // Simpan item yang akan dihapus
-      this.showDetailUser = true; // Tampilkan modal
+      this.itemToShow = id_personil;
+      this.showDetailUser = true;
     },
-    // Metode untuk menutup modal
+
     closeModalDetail() {
-      this.showDetailUser = false; // Sembunyikan modal
-      this.itemToShow = null; // Reset item yang akan ditampilkan
+      this.showDetailUser = false;
+      this.itemToShow = null;
     },
+
     async downloadPersonil() {
       try {
-        const { data, error } = await this.personel.downloadPersonil();
-        const blob = await data.data;
+        // Panggil API
+        const response = await this.personel.downloadPersonil();
+        const blob = new Blob([response.data], { type: 'application/octet-stream' });
         const url = window.URL.createObjectURL(blob);
-
-        // Membuat elemen <a> untuk memicu unduhan
-        const a = document.createElement("a");
+        const a = document.createElement('a');
         a.href = url;
-        a.download = "personil_data"; // Nama file yang diunduh, Anda bisa mengubah sesuai kebutuhan
+        a.download = 'personil_data.csv';
         document.body.appendChild(a);
         a.click();
 
-        // Menghapus elemen <a> setelah unduhan selesai
         setTimeout(() => {
           document.body.removeChild(a);
           window.URL.revokeObjectURL(url);
         }, 0);
       } catch (error) {
-        console.error("Error during file download:", error);
+        console.error('Error during file download:', error);
       }
     },
   },

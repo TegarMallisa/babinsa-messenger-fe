@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      API_GATEWAY: process.env.API_GATEWAY,
+      API_GATEWAY: "https://bms-babinsa-messenger-be-web.stagingsistem.my.id",
     },
   },
 

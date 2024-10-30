@@ -54,20 +54,31 @@ export default {
     }, 1500);
   },
   methods: {
-    async handleForgot() {
-      const { error } = await this.auth.sendOTP(this.email);
-      if (!error.value) {
-        useRouter().push({
-          path: '/reset-password/input-otp',
-          query: { email: this.email }
-        });
-      } else {
-        const key = error._key
-        console.log(error)
-        this.errorMessage = error._object[key].data.message
+      async handleForgot() {
+      try {
+        const { data, error } = await this.auth.sendOTP(this.email);
+        
+        // Cek apakah ada error yang dikembalikan
+        if (error && error.value) {
+          const key = error._key;
+          console.log(error);
+          this.errorMessage = error._object[key].data.message;
+          setTimeout(() => {
+            this.errorMessage = "";
+          }, 1000);
+        } else {
+          // Jika tidak ada error, arahkan ke halaman berikutnya
+          useRouter().push({
+            path: '/reset-password/input-otp',
+            query: { email: this.email }
+          });
+        }
+      } catch (e) {
+        console.error("Error during OTP request:", e);
+        this.errorMessage = "Terjadi kesalahan saat mengirim OTP. Coba lagi.";
         setTimeout(() => {
           this.errorMessage = "";
-        }, 1000);
+        }, 2000);
       }
     }
   }

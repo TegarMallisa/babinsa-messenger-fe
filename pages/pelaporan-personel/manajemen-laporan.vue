@@ -102,8 +102,8 @@
           <span class="bg-green-100 p-1 text-green-900 rounded-xl text-[12px]">{{ totalData }} Laporan</span>
         </div>
         <div class="relative ml-auto mb-4">
-          <input type="text" v-model="searchTerm" placeholder="Search"
-            class="border rounded-lg p-1 text-[16px] py-2 pl-8">
+          <input type="text" v-model="searchTerm" @input="searchFunction" placeholder="Search" 
+          class="border rounded-lg p-1 text-[16px] py-2 pl-8" />
           <div class="absolute top-0 left-2 flex items-center h-full text-gray-400">
             <Icon name="heroicons:magnifying-glass" class="h-5 w-5 mr-2 text-muted-foreground" />
           </div>
@@ -369,9 +369,14 @@ export default {
     },
 
     async searchFunction() {
-      this.typeData = this.searchTerm.trim() !== '' ? 'search' : 'all';
-      this.currentPage = 1;
-      await this.paginatedData();
+        if (this.searchTerm.trim() !== '') {
+            this.typeData = 'search';
+            this.currentPage = 1;
+            await this.handleSearchData(); // Panggil metode untuk memproses pencarian
+        } else {
+            this.typeData = 'all';
+            await this.paginatedData(); // Jika kosong, tampilkan semua data
+        }
     },
 
     async paginatedData() {
@@ -385,41 +390,63 @@ export default {
       }
     },
 
+    async filteredData() {
+        this.typeData = 'filter';
+        this.currentPage = 1;
+        await this.handleFilterData();
+    },
+
     async handleFilterData() {
-      if (this.filterJenisLaporan === "Pilih Jenis Laporan" &&
-        this.filterJabatan === "Pilih Jabatan" &&
-        this.filterDaerahMiliter === "Pilih Daerah Militer" &&
-        this.date.length === 0) {
+        if (this.filterJenisLaporan === "Pilih Jenis Laporan" &&
+            this.filterJabatan === "Pilih Jabatan" &&
+            this.filterDaerahMiliter === "Pilih Daerah Militer" &&
+            this.date.length === 0) {
+            this.msgFilter = "Pilih salah satu filter";
+            setTimeout(() => { this.msgFilter = ""; }, 1000);
+        } else {
+            const [startDate, endDate] = this.date.length > 0 ? formattedDate(this.date) : ["", ""];
+            const daerahMiliter = this.filterDaerahMiliter !== "Pilih Daerah Militer" ? this.cariLevel(this.filterDaerahMiliter) : "";
+            const jabatan = this.filterJabatan !== "Pilih Jabatan" ? this.filterJabatan : "";
+            const jenis = this.filterJenisLaporan !== "Pilih Jenis Laporan" ? this.filterJenisLaporan : "";
 
-        this.msgFilter = "pilih salah satu filter";
-        setTimeout(() => { this.msgFilter = ""; }, 1000);
-      } else {
-        const [startDate, endDate] = formattedDate(this.date);
-        const daerahMiliter = this.filterDaerahMiliter !== "Pilih Daerah Militer" ? this.cariLevel(this.filterDaerahMiliter) : "";
-        const jabatan = this.filterJabatan !== "Pilih Jabatan" ? this.filterJabatan : "";
-        const jenis = this.filterJenisLaporan !== "Pilih Jenis Laporan" ? this.filterJenisLaporan : "";
+            // Siapkan request body
+            const reqBody = { startDate, endDate, daerah_militer: daerahMiliter, jabatan, jenis, index: this.currentPage };
 
-        const reqBody = { startDate, endDate, daerah_militer: daerahMiliter, jabatan, jenis, index: this.currentPage };
-        const { data } = await this.laporan.fetchFilterLaporan(reqBody);
-
-        this.data = data.value.res.data.filter(item => item);
-        const dataLength = data.data.res.datatampil;
-        this.totalPages = Math.ceil(dataLength / 10);
-        this.buttonClearFilter = true;
-      }
+            // Ambil data dari API
+            try {
+                const response = await this.laporan.fetchFilterLaporan(reqBody);
+                if (response.data && response.data.res.data) {
+                    this.data = response.data.res.data.filter(item => item);
+                    const dataLength = response.data.res.datatampil;
+                    this.totalPages = Math.ceil(dataLength / this.pageSize);
+                    this.buttonClearFilter = true;
+                } else {
+                    this.data = [];
+                    this.totalPages = 1;
+                }
+            } catch (error) {
+                console.error("Error fetching filtered data:", error);
+            }
+        }
     },
 
     async handleSearchData() {
-      const reqBody = { search: this.searchTerm, index: this.currentPage };
-      const { data } = await this.laporan.fetchSearchLaporan(reqBody);
-      if (data._rawValue !== null) {
-        this.data = data.data.res.data.filter(item => item);
-        const dataLength = data.data.res.datatampil;
-        this.totalPages = Math.ceil(dataLength / 10);
-      } else {
-        this.data = [];
-        this.totalPages = 1;
-      }
+        // Siapkan body request untuk API
+        const reqBody = { search: this.searchTerm, index: this.currentPage };
+        try {
+            // Panggil API untuk mencari laporan
+            const response = await this.laporan.fetchSearchLaporan(reqBody);
+            if (response && response.data && response.data.res && response.data.res.data) {
+                this.data = response.data.res.data.filter(item => item); // Memperbarui data dengan hasil pencarian
+                const dataLength = response.data.res.datatampil;
+                this.totalPages = Math.ceil(dataLength / this.pageSize);
+            } else {
+                this.data = []; // Jika tidak ada data, kosongkan
+                this.totalPages = 1;
+            }
+        } catch (error) {
+            console.error("Error during search:", error);
+        }
     },
 
     async fetchDataLaporan(page) {
@@ -472,14 +499,18 @@ export default {
       this.showDetail = false; // Sembunyikan modal
       this.itemToShow = null; // Reset item yang akan ditampilkan
     },
+
+    //Fitur Download Excel
     async downloadLaporan() {
       try {
-        const { data } = await this.laporan.downloadLaporan();
-        const blob = await data._rawValue;
+        // Panggil API untuk mengunduh laporan
+        const response = await this.laporan.downloadLaporan();
+        
+        const blob = new Blob([response], { type: response.headers.get('content-type') });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'personil_data';
+        a.download = 'LaporanData.xlsx';
         document.body.appendChild(a);
         a.click();
         setTimeout(() => {
@@ -490,6 +521,7 @@ export default {
         console.error('Error during file download:', error);
       }
     },
+
 
     openDeleteModal(item) {
       this.showDeleteModal = true;

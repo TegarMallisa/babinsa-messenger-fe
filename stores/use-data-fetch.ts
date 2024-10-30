@@ -121,6 +121,12 @@ type editPersonil = {
   jabatan: String,
   status: String
 }
+
+interface OTPData {
+  email: string;
+  otp: string;
+}
+
 export function useDataFetch() {
   // State
   const dataPersonel = ref<DataPersonel | null>(null);
@@ -130,6 +136,35 @@ export function useDataFetch() {
   const dataJenisLaporan = ref<DataJenisLaporan | null>(null);
   const dataJabatan = ref<DataJabatan | null>(null);
   const dataDaerahMiliter = ref<DaerahMiliter | null>(null);
+
+
+  //Lupa Password
+  async function sendOTP(email: string) {
+    return await useApiFetch("/auth/v1/send-otp", {
+      method: "POST",
+      data: { email },
+    });
+  }
+  
+  async function verifyOTP(data: OTPData) {
+    return await useApiFetch("/auth/v1/input-otp", {
+      method: "POST",
+      data,
+    });
+  }
+  
+  interface ResetPasswordData {
+    email: string;
+    newPassword: string;
+    confirmPassword: string;
+  }
+  
+  async function resetPassword(data: ResetPasswordData) {
+    return await useApiFetch("/auth/v1/new-password", {
+      method: "PATCH",
+      data,
+    });
+  }
 
   // Manajemen Personel
   async function fetchPersonel(page: string) {
@@ -278,6 +313,9 @@ export function useDataFetch() {
   }
 
   return {
+    sendOTP,
+    verifyOTP,
+    resetPassword,
     dataPersonel,
     dataLaporan,
     dataPohon,
