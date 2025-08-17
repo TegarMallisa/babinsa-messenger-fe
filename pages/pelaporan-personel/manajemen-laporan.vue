@@ -13,7 +13,7 @@
       <!-- Bagian Tombol -->
       <div class="mb-5">
         <button class="bg-card p-1 font-semibold pl-4 pr-2 h-[44px] text-[16px] rounded-lg border shadow"
-          @click="downloadLaporan">
+          @click="handleDownloadLaporan">
           Download
           <Icon name="heroicons:chevron-down" class="h-5 w-5 mr-2 text-muted-foreground" />
         </button>
@@ -294,6 +294,8 @@
 </template>
 
 <script>
+import { useDataFetch } from '~/composables/use-data-fetch';
+import { handleDownload } from '~/composables/download';
 definePageMeta({
   middleware: ['auth']
 });
@@ -501,24 +503,12 @@ export default {
     },
 
     //Fitur Download Excel
-    async downloadLaporan() {
+    async handleDownloadLaporan() {
       try {
-        // Panggil API untuk mengunduh laporan
         const response = await this.laporan.downloadLaporan();
-        
-        const blob = new Blob([response], { type: response.headers.get('content-type') });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'LaporanData.xlsx';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          window.URL.revokeObjectURL(url);
-        }, 0);
+        handleDownload(response, 'laporan_data.xlsx');
       } catch (error) {
-        console.error('Error during file download:', error);
+        console.error("Error during laporan download:", error);
       }
     },
 

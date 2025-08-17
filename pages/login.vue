@@ -1,16 +1,20 @@
 <template>
   <NuxtLayout :name="layout">
     <div class="flex justify-center items-center h-screen bg-gray-200">
-      <div class="bg-white p-8 rounded-lg w-[442px] h-flex">
-        <span class="mb-4 text-[30px] font-bold block text-center"
+      <!-- Perubahan warna untuk accesibilty -->
+      <div
+        class="bg-white p-8 rounded-lg w-[442px] h-flex shadow-lg ring-1 ring-gray-300"
+      >
+        <span class="mb-4 text-3xl font-bold block text-center"
           >Selamat Datang Kembali</span
         >
         <span class="block mb-4 text-[16px] text-center"
           >Masukkan kredensial untuk mengakses akun Anda</span
         >
         <div
-          class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg"
           v-if="errorMessage"
+          aria-live="assertive"
+          class="block mt-4 pl-4 bg-red-300 p-2 mb-4 rounded-lg"
         >
           <span class="text-white text-[14px]">{{ errorMessage }}</span>
         </div>
@@ -30,6 +34,7 @@
                 v-model="form.email"
                 class="block w-full text-[16px] rounded-md border-0 py-1.5 pl-10 pr-20 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-400 sm:text-sm sm:leading-6"
                 placeholder="Masukan Alamat email"
+                aria-label="Email"
                 required
               />
             </div>
@@ -53,11 +58,18 @@
                 placeholder="Masukan Password"
                 required
               />
+
+              <!-- Accesibility button +aria label -->
               <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                 <button
                   type="button"
                   class="focus:outline-none"
                   @click="togglePasswordVisibility"
+                  :aria-label="
+                    passwordVisible
+                      ? 'Sembunyikan kata sandi'
+                      : 'Tampilkan kata sandi'
+                  "
                 >
                   <Icon
                     name="heroicons:eye"
@@ -81,16 +93,20 @@
                 >Ingat Saya</label
               >
             </div>
+
+            <!-- Perubahan warna untuk accesibilty -->
             <NuxtLink
               to="/reset-password/input-email"
-              class="text-blue-500 text-[14px] hover:underline"
-              >Lupa Password?
+              class="text-blue-800 text-[14px] hover:underline"
+            >
+              Lupa Password?
             </NuxtLink>
           </div>
 
           <button
             type="submit"
             class="bg-gradient-to-tr from-[#095C37] to-[#099250] hover:from-[#095C37] hover:to-[#095C37] shadow-inner text-[16px] transition-all duration-200 w-full text-blue-50 rounded-lg p-2"
+            aria-label="Login ke akun Anda"
           >
             Login
           </button>
@@ -137,7 +153,7 @@ export default {
       if (data.data.kode == "200") {
         await navigateTo("/");
       } else {
-        this.errorMessage = edata.data.message|| "Layanan tidak tersedia";
+        this.errorMessage = edata.data.message || "Layanan tidak tersedia";
         setTimeout(() => {
           this.errorMessage = "";
         }, 1000);

@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { useApiFetch } from '~/composables/useApiFetch';
+import { useApiFetch } from './useApiFetch';
 type DataPersonel = {
   id_personil: string;
   noregis_personil: string;
@@ -23,8 +23,6 @@ type searchPersonel = {
   search: string;
   index: string;
 }
-
-
 
 // Data Laporan
 type DataLaporan = {
@@ -137,34 +135,6 @@ export function useDataFetch() {
   const dataJabatan = ref<DataJabatan | null>(null);
   const dataDaerahMiliter = ref<DaerahMiliter | null>(null);
 
-
-  //Lupa Password
-  async function sendOTP(email: string) {
-    return await useApiFetch("/auth/v1/send-otp", {
-      method: "POST",
-      data: { email },
-    });
-  }
-  
-  async function verifyOTP(data: OTPData) {
-    return await useApiFetch("/auth/v1/input-otp", {
-      method: "POST",
-      data,
-    });
-  }
-  
-  interface ResetPasswordData {
-    email: string;
-    newPassword: string;
-    confirmPassword: string;
-  }
-  
-  async function resetPassword(data: ResetPasswordData) {
-    return await useApiFetch("/auth/v1/new-password", {
-      method: "PATCH",
-      data,
-    });
-  }
 
   // Manajemen Personel
   async function fetchPersonel(page: string) {
@@ -313,9 +283,6 @@ export function useDataFetch() {
   }
 
   return {
-    sendOTP,
-    verifyOTP,
-    resetPassword,
     dataPersonel,
     dataLaporan,
     dataPohon,

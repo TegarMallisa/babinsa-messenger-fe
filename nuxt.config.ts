@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
+
   modules: [
     "nuxt-icon",
     "@vueuse/nuxt",
@@ -9,6 +10,7 @@ export default defineNuxtConfig({
     "@nuxtjs/tailwindcss",
     '@pinia/nuxt',
   ],
+
   tailwindcss: { exposeConfig: true },
   headlessui: { prefix: "H" },
 
@@ -22,15 +24,15 @@ export default defineNuxtConfig({
         { rel: "stylesheet", href: "https://rsms.me/inter/inter.css" },
         { rel: "preconnect", href: "https://rsms.me/" },
       ],
+      htmlAttrs: {
+        lang: 'en'
+      }
     },
   },
 
   runtimeConfig: {
     public: {
-      API_GATEWAY: "https://bms-babinsa-messenger-be-web.stagingsistem.my.id",
+      API_GATEWAY: process.env.apiUrl,
     },
-  },
-
-
-
+  }
 });

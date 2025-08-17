@@ -18,7 +18,7 @@
       <div class="mb-5">
         <button
           class="bg-white font-semibold p-2 pl-5 h-[44px] ext-[16px] rounded-lg border shadow mr-3"
-          @click="downloadPersonil"
+          @click="handleDownloadPersonil"
         >
           Download
           <Icon
@@ -815,7 +815,8 @@
 <style src="vue-multiselect/dist/vue-multiselect.css"></style>
 <script>
 import Multiselect from "vue-multiselect";
-
+import { useDataFetch } from '~/composables/use-data-fetch';
+import { handleDownload } from '~/composables/download';
 definePageMeta({
   middleware: ["auth"],
 });
@@ -1306,24 +1307,12 @@ export default {
       this.itemToShow = null;
     },
 
-    async downloadPersonil() {
+    async handleDownloadPersonil() {
       try {
-        // Panggil API
         const response = await this.personel.downloadPersonil();
-        const blob = new Blob([response.data], { type: 'application/octet-stream' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'personil_data.csv';
-        document.body.appendChild(a);
-        a.click();
-
-        setTimeout(() => {
-          document.body.removeChild(a);
-          window.URL.revokeObjectURL(url);
-        }, 0);
+        handleDownload(response, 'personil_data.csv');
       } catch (error) {
-        console.error('Error during file download:', error);
+        console.error("Error during personil download:", error);
       }
     },
   },
